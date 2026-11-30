@@ -37,8 +37,9 @@
     .btn-wa { background: #15803D; color: #FFF; margin-bottom: 8px; }
     .btn-reset { background: #DC2626; color: #FFF; }
     .btn-sm { padding: 6px 9px; font-size: 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; background: #0F766E; color: #FFF; }
-    .btn-undo { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
-    .btn-proof { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .btn-undo { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
+    .btn-del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+    .btn-proof { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
     .btn-link-email { background: #E2E8F0; color: #1E293B; }
     input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #FFF; font-family: inherit; }
     .file-box { border: 1.5px dashed #94A3B8; border-radius: 10px; padding: 10px; margin-bottom: 10px; background: #F8FAFC; text-align: center; }
@@ -94,21 +95,20 @@
         </div>
 
         <div id="payFormArea">
-          <!-- Kotak QRIS & Info Rekening RT 02 -->
           <div id="wargaQrisBox" class="qris-box hidden">
-            <div style="font-size:12px; font-weight:700; color:#0F766E;">QRIS & Info Pembayaran RT 02</div>
+            <div style="font-size:12px; font-weight:700; color:#0F766E;">QRIS Pembayaran Iuran RT 02</div>
             <img id="wargaQrisImg" class="qris-img hidden" alt="QRIS RT 02 Bagusrangin" />
             <a id="btnDownloadQris" download="QRIS-RT02-Bagusrangin.jpg" class="btn btn-outline hidden" style="display:inline-block; text-decoration:none; width:auto;">Simpan Gambar QRIS</a>
             <div id="wargaRekInfo" style="font-size:13px; color:#1E293B; margin-top:8px; white-space:pre-line;"></div>
           </div>
 
           <select id="payMethod">
-            <option value="Transfer / QRIS">Metode: Transfer / QRIS</option>
+            <option value="QRIS RT 02">Metode: QRIS RT 02</option>
             <option value="Tunai / Serah Terima Langsung">Metode: Tunai / Serah Terima Langsung</option>
           </select>
           <input type="text" id="payNote" placeholder="Catatan singkat (opsional, misal: Titip tunai ke Pa Andri)" />
           <div class="file-box">
-            <label for="payFile">📷 Unggah Bukti Transfer / Foto Serah Terima</label>
+            <label for="payFile">📷 Unggah Bukti Bayar QRIS / Foto Serah Terima Tunai</label>
             <input type="file" id="payFile" accept="image/*" style="margin-top:6px; font-size:13px; max-width:100%;" />
             <img id="payPreview" class="preview-img hidden" alt="Pratinjau Bukti" />
           </div>
@@ -140,15 +140,15 @@
         </details>
 
         <details style="margin-top:10px;">
-          <summary style="font-weight:700; cursor:pointer; color:#92400E;">🖼️ Atur QRIS & Info Rekening RT 02</summary>
+          <summary style="font-weight:700; cursor:pointer; color:#92400E;">🖼️ Atur Gambar QRIS RT 02</summary>
           <div class="admin-form">
             <div class="file-box">
               <label for="qrisFile">Pilih / Ganti Gambar QRIS Kas RT 02</label>
               <input type="file" id="qrisFile" accept="image/*" style="margin-top:6px; font-size:13px; max-width:100%;" />
               <img id="adminQrisPreview" class="preview-img hidden" alt="Pratinjau QRIS" />
             </div>
-            <textarea id="inRekInfo" rows="3" placeholder="Info Rekening / Keterangan (opsional, misal: BCA 1234567890 a.n. Kas RT 02 Bagusrangin)"></textarea>
-            <button id="btnSaveQris" type="button" class="btn btn-primary">Simpan QRIS & Info Pembayaran</button>
+            <textarea id="inRekInfo" rows="2" placeholder="Keterangan QRIS (opsional, misal: NMID / Nama Merchant QRIS RT 02 Bagusrangin)"></textarea>
+            <button id="btnSaveQris" type="button" class="btn btn-primary">Simpan Gambar QRIS</button>
           </div>
         </details>
       </div>
@@ -183,7 +183,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
@@ -368,12 +368,12 @@
           qrisFoto: qrisBase64 || "",
           rekInfo
         });
-        alert("QRIS & Info Pembayaran RT 02 berhasil disimpan!");
+        alert("Gambar QRIS RT 02 berhasil disimpan!");
       } catch (err) {
         alert("Gagal menyimpan QRIS: " + err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = "Simpan QRIS & Info Pembayaran";
+        btn.textContent = "Simpan Gambar QRIS";
       }
     };
 
@@ -429,7 +429,7 @@
       const metodeBayar = document.getElementById("payMethod").value;
       const catatanBayar = document.getElementById("payNote").value.trim();
 
-      if (!compressedBase64 && !confirm("Anda belum melampirkan foto bukti transfer/serah terima. Tetap kirim konfirmasi tanpa foto?")) {
+      if (!compressedBase64 && !confirm("Anda belum melampirkan foto bukti bayar QRIS atau serah terima tunai. Tetap kirim konfirmasi tanpa foto?")) {
         return;
       }
 
@@ -495,12 +495,17 @@
           ? `<span class="badge badge-wait">Menunggu Konfirmasi</span>`
           : `<span class="badge badge-belum">Belum Lunas</span>`;
 
+        const delBtn = w.id !== "w_admin"
+          ? `<button class="btn-sm btn-del" data-id="${w.id}" data-nama="${w.nama}" data-email="${w.emailLinked || ""}">Hapus</button>`
+          : "";
+
         const adminBtns = isAdmin
           ? `<button class="btn-sm btn-proof" data-id="${w.id}">Bukti</button>
              ${!w.lunas
                 ? `<button class="btn-sm btn-lunas" data-id="${w.id}" data-nama="${w.nama}">Lunas</button>`
                 : `<button class="btn-sm btn-undo" data-id="${w.id}" data-nama="${w.nama}">Batal</button>`}
-             <button class="btn-sm btn-link-email" data-id="${w.id}" data-nama="${w.nama}">+Email</button>`
+             <button class="btn-sm btn-link-email" data-id="${w.id}" data-nama="${w.nama}">+Email</button>
+             ${delBtn}`
           : "";
 
         div.innerHTML = `
@@ -549,8 +554,28 @@
             const emailClean = emailInput.trim().toLowerCase();
             if (!emailClean.includes("@")) return alert("Format email tidak valid.");
             await setDoc(doc(db, "users", emailClean), { role: "warga", wargaId: id, nama });
-            await updateDoc(doc(db, "status_publik", id), { emailTerhubung: true });
+            await updateDoc(doc(db, "status_publik", id), { emailTerhubung: true, emailLinked: emailClean });
+            await updateDoc(doc(db, "tagihan_privat", id), { emailLinked: emailClean });
             alert(`Email ${emailClean} berhasil dihubungkan ke ${nama}!`);
+          };
+        });
+
+        container.querySelectorAll(".btn-del").forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.getAttribute("data-id");
+            const nama = btn.getAttribute("data-nama");
+            const emailLinked = btn.getAttribute("data-email");
+            if (!confirm(`Hapus permanen data warga "${nama}" dari daftar RT 02 Bagusrangin (misal karena pindah domisili)?`)) return;
+            try {
+              await deleteDoc(doc(db, "status_publik", id));
+              await deleteDoc(doc(db, "tagihan_privat", id));
+              if (emailLinked) {
+                await deleteDoc(doc(db, "users", emailLinked));
+              }
+              alert(`Data "${nama}" telah berhasil dihapus.`);
+            } catch (err) {
+              alert("Gagal menghapus data: " + err.message);
+            }
           };
         });
       }
@@ -629,7 +654,8 @@
         lunas: false,
         menungguVerifikasi: false,
         adaBukti: false,
-        emailTerhubung: hasEmail
+        emailTerhubung: hasEmail,
+        emailLinked: hasEmail ? email : ""
       });
       await setDoc(doc(db, "tagihan_privat", wargaId), {
         nama,
@@ -637,7 +663,8 @@
         nominal,
         lunas: false,
         menungguVerifikasi: false,
-        buktiFoto: ""
+        buktiFoto: "",
+        emailLinked: hasEmail ? email : ""
       });
 
       document.getElementById("inNama").value = "";
