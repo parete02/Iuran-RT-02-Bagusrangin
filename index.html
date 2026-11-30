@@ -104,7 +104,6 @@
     </div>
 
     <div id="vApp" class="hide">
-      <!-- KARTU 1: IURAN WAJIB RT 02 -->
       <div class="card priv">
         <div class="row">
           <div><span class="lbl">1. Iuran Wajib Bulanan RT 02</span><div id="myName" style="font-size:19px;font-weight:700;margin:4px 0 2px">-</div><p id="myHouse" style="font-size:13px;color:#64748B;margin:0">-</p></div>
@@ -141,7 +140,6 @@
         </div>
       </div>
 
-      <!-- KARTU 2: SEDEKAH AIR BERSIH (SAB) -->
       <div class="card sab">
         <div class="row">
           <div><span class="lbl" style="color:#0284C7">2. Sedekah Air Bersih (SAB)</span><div style="font-size:13px;color:#475569;margin-top:2px">Program Sarana Air Bersih Bagusrangin</div></div>
@@ -172,7 +170,6 @@
         </div>
       </div>
 
-      <!-- KARTU 3: RIWAYAT JANUARI 2025 - SEKARANG -->
       <div class="card">
         <div class="row" style="align-items:center;margin-bottom:8px">
           <div class="lbl">Riwayat Pelunasan Saya (2025 – 2026)</div>
@@ -187,7 +184,6 @@
         <div id="gridHistSab" class="m-grid"></div>
       </div>
 
-      <!-- PANEL ADMIN -->
       <div id="pendAdmBox" class="card pend hide">
         <div class="lbl" style="color:#1D4ED8;margin-bottom:8px">🔔 Pendaftar Baru Menunggu Persetujuan</div>
         <div id="pendList"></div>
@@ -201,14 +197,19 @@
         <button id="btnRst" type="button" class="btn b-rst">Reset Status Bulan Baru</button>
 
         <details style="margin-top:12px">
-          <summary style="font-weight:700;color:#92400E">+ Tambah Data Warga Manual</summary>
+          <summary style="font-weight:700;color:#92400E">+ Buat Akun & Data Warga Manual (Untuk Lansia / Warga)</summary>
           <div class="afrm">
             <input type="text" id="inNama" placeholder="Nama Lengkap Warga (wajib)" />
             <input type="text" id="inRmh" placeholder="No. Rumah / Blok (wajib)" />
-            <input type="number" id="inNom" placeholder="Nominal Iuran Wajib RT 02 (misal: 25000)" />
+            <input type="tel" id="inWa" placeholder="Nomor WhatsApp Warga (opsional)" />
+            <input type="number" id="inNom" placeholder="Nominal Iuran Wajib RT 02 (misal: 30000)" />
             <input type="number" id="inSabNom" placeholder="Nominal Sedekah Air Bersih / SAB (misal: 10000)" />
-            <input type="text" id="inEm" placeholder="Email Warga (opsional)" />
-            <button id="btnAdd" type="button" class="btn b-pri">Simpan Data Warga</button>
+            <input type="email" id="inEm" placeholder="Email Akun Warga (opsional - isi jika buatkan akun)" />
+            <div class="pw-wrap">
+              <input type="password" id="inPw" placeholder="Buat Kata Sandi Warga (min 6 karakter jika isi email)" />
+              <button type="button" class="pw-eye" data-target="inPw" aria-label="Lihat Sandi">👁️</button>
+            </div>
+            <button id="btnAdd" type="button" class="btn b-pri">Simpan & Aktifkan Akun Warga</button>
           </div>
         </details>
 
@@ -234,7 +235,6 @@
     </div>
   </div>
 
-  <!-- MODAL DETAIL, VERIFIKASI & RIWAYAT 2025-2026 (ADMIN) -->
   <div id="modal" class="modal hide">
     <div class="mcard">
       <div class="row" style="margin-bottom:8px">
@@ -276,15 +276,18 @@
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const app = initializeApp({
+    const cfg = {
       apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
       authDomain: "iuran-wajib-rt-02.firebaseapp.com",
       projectId: "iuran-wajib-rt-02",
       storageBucket: "iuran-wajib-rt-02.firebasestorage.app",
       messagingSenderId: "1094291576795",
       appId: "1:1094291576795:web:2fbe803485650c286479fe"
-    });
-    const auth = getAuth(app), db = getFirestore(app);
+    };
+    const app = initializeApp(cfg);
+    const secApp = initializeApp(cfg, "AdminCreator");
+    const auth = getAuth(app), secAuth = getAuth(secApp), db = getFirestore(app);
+
     const MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
     let me = null, myCardData = null, list = [], b64 = "", sabB64 = "", qris64 = "", modalId = null;
     const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
@@ -492,7 +495,7 @@
           box.appendChild(div);
         });
         box.querySelectorAll(".b-app-p").forEach((b) => b.onclick = async () => {
-          const nomStr = prompt(`Setujui ${b.dataset.n} (${b.dataset.r}).\n1. Nominal Iuran Wajib RT 02 (Rp):`, "25000");
+          const nomStr = prompt(`Setujui ${b.dataset.n} (${b.dataset.r}).\n1. Nominal Iuran Wajib RT 02 (Rp):`, "30000");
           if (nomStr === null || isNaN(Number(nomStr))) return;
           const sabStr = prompt(`2. Nominal Sedekah Air Bersih / SAB (Rp) untuk ${b.dataset.n}:`, "10000");
           if (sabStr === null || isNaN(Number(sabStr))) return;
@@ -578,7 +581,7 @@
       if (!s.exists()) return;
       const d = s.data();
       $("mTitle").textContent = `${d.nama} (${d.noRumah})`;
-      $("mDet").innerHTML = `<strong>No. WA:</strong> ${d.wa || "-"}<br><strong>1. Iuran Wajib:</strong> ${rp(d.nominal)} (${d.lunas ? "🟢 Lunas" : d.menungguVerifikasi ? "🟡 Menunggu" : "🔴 Belum"}) • ${d.metodeBayar || "-"}<br><strong>2. Sedekah Air Bersih:</strong> ${rp(d.sabNominal || 0)} (${d.sabLunas ? "🟢 Lunas" : d.sabWait ? "🟡 Menunggu" : "🔴 Belum"}) • ${d.sabMetode || "-"}`;
+      $("mDet").innerHTML = `<strong>Email Akun:</strong> ${d.emailLinked || "Belum terhubung"}<br><strong>No. WA:</strong> ${d.wa || "-"}<br><strong>1. Iuran Wajib:</strong> ${rp(d.nominal)} (${d.lunas ? "🟢 Lunas" : d.menungguVerifikasi ? "🟡 Menunggu" : "🔴 Belum"}) • ${d.metodeBayar || "-"}<br><strong>2. Sedekah Air Bersih:</strong> ${rp(d.sabNominal || 0)} (${d.sabLunas ? "🟢 Lunas" : d.sabWait ? "🟡 Menunggu" : "🔴 Belum"}) • ${d.sabMetode || "-"}`;
       $("mBtns").innerHTML = `
         ${!d.lunas ? `<button id="mOkW" class="b-sm">✅ Lunas Wajib</button>` : `<button id="mNoW" class="b-sm b-undo">Batal Wajib</button>`}
         ${!d.sabLunas ? `<button id="mOkS" class="b-sm" style="background:#0284C7">✅ Lunas SAB</button>` : `<button id="mNoS" class="b-sm b-undo">Batal SAB</button>`}
@@ -638,14 +641,30 @@
 
     $("inSearch").oninput = render;
     $("btnAdd").onclick = async () => {
-      const nama = $("inNama").value.trim(), noRumah = $("inRmh").value.trim(), nominal = Number($("inNom").value), sabNominal = Number($("inSabNom").value || 0), em = $("inEm").value.trim().toLowerCase();
+      const nama = $("inNama").value.trim(), noRumah = $("inRmh").value.trim(), wa = $("inWa").value.trim();
+      const nominal = Number($("inNom").value), sabNominal = Number($("inSabNom").value || 0);
+      const em = $("inEm").value.trim().toLowerCase(), pw = $("inPw").value;
       if (!nama || !noRumah || !nominal) return alert("Nama, No. Rumah, dan Nominal Iuran Wajib harus diisi!");
-      const id = "w_" + Date.now(), okEm = em.includes("@");
-      if (okEm) await setDoc(doc(db, "users", em), { role: "warga", wargaId: id, nama });
-      await setDoc(doc(db, "status_publik", id), { nama, noRumah, lunas: false, menungguVerifikasi: false, sabLunas: false, sabWait: false, emailTerhubung: okEm, emailLinked: okEm ? em : "" });
-      await setDoc(doc(db, "tagihan_privat", id), { nama, noRumah, nominal, sabNominal, lunas: false, menungguVerifikasi: false, sabLunas: false, sabWait: false, buktiFoto: "", sabBukti: "", emailLinked: okEm ? em : "", riwayat: [], riwayatSab: [] });
-      $("inNama").value = ""; $("inRmh").value = ""; $("inNom").value = ""; $("inSabNom").value = ""; $("inEm").value = "";
-      alert("Data warga tersimpan!");
+      if (em && !em.includes("@")) return alert("Format alamat email tidak valid.");
+      if (em && pw.length < 6) return alert("Jika mengisi email warga, buat Kata Sandi minimal 6 karakter!");
+
+      $("btnAdd").disabled = true; $("btnAdd").textContent = "Membuat Akun & Menyimpan...";
+      try {
+        const id = "w_" + Date.now(), okEm = em.includes("@");
+        if (okEm) {
+          await createUserWithEmailAndPassword(secAuth, em, pw);
+          await signOut(secAuth);
+          await setDoc(doc(db, "users", em), { role: "warga", wargaId: id, nama, wa });
+        }
+        await setDoc(doc(db, "status_publik", id), { nama, noRumah, wa, lunas: false, menungguVerifikasi: false, sabLunas: false, sabWait: false, emailTerhubung: okEm, emailLinked: okEm ? em : "" });
+        await setDoc(doc(db, "tagihan_privat", id), { nama, noRumah, wa, nominal, sabNominal, lunas: false, menungguVerifikasi: false, sabLunas: false, sabWait: false, buktiFoto: "", sabBukti: "", emailLinked: okEm ? em : "", riwayat: [], riwayatSab: [] });
+        $("inNama").value = ""; $("inRmh").value = ""; $("inWa").value = ""; $("inNom").value = ""; $("inSabNom").value = ""; $("inEm").value = ""; $("inPw").value = "";
+        alert(okEm ? `Akun warga "${nama}" berhasil dibuat & aktif!\nEmail: ${em}\nSandi: ${pw}` : `Data warga "${nama}" tersimpan (tanpa akun email).`);
+      } catch (e) {
+        alert("Gagal menyimpan: " + e.message);
+      } finally {
+        $("btnAdd").disabled = false; $("btnAdd").textContent = "Simpan & Aktifkan Akun Warga";
+      }
     };
 
     $("btnWa").onclick = () => {
