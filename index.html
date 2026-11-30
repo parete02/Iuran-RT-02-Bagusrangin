@@ -104,84 +104,86 @@
     </div>
 
     <div id="vApp" class="hide">
-      <div class="card priv">
-        <div class="row">
-          <div><span class="lbl">1. Iuran Wajib Bulanan RT 02</span><div id="myName" style="font-size:19px;font-weight:700;margin:4px 0 2px">-</div><p id="myHouse" style="font-size:13px;color:#64748B;margin:0">-</p></div>
-          <div id="myTraffic"></div>
-        </div>
-        <div class="nom">
-          <div style="font-size:12px;color:#64748B">Kewajiban Iuran Wajib Bulan Ini (Jatuh Tempo Tgl 10)</div>
-          <div id="myNom" style="font-size:26px;font-weight:800">Rp 0</div>
-        </div>
-
-        <div id="payArea">
-          <div id="qrisBox" class="qris hide">
-            <div style="font-size:12px;font-weight:700;color:#0F766E">QRIS Pembayaran RT 02 Bagusrangin</div>
-            <img id="qrisImg" class="hide" alt="QRIS" />
-            <a id="dlQris" download="QRIS-RT02.jpg" class="b-sm hide" style="display:inline-block;text-decoration:none;margin-top:4px">Simpan QRIS</a>
-            <div id="rekTxt" style="font-size:13px;margin-top:6px;white-space:pre-line"></div>
+      <div id="myCardsBox">
+        <div class="card priv">
+          <div class="row">
+            <div><span class="lbl">1. Iuran Wajib Bulanan RT 02</span><div id="myName" style="font-size:19px;font-weight:700;margin:4px 0 2px">-</div><p id="myHouse" style="font-size:13px;color:#64748B;margin:0">-</p></div>
+            <div id="myTraffic"></div>
           </div>
-          <select id="payMet">
-            <option value="QRIS RT 02">Metode: QRIS RT 02</option>
-            <option value="Tunai / Serah Terima Langsung">Metode: Tunai / Serah Terima Langsung</option>
-          </select>
-          <input type="text" id="payNote" placeholder="Catatan singkat (opsional)" />
-          <div class="fbox">
-            <label for="payFile" style="font-size:13px;font-weight:700;color:#0F766E">📷 Unggah Bukti Iuran Wajib</label>
-            <input type="file" id="payFile" accept="image/*" style="margin-top:6px;font-size:13px" />
-            <img id="payPrev" class="pimg hide" alt="Pratinjau" />
+          <div class="nom">
+            <div style="font-size:12px;color:#64748B">Kewajiban Iuran Wajib Bulan Ini (Jatuh Tempo Tgl 10)</div>
+            <div id="myNom" style="font-size:26px;font-weight:800">Rp 0</div>
           </div>
-          <button id="btnPay" type="button" class="btn b-pri">Kirim Konfirmasi Iuran Wajib</button>
-        </div>
 
-        <div id="savedBox" class="hide" style="text-align:center">
-          <div id="savedMeta" style="font-size:12px;color:#475569;margin-bottom:6px"></div>
-          <img id="savedImg" class="pimg hide" alt="Bukti" />
-        </div>
-      </div>
-
-      <div class="card sab">
-        <div class="row">
-          <div><span class="lbl" style="color:#0284C7">2. Sedekah Air Bersih (SAB)</span><div style="font-size:13px;color:#475569;margin-top:2px">Program Sarana Air Bersih Bagusrangin</div></div>
-          <div id="sabTraffic"></div>
-        </div>
-        <div class="nom">
-          <div style="font-size:12px;color:#64748B">Besaran Sedekah Air Bersih Bulan Ini</div>
-          <div id="mySabNom" style="font-size:26px;font-weight:800;color:#0369A1">Rp 0</div>
-        </div>
-
-        <div id="sabPayArea">
-          <select id="sabMet">
-            <option value="QRIS RT 02">Metode: QRIS RT 02</option>
-            <option value="Tunai / Serah Terima Langsung">Metode: Tunai / Serah Terima Langsung</option>
-          </select>
-          <input type="text" id="sabNote" placeholder="Catatan SAB (opsional)" />
-          <div class="fbox">
-            <label for="sabFile" style="font-size:13px;font-weight:700;color:#0284C7">📷 Unggah Bukti Sedekah Air Bersih</label>
-            <input type="file" id="sabFile" accept="image/*" style="margin-top:6px;font-size:13px" />
-            <img id="sabPrev" class="pimg hide" alt="Pratinjau SAB" />
+          <div id="payArea">
+            <div id="qrisBox" class="qris hide">
+              <div style="font-size:12px;font-weight:700;color:#0F766E">QRIS Pembayaran RT 02 Bagusrangin</div>
+              <img id="qrisImg" class="hide" alt="QRIS" />
+              <a id="dlQris" download="QRIS-RT02.jpg" class="b-sm hide" style="display:inline-block;text-decoration:none;margin-top:4px">Simpan QRIS</a>
+              <div id="rekTxt" style="font-size:13px;margin-top:6px;white-space:pre-line"></div>
+            </div>
+            <select id="payMet">
+              <option value="QRIS RT 02">Metode: QRIS RT 02</option>
+              <option value="Tunai / Serah Terima Langsung">Metode: Tunai / Serah Terima Langsung</option>
+            </select>
+            <input type="text" id="payNote" placeholder="Catatan singkat (opsional)" />
+            <div class="fbox">
+              <label for="payFile" style="font-size:13px;font-weight:700;color:#0F766E">📷 Unggah Bukti Iuran Wajib</label>
+              <input type="file" id="payFile" accept="image/*" style="margin-top:6px;font-size:13px" />
+              <img id="payPrev" class="pimg hide" alt="Pratinjau" />
+            </div>
+            <button id="btnPay" type="button" class="btn b-pri">Kirim Konfirmasi Iuran Wajib</button>
           </div>
-          <button id="btnSabPay" type="button" class="btn b-sab">Kirim Konfirmasi Sedekah Air Bersih</button>
+
+          <div id="savedBox" class="hide" style="text-align:center">
+            <div id="savedMeta" style="font-size:12px;color:#475569;margin-bottom:6px"></div>
+            <img id="savedImg" class="pimg hide" alt="Bukti" />
+          </div>
         </div>
 
-        <div id="sabSavedBox" class="hide" style="text-align:center">
-          <div id="sabSavedMeta" style="font-size:12px;color:#475569;margin-bottom:6px"></div>
-          <img id="sabSavedImg" class="pimg hide" alt="Bukti SAB" />
-        </div>
-      </div>
+        <div class="card sab">
+          <div class="row">
+            <div><span class="lbl" style="color:#0284C7">2. Sedekah Air Bersih (SAB)</span><div style="font-size:13px;color:#475569;margin-top:2px">Program Sarana Air Bersih Bagusrangin</div></div>
+            <div id="sabTraffic"></div>
+          </div>
+          <div class="nom">
+            <div style="font-size:12px;color:#64748B">Besaran Sedekah Air Bersih Bulan Ini</div>
+            <div id="mySabNom" style="font-size:26px;font-weight:800;color:#0369A1">Rp 0</div>
+          </div>
 
-      <div class="card">
-        <div class="row" style="align-items:center;margin-bottom:8px">
-          <div class="lbl">Riwayat Pelunasan Saya (2025 – 2026)</div>
-          <select id="selHistYear" style="width:auto;padding:6px 10px;margin:0;font-size:13px;font-weight:700">
-            <option value="2026" selected>Tahun 2026</option>
-            <option value="2025">Tahun 2025</option>
-          </select>
+          <div id="sabPayArea">
+            <select id="sabMet">
+              <option value="QRIS RT 02">Metode: QRIS RT 02</option>
+              <option value="Tunai / Serah Terima Langsung">Metode: Tunai / Serah Terima Langsung</option>
+            </select>
+            <input type="text" id="sabNote" placeholder="Catatan SAB (opsional)" />
+            <div class="fbox">
+              <label for="sabFile" style="font-size:13px;font-weight:700;color:#0284C7">📷 Unggah Bukti Sedekah Air Bersih</label>
+              <input type="file" id="sabFile" accept="image/*" style="margin-top:6px;font-size:13px" />
+              <img id="sabPrev" class="pimg hide" alt="Pratinjau SAB" />
+            </div>
+            <button id="btnSabPay" type="button" class="btn b-sab">Kirim Konfirmasi Sedekah Air Bersih</button>
+          </div>
+
+          <div id="sabSavedBox" class="hide" style="text-align:center">
+            <div id="sabSavedMeta" style="font-size:12px;color:#475569;margin-bottom:6px"></div>
+            <img id="sabSavedImg" class="pimg hide" alt="Bukti SAB" />
+          </div>
         </div>
-        <div style="font-size:12px;font-weight:700;color:#0F766E;margin-top:6px">• Iuran Wajib Bulanan RT 02</div>
-        <div id="gridHistWajib" class="m-grid"></div>
-        <div style="font-size:12px;font-weight:700;color:#0284C7;margin-top:12px">• Sedekah Air Bersih (SAB)</div>
-        <div id="gridHistSab" class="m-grid"></div>
+
+        <div class="card">
+          <div class="row" style="align-items:center;margin-bottom:8px">
+            <div class="lbl">Riwayat Pelunasan Saya (2025 – 2026)</div>
+            <select id="selHistYear" style="width:auto;padding:6px 10px;margin:0;font-size:13px;font-weight:700">
+              <option value="2026" selected>Tahun 2026</option>
+              <option value="2025">Tahun 2025</option>
+            </select>
+          </div>
+          <div style="font-size:12px;font-weight:700;color:#0F766E;margin-top:6px">• Iuran Wajib Bulanan RT 02</div>
+          <div id="gridHistWajib" class="m-grid"></div>
+          <div style="font-size:12px;font-weight:700;color:#0284C7;margin-top:12px">• Sedekah Air Bersih (SAB)</div>
+          <div id="gridHistSab" class="m-grid"></div>
+        </div>
       </div>
 
       <div id="pendAdmBox" class="card pend hide">
@@ -190,7 +192,7 @@
       </div>
 
       <div id="admBox" class="card adm hide">
-        <div class="lbl" style="color:#92400E">Panel Pengurus RT 02</div>
+        <div class="lbl" style="color:#92400E">Panel Pengurus RT 02 Bagusrangin</div>
         <p id="admSum" style="font-size:14px;font-weight:700;margin:6px 0 12px;line-height:1.45">Memuat...</p>
         <button id="btnWa" type="button" class="btn b-wa">Salin Pengingat Grup WA (Tanpa Nominal)</button>
         <button id="btnCsv" type="button" class="btn b-csv">📥 Unduh Rekap Arsip Bulanan (Excel / CSV)</button>
@@ -403,10 +405,15 @@
       me = { em, ...snap.data() };
       $("vApp").classList.remove("hide");
       const isAdm = me.role === "admin";
+      $("myCardsBox").classList.toggle("hide", isAdm);
       $("admBox").classList.toggle("hide", !isAdm);
       listenQris();
-      loadCard(me.wargaId);
-      if (isAdm) { listenPending(); listenList(); }
+      if (isAdm) {
+        listenPending();
+        listenList();
+      } else {
+        loadCard(me.wargaId);
+      }
     });
 
     function listenQris() {
@@ -438,6 +445,7 @@
     $("selHistYear").onchange = refreshMyHist;
 
     function loadCard(id) {
+      if (!id) return;
       onSnapshot(doc(db, "tagihan_privat", id), (s) => {
         if (!s.exists()) return;
         const d = s.data();
@@ -469,7 +477,6 @@
       if (!b64 && !confirm("Kirim konfirmasi Iuran Wajib tanpa foto bukti?")) return;
       const id = me.wargaId;
       await updateDoc(doc(db, "tagihan_privat", id), { menungguVerifikasi: true, metodeBayar: $("payMet").value, catatanBayar: $("payNote").value.trim(), waktuKirim: new Date().toLocaleString("id-ID"), buktiFoto: b64 || "" });
-      if (me.role === "admin") await updateDoc(doc(db, "status_publik", id), { menungguVerifikasi: true, adaBukti: !!b64 });
       b64 = ""; $("payPrev").classList.add("hide");
       alert("Konfirmasi Iuran Wajib terkirim! Lampu status menjadi Kuning.");
     };
@@ -478,7 +485,6 @@
       if (!sabB64 && !confirm("Kirim konfirmasi Sedekah Air Bersih tanpa foto bukti?")) return;
       const id = me.wargaId;
       await updateDoc(doc(db, "tagihan_privat", id), { sabWait: true, sabMetode: $("sabMet").value, sabCatatan: $("sabNote").value.trim(), sabWaktu: new Date().toLocaleString("id-ID"), sabBukti: sabB64 || "" });
-      if (me.role === "admin") await updateDoc(doc(db, "status_publik", id), { sabWait: true, sabAdaBukti: !!sabB64 });
       sabB64 = ""; $("sabPrev").classList.add("hide");
       alert("Konfirmasi Sedekah Air Bersih terkirim! Lampu status menjadi Kuning.");
     };
@@ -521,7 +527,9 @@
     function listenList() {
       onSnapshot(collection(db, "status_publik"), (snap) => {
         list = [];
-        snap.forEach((ds) => { if (ds.id !== "_info_qris") list.push({ id: ds.id, ...ds.data() }); });
+        snap.forEach((ds) => {
+          if (ds.id !== "_info_qris" && ds.id !== "w_admin") list.push({ id: ds.id, ...ds.data() });
+        });
         list.sort((a, b) => (a.noRumah || "").localeCompare(b.noRumah || "", undefined, { numeric: true }));
         render();
       });
@@ -553,8 +561,7 @@
         const div = document.createElement("div"); div.className = "item";
         const tlW = trafficHtml(w.lunas, w.menungguVerifikasi, "Wajib", true);
         const tlS = trafficHtml(w.sabLunas, w.sabWait, "SAB", true);
-        const del = w.id !== "w_admin" ? `<button class="b-sm b-del" data-id="${w.id}" data-n="${w.nama}" data-e="${w.emailLinked || ""}">Hapus</button>` : "";
-        div.innerHTML = `<div><div style="font-weight:700;font-size:15px">${w.nama}</div><div style="font-size:12px;color:#64748B;margin-bottom:4px">${w.noRumah}${w.emailTerhubung ? " • 🔗 Akun" : ""}</div><div style="display:flex;gap:4px;flex-wrap:wrap">${tlW}${tlS}</div></div><div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px"><button class="b-sm b-prf" data-id="${w.id}">Detail</button><button class="b-sm b-em" data-id="${w.id}" data-n="${w.nama}">+Email</button>${del}</div>`;
+        div.innerHTML = `<div><div style="font-weight:700;font-size:15px">${w.nama}</div><div style="font-size:12px;color:#64748B;margin-bottom:4px">${w.noRumah}${w.emailTerhubung ? " • 🔗 Akun" : ""}</div><div style="display:flex;gap:4px;flex-wrap:wrap">${tlW}${tlS}</div></div><div style="display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;gap:4px"><button class="b-sm b-prf" data-id="${w.id}">Detail</button><button class="b-sm b-em" data-id="${w.id}" data-n="${w.nama}">+Email</button><button class="b-sm b-del" data-id="${w.id}" data-n="${w.nama}" data-e="${w.emailLinked || ""}">Hapus</button></div>`;
         box.appendChild(div);
       });
       box.querySelectorAll(".b-prf").forEach((b) => b.onclick = () => openM(b.dataset.id));
@@ -678,7 +685,7 @@
       try {
         const snap = await getDocs(collection(db, "tagihan_privat"));
         const rows = [];
-        snap.forEach((ds) => rows.push({ id: ds.id, ...ds.data() }));
+        snap.forEach((ds) => { if (ds.id !== "w_admin") rows.push({ id: ds.id, ...ds.data() }); });
         rows.sort((a, b) => (a.noRumah || "").localeCompare(b.noRumah || "", undefined, { numeric: true }));
         const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
         const bln = bulanIni();
