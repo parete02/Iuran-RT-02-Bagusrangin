@@ -15,6 +15,9 @@
     .box{max-width:520px;margin:0 auto;padding:14px}
     .card{background:#FFF;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
     .priv{border-left:5px solid #0F766E}.adm{background:#FFFBEB;border:1px solid #FDE68A}
+    .info-box{background:#F0FDFA;border:1px solid #99F6E4;border-radius:12px;padding:14px;margin-bottom:16px;font-size:13px;line-height:1.55;color:#1E293B}
+    .info-box ul{margin:8px 0 0;padding-left:18px}
+    .info-box li{margin-bottom:6px}
     .lbl{font-size:11px;font-weight:700;color:#0F766E;text-transform:uppercase}
     .row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
     .badge{padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
@@ -45,9 +48,18 @@
   </header>
 
   <div class="box">
-    <div id="vLogin" class="card" style="padding:26px 18px">
-      <h2 style="margin-top:0;text-align:center">Masuk Aplikasi RT 02</h2>
-      <input type="email" id="inLogEm" placeholder="Email (rt02bagusrangin@gmail.com)" />
+    <div id="vLogin" class="card" style="padding:24px 18px">
+      <h2 style="margin:0 0 10px;text-align:center;font-size:19px;color:#0F766E">Selamat Datang di Aplikasi Iuran Wajib Bulanan RT 02 Bagusrangin</h2>
+      <div class="info-box">
+        <p style="margin:0 0 8px"><strong>Tujuan Aplikasi:</strong> Aplikasi resmi ini dibuat untuk mempermudah pencatatan, pembayaran, dan transparansi administrasi iuran wajib bulanan warga RT 02 Bagusrangin secara tertib, praktis, dan terbuka.</p>
+        <p style="margin:0"><strong>Perlindungan Hak Privasi Warga:</strong></p>
+        <ul>
+          <li><strong>Akses Pribadi Terbatas:</strong> Setiap pengguna terdaftar hanya memiliki akses ke kartu tagihan pribadinya dan tidak dapat melihat rincian nominal maupun bukti pembayaran milik warga RT 02 lainnya.</li>
+          <li><strong>Tertutup untuk Pihak Luar:</strong> Sistem dikhususkan hanya bagi warga RT 02 Bagusrangin yang didaftarkan oleh pengurus RT. Pihak atau warga di luar Bagusrangin tidak dapat masuk maupun mengakses data aplikasi ini.</li>
+          <li><strong>Transparansi Terjaga:</strong> Daftar publik hanya menampilkan status pelunasan warga tanpa mencantumkan nominal uang maupun data sensitif.</li>
+        </ul>
+      </div>
+      <input type="email" id="inLogEm" placeholder="Email terdaftar (misal: rt02bagusrangin@gmail.com)" />
       <input type="password" id="inLogPw" placeholder="Kata Sandi" />
       <button id="btnLogin" type="button" class="btn b-pri">Masuk dengan Email & Sandi</button>
       <div id="errBox" class="err hide"></div>
