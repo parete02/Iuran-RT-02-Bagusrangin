@@ -9,84 +9,72 @@
   <style>
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { margin: 0; background: #F1F5F9; color: #0F172A; padding-bottom: 40px; }
-    header { background: #0F766E; color: #FFF; padding: 18px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
-    header h1 { margin: 0; font-size: 19px; font-weight: 700; }
+    header { background: #0F766E; color: #FFF; padding: 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 18px; }
     header p { margin: 2px 0 0; font-size: 12px; opacity: 0.9; }
-    .btn-logout { background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.4); color: #FFF; padding: 6px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .btn-logout { background: rgba(255,255,255,0.2); border: 1px solid #FFF; color: #FFF; padding: 6px 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
     .container { max-width: 520px; margin: 0 auto; padding: 14px; }
     .card { background: #FFF; border-radius: 14px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
     .private-card { border-left: 5px solid #0F766E; }
     .admin-card { background: #FFFBEB; border: 1px solid #FDE68A; }
-    .label-mini { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: #0F766E; text-transform: uppercase; }
+    .label-mini { font-size: 11px; font-weight: 700; color: #0F766E; text-transform: uppercase; }
     .row-between { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .warga-name { font-size: 19px; font-weight: 700; margin: 4px 0 2px; }
     .warga-sub { font-size: 13px; color: #64748B; margin: 0; }
     .badge { padding: 5px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
-    .badge-lunas { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
-    .badge-wait { background: #FEF9C3; color: #854D0E; border: 1px solid #FDE047; }
-    .badge-belum { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
-    .nominal-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px; margin: 14px 0; text-align: center; }
-    .nominal-amount { font-size: 28px; font-weight: 800; color: #0F172A; margin: 2px 0; }
+    .badge-lunas { background: #DCFCE7; color: #166534; }
+    .badge-wait { background: #FEF9C3; color: #854D0E; }
+    .badge-belum { background: #FEE2E2; color: #991B1B; }
+    .nominal-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px; margin: 12px 0; text-align: center; }
+    .nominal-amount { font-size: 28px; font-weight: 800; }
     .qris-box { background: #F0FDFA; border: 1px solid #99F6E4; border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: center; }
     .qris-img { max-width: 240px; width: 100%; border-radius: 10px; border: 1px solid #CBD5E1; background: #FFF; padding: 6px; margin: 8px auto; display: block; }
-    .btn { width: 100%; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+    .btn { width: 100%; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
     .btn-primary { background: #0F766E; color: #FFF; }
-    .btn-primary:active { background: #115E59; }
-    .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
-    .btn-outline { background: #FFF; color: #0F766E; border: 1.5px solid #0F766E; padding: 9px 12px; font-size: 13px; margin-top: 6px; }
+    .btn-primary:disabled { background: #94A3B8; }
+    .btn-outline { background: #FFF; color: #0F766E; border: 1.5px solid #0F766E; padding: 8px 12px; font-size: 13px; margin-top: 6px; display: inline-block; text-decoration: none; border-radius: 8px; font-weight: 700; }
     .btn-wa { background: #15803D; color: #FFF; margin-bottom: 8px; }
     .btn-reset { background: #DC2626; color: #FFF; }
-    .btn-sm { padding: 6px 9px; font-size: 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; background: #0F766E; color: #FFF; }
-    .btn-undo { background: #FEF3C7; color: #92400E; border: 1px solid #FCD34D; }
-    .btn-del { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
-    .btn-proof { background: #E0F2FE; color: #075985; border: 1px solid #7DD3FC; }
-    .btn-link-email { background: #E2E8F0; color: #1E293B; }
-    input[type="text"], input[type="number"], select, textarea { width: 100%; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #FFF; font-family: inherit; }
+    .btn-sm { padding: 6px 8px; font-size: 12px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; background: #0F766E; color: #FFF; }
+    .btn-undo { background: #FEF3C7; color: #92400E; }
+    .btn-del { background: #FEE2E2; color: #991B1B; }
+    .btn-proof { background: #E0F2FE; color: #075985; }
+    .btn-email { background: #E2E8F0; color: #1E293B; }
+    input, select, textarea { width: 100%; padding: 11px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #FFF; }
     .file-box { border: 1.5px dashed #94A3B8; border-radius: 10px; padding: 10px; margin-bottom: 10px; background: #F8FAFC; text-align: center; }
-    .file-box label { display: block; font-size: 13px; font-weight: 700; color: #0F766E; cursor: pointer; }
-    .preview-img { max-width: 100%; max-height: 220px; border-radius: 8px; margin-top: 8px; border: 1px solid #CBD5E1; object-fit: contain; }
+    .preview-img { max-width: 100%; max-height: 240px; border-radius: 8px; margin-top: 8px; object-fit: contain; }
     .list-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #F1F5F9; gap: 6px; }
-    .list-item:last-child { border-bottom: none; }
-    .login-screen { text-align: center; padding: 42px 20px; }
     .hidden { display: none !important; }
     .admin-form { background: #FFF; padding: 12px; border-radius: 10px; margin-top: 10px; border: 1px solid #FDE68A; }
-    .hint { font-size: 12px; color: #64748B; margin: -6px 0 10px; }
-    .error-box { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-top: 12px; text-align: left; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.7); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .error-box { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 10px; border-radius: 10px; font-size: 13px; margin-top: 12px; text-align: left; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.7); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-card { background: #FFF; border-radius: 16px; padding: 18px; width: 100%; max-width: 440px; max-height: 90vh; overflow-y: auto; }
   </style>
 </head>
 <body>
   <header>
-    <div>
-      <h1>Iuran Wajib RT 02</h1>
-      <p>Bagusrangin • RW 07 Kel. Lebak Gede</p>
-    </div>
+    <div><h1>Iuran Wajib RT 02</h1><p>Bagusrangin • RW 07 Kel. Lebak Gede</p></div>
     <button id="btnLogout" class="btn-logout hidden">Keluar</button>
   </header>
 
   <div class="container">
-    <div id="loginView" class="card login-screen">
+    <div id="loginView" class="card" style="text-align:center; padding:40px 20px;">
       <h2 style="margin-top:0;">Selamat Datang Warga RT 02</h2>
-      <p style="color:#475569; line-height:1.5;">Masuk dengan akun Google untuk melihat rincian tagihan pribadi dan status pembayaran warga.</p>
-      <button id="btnLogin" type="button" class="btn btn-primary" style="margin-top:12px;">Masuk dengan Google</button>
+      <p style="color:#475569;">Masuk dengan akun Google untuk melihat kartu tagihan pribadi dan status pembayaran warga.</p>
+      <button id="btnLogin" type="button" class="btn btn-primary" style="margin-top:10px;">Masuk dengan Google</button>
       <div id="loginError" class="error-box hidden"></div>
     </div>
 
     <div id="unregisteredView" class="card hidden">
       <h3 style="margin-top:0; color:#B45309;">Email Belum Terhubung</h3>
       <p id="unregEmail" style="font-weight:700;"></p>
-      <p style="color:#475569; font-size:14px;">Silakan kirimkan alamat email ini ke pengurus RT 02 Bagusrangin (Pa Andri) agar dihubungkan dengan data rumah Anda.</p>
+      <p style="color:#475569; font-size:14px;">Hubungi pengurus RT 02 Bagusrangin (Pa Andri) agar email Google Anda dihubungkan ke data rumah.</p>
     </div>
 
     <div id="appView" class="hidden">
-      <div id="privateCard" class="card private-card">
+      <div class="card private-card">
         <div class="row-between">
-          <div>
-            <span class="label-mini">Kartu Tagihan Pribadi</span>
-            <div id="myName" class="warga-name">-</div>
-            <p id="myHouse" class="warga-sub">-</p>
-          </div>
+          <div><span class="label-mini">Kartu Tagihan Pribadi</span><div id="myName" class="warga-name">-</div><p id="myHouse" class="warga-sub">-</p></div>
           <span id="myBadge" class="badge badge-belum">Belum Lunas</span>
         </div>
         <div class="nominal-box">
@@ -97,9 +85,9 @@
         <div id="payFormArea">
           <div id="wargaQrisBox" class="qris-box hidden">
             <div style="font-size:12px; font-weight:700; color:#0F766E;">QRIS Pembayaran Iuran RT 02</div>
-            <img id="wargaQrisImg" class="qris-img hidden" alt="QRIS RT 02 Bagusrangin" />
-            <a id="btnDownloadQris" download="QRIS-RT02-Bagusrangin.jpg" class="btn btn-outline hidden" style="display:inline-block; text-decoration:none; width:auto;">Simpan Gambar QRIS</a>
-            <div id="wargaRekInfo" style="font-size:13px; color:#1E293B; margin-top:8px; white-space:pre-line;"></div>
+            <img id="wargaQrisImg" class="qris-img hidden" alt="QRIS RT 02" />
+            <a id="btnDownloadQris" download="QRIS-RT02-Bagusrangin.jpg" class="btn-outline hidden">Simpan Gambar QRIS</a>
+            <div id="wargaRekInfo" style="font-size:13px; margin-top:8px; white-space:pre-line;"></div>
           </div>
 
           <select id="payMethod">
@@ -108,14 +96,14 @@
           </select>
           <input type="text" id="payNote" placeholder="Catatan singkat (opsional, misal: Titip tunai ke Pa Andri)" />
           <div class="file-box">
-            <label for="payFile">📷 Unggah Bukti Bayar QRIS / Foto Serah Terima Tunai</label>
-            <input type="file" id="payFile" accept="image/*" style="margin-top:6px; font-size:13px; max-width:100%;" />
-            <img id="payPreview" class="preview-img hidden" alt="Pratinjau Bukti" />
+            <label for="payFile" style="font-size:13px; font-weight:700; color:#0F766E; cursor:pointer;">📷 Unggah Bukti Bayar QRIS / Foto Serah Terima</label>
+            <input type="file" id="payFile" accept="image/*" style="margin-top:6px; font-size:13px;" />
+            <img id="payPreview" class="preview-img hidden" alt="Pratinjau" />
           </div>
           <button id="btnConfirmPay" type="button" class="btn btn-primary">Kirim Konfirmasi & Bukti Bayar</button>
         </div>
 
-        <div id="mySavedProofBox" class="hidden" style="margin-top:10px; text-align:center;">
+        <div id="mySavedProofBox" class="hidden" style="text-align:center;">
           <div id="myProofMeta" style="font-size:12px; color:#475569; margin-bottom:6px;"></div>
           <img id="mySavedProofImg" class="preview-img hidden" alt="Bukti Tersimpan" />
         </div>
@@ -134,7 +122,6 @@
             <input type="text" id="inRumah" placeholder="No. Rumah / Blok (wajib, misal: No. 05)" />
             <input type="number" id="inNominal" placeholder="Nominal Iuran Bulanan (wajib, misal: 25000)" />
             <input type="text" id="inEmail" placeholder="Email Google Warga (opsional - boleh kosong)" />
-            <div class="hint">*Email boleh dikosongkan dan baru diisi jika warga ingin login sendiri.</div>
             <button id="btnAddWarga" type="button" class="btn btn-primary">Simpan Data Warga</button>
           </div>
         </details>
@@ -143,11 +130,11 @@
           <summary style="font-weight:700; cursor:pointer; color:#92400E;">🖼️ Atur Gambar QRIS RT 02</summary>
           <div class="admin-form">
             <div class="file-box">
-              <label for="qrisFile">Pilih / Ganti Gambar QRIS Kas RT 02</label>
-              <input type="file" id="qrisFile" accept="image/*" style="margin-top:6px; font-size:13px; max-width:100%;" />
+              <label for="qrisFile" style="font-size:13px; font-weight:700; color:#0F766E; cursor:pointer;">Pilih / Ganti Gambar QRIS Kas RT 02</label>
+              <input type="file" id="qrisFile" accept="image/*" style="margin-top:6px; font-size:13px;" />
               <img id="adminQrisPreview" class="preview-img hidden" alt="Pratinjau QRIS" />
             </div>
-            <textarea id="inRekInfo" rows="2" placeholder="Keterangan QRIS (opsional, misal: NMID / Nama Merchant QRIS RT 02 Bagusrangin)"></textarea>
+            <textarea id="inRekInfo" rows="2" placeholder="Keterangan QRIS (opsional)"></textarea>
             <button id="btnSaveQris" type="button" class="btn btn-primary">Simpan Gambar QRIS</button>
           </div>
         </details>
@@ -161,54 +148,63 @@
     </div>
   </div>
 
-  <!-- Modal Pratinjau & Konfirmasi Bukti untuk Admin -->
   <div id="proofModal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="row-between" style="margin-bottom:8px;">
-        <strong id="modalTitle" style="font-size:17px;">Bukti Pembayaran</strong>
-        <button id="btnCloseModal" type="button" class="btn-sm btn-link-email">Tutup</button>
+        <strong id="modalTitle" style="font-size:16px;">Bukti Pembayaran</strong>
+        <button id="btnCloseModal" type="button" class="btn-sm btn-email">Tutup</button>
       </div>
-      <div id="modalDetails" style="font-size:13px; color:#334155; line-height:1.5; margin-bottom:10px;"></div>
+      <div id="modalDetails" style="font-size:13px; line-height:1.5; margin-bottom:10px;"></div>
       <div id="modalImgWrap" style="text-align:center; margin-bottom:12px;"></div>
-
-      <div id="adminUploadWrap" class="file-box">
-        <label for="adminProofFile">📷 Tambah / Ganti Foto Serah Terima Tunai (Admin)</label>
-        <input type="file" id="adminProofFile" accept="image/*" style="margin-top:6px; font-size:13px; max-width:100%;" />
+      <div class="file-box">
+        <label for="adminProofFile" style="font-size:13px; font-weight:700; color:#0F766E; cursor:pointer;">📷 Unggah Foto Serah Terima Tunai (Admin)</label>
+        <input type="file" id="adminProofFile" accept="image/*" style="margin-top:6px; font-size:13px;" />
       </div>
-
       <button id="btnModalConfirmLunas" type="button" class="btn btn-primary">✅ Sah & Konfirmasi Lunas</button>
     </div>
   </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
-    const firebaseConfig = {
+    const app = initializeApp({
       apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
       authDomain: "iuran-wajib-rt-02.firebaseapp.com",
       projectId: "iuran-wajib-rt-02",
       storageBucket: "iuran-wajib-rt-02.firebasestorage.app",
       messagingSenderId: "1094291576795",
-      appId: "1:1094291576795:web:2fbe803485650c286479fe",
-      measurementId: "G-HBVWSQ8661"
-    };
-
-    const app = initializeApp(firebaseConfig);
+      appId: "1:1094291576795:web:2fbe803485650c286479fe"
+    });
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
 
-    let currentUserData = null;
-    let publicWargaList = [];
-    let compressedBase64 = "";
-    let qrisBase64 = "";
-    let activeModalWargaId = null;
-
+    let currentUserData = null, publicWargaList = [], compressedBase64 = "", qrisBase64 = "", activeModalWargaId = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const errBox = document.getElementById("loginError");
     const btnLogin = document.getElementById("btnLogin");
+
+    function showError(msg) {
+      errBox.textContent = msg;
+      errBox.classList.remove("hidden");
+      btnLogin.disabled = false;
+      btnLogin.textContent = "Masuk dengan Google";
+    }
+
+    getRedirectResult(auth).catch((e) => showError("Error Login: " + e.code + " — " + e.message));
+
+    btnLogin.onclick = async () => {
+      errBox.classList.add("hidden");
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Mengalihkan ke Google...";
+      try { await signInWithRedirect(auth, provider); }
+      catch (e) { showError("Error: " + e.code + " — " + e.message); }
+    };
+
+    document.getElementById("btnLogout").onclick = () => signOut(auth);
 
     function compressImage(file, maxW = 700, quality = 0.65) {
       return new Promise((resolve, reject) => {
@@ -220,8 +216,7 @@
             const canvas = document.createElement("canvas");
             canvas.width = Math.round(img.width * scale);
             canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL("image/jpeg", quality));
           };
           img.onerror = reject;
@@ -232,30 +227,207 @@
       });
     }
 
-    document.getElementById("payFile").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      compressedBase64 = await compressImage(file, 700, 0.65);
+    document.getElementById("payFile").onchange = async (e) => {
+      if (!e.target.files[0]) return;
+      compressedBase64 = await compressImage(e.target.files[0], 700, 0.65);
       const prev = document.getElementById("payPreview");
       prev.src = compressedBase64;
       prev.classList.remove("hidden");
-    });
+    };
 
-    document.getElementById("qrisFile").addEventListener("change", async (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      qrisBase64 = await compressImage(file, 900, 0.85);
+    document.getElementById("qrisFile").onchange = async (e) => {
+      if (!e.target.files[0]) return;
+      qrisBase64 = await compressImage(e.target.files[0], 900, 0.85);
       const prev = document.getElementById("adminQrisPreview");
       prev.src = qrisBase64;
       prev.classList.remove("hidden");
+    };
+
+    onAuthStateChanged(auth, async (user) => {
+      document.getElementById("loginView").classList.toggle("hidden", !!user);
+      document.getElementById("btnLogout").classList.toggle("hidden", !user);
+      document.getElementById("unregisteredView").classList.add("hidden");
+      document.getElementById("appView").classList.add("hidden");
+      if (!user) { btnLogin.disabled = false; btnLogin.textContent = "Masuk dengan Google"; return; }
+
+      try {
+        const email = user.email.toLowerCase();
+        const userSnap = await getDoc(doc(db, "users", email));
+        if (!userSnap.exists()) {
+          document.getElementById("unregEmail").textContent = email;
+          document.getElementById("unregisteredView").classList.remove("hidden");
+          return;
+        }
+        currentUserData = { email, ...userSnap.data() };
+        document.getElementById("appView").classList.remove("hidden");
+        document.getElementById("adminPanel").classList.toggle("hidden", currentUserData.role !== "admin");
+        listenQrisInfo();
+        loadPrivateCard(currentUserData.wargaId);
+        listenPublicList();
+      } catch (e) { alert("Error database: " + e.message); }
     });
 
-    function showError(msg) {
-      errBox.textContent = msg;
-      errBox.classList.remove("hidden");
-      btnLogin.disabled = false;
-      btnLogin.textContent = "Masuk dengan Google";
+    function listenQrisInfo() {
+      onSnapshot(doc(db, "status_publik", "_info_qris"), (snap) => {
+        const box = document.getElementById("wargaQrisBox"), img = document.getElementById("wargaQrisImg"), dl = document.getElementById("btnDownloadQris");
+        if (!snap.exists()) return box.classList.add("hidden");
+        const d = snap.data();
+        if (!d.qrisFoto && !(d.rekInfo || "").trim()) return box.classList.add("hidden");
+        box.classList.remove("hidden");
+        if (d.qrisFoto) {
+          qrisBase64 = d.qrisFoto;
+          img.src = d.qrisFoto; img.classList.remove("hidden");
+          dl.href = d.qrisFoto; dl.classList.remove("hidden");
+          document.getElementById("adminQrisPreview").src = d.qrisFoto;
+          document.getElementById("adminQrisPreview").classList.remove("hidden");
+        }
+        document.getElementById("wargaRekInfo").textContent = d.rekInfo || "";
+      });
     }
 
-    getRedirectResult(auth).catch((err) => {
-      showError("Gagal login: " + err.code + " — "
+    document.getElementById("btnSaveQris").onclick = async () => {
+      await setDoc(doc(db, "status_publik", "_info_qris"), { isMeta: true, qrisFoto: qrisBase64 || "", rekInfo: document.getElementById("inRekInfo").value.trim() });
+      alert("Gambar QRIS RT 02 berhasil disimpan!");
+    };
+
+    function loadPrivateCard(wargaId) {
+      onSnapshot(doc(db, "tagihan_privat", wargaId), (snap) => {
+        if (!snap.exists()) return;
+        const d = snap.data();
+        document.getElementById("myName").textContent = d.nama;
+        document.getElementById("myHouse").textContent = d.noRumah;
+        document.getElementById("myNominal").textContent = fmtRp(d.nominal);
+        const badge = document.getElementById("myBadge"), payArea = document.getElementById("payFormArea"), savedBox = document.getElementById("mySavedProofBox"), savedImg = document.getElementById("mySavedProofImg");
+        if (d.lunas || d.menungguVerifikasi) {
+          badge.className = d.lunas ? "badge badge-lunas" : "badge badge-wait";
+          badge.textContent = d.lunas ? "✅ Lunas" : "Menunggu Konfirmasi";
+          payArea.classList.add("hidden");
+          savedBox.classList.remove("hidden");
+          document.getElementById("myProofMeta").textContent = (d.lunas ? "Lunas • " : "Menunggu Konfirmasi • ") + (d.metodeBayar || "-");
+          if (d.buktiFoto) { savedImg.src = d.buktiFoto; savedImg.classList.remove("hidden"); } else savedImg.classList.add("hidden");
+        } else {
+          badge.className = "badge badge-belum"; badge.textContent = "Belum Lunas";
+          payArea.classList.remove("hidden"); savedBox.classList.add("hidden");
+        }
+      });
+    }
+
+    document.getElementById("btnConfirmPay").onclick = async () => {
+      if (!compressedBase64 && !confirm("Kirim konfirmasi tanpa melampirkan foto bukti?")) return;
+      const id = currentUserData.wargaId;
+      await updateDoc(doc(db, "tagihan_privat", id), { menungguVerifikasi: true, metodeBayar: document.getElementById("payMethod").value, catatanBayar: document.getElementById("payNote").value.trim(), waktuKirim: new Date().toLocaleString("id-ID"), buktiFoto: compressedBase64 || "" });
+      await updateDoc(doc(db, "status_publik", id), { menungguVerifikasi: true, adaBukti: !!compressedBase64 });
+      compressedBase64 = ""; document.getElementById("payPreview").classList.add("hidden");
+    };
+
+    function listenPublicList() {
+      onSnapshot(collection(db, "status_publik"), (snap) => {
+        publicWargaList = [];
+        snap.forEach((docSnap) => { if (docSnap.id !== "_info_qris") publicWargaList.push({ id: docSnap.id, ...docSnap.data() }); });
+        publicWargaList.sort((a, b) => (a.noRumah || "").localeCompare(b.noRumah || "", undefined, { numeric: true }));
+        renderList();
+      });
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = publicWargaList.filter((w) => (w.nama || "").toLowerCase().includes(q) || (w.noRumah || "").toLowerCase().includes(q));
+      document.getElementById("adminSummary").textContent = `Terkumpul: ${publicWargaList.filter((w) => w.lunas).length} dari ${publicWargaList.length} warga sudah lunas.`;
+      const container = document.getElementById("publicList");
+      container.innerHTML = "";
+      const isAdmin = currentUserData?.role === "admin";
+
+      filtered.forEach((w) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        const statusHtml = w.lunas ? `<span class="badge badge-lunas">✅ Lunas</span>` : w.menungguVerifikasi ? `<span class="badge badge-wait">Menunggu Konfirmasi</span>` : `<span class="badge badge-belum">Belum Lunas</span>`;
+        const delBtn = w.id !== "w_admin" ? `<button class="btn-sm btn-del" data-id="${w.id}" data-nama="${w.nama}" data-email="${w.emailLinked || ""}">Hapus</button>` : "";
+        const adminBtns = isAdmin ? `<button class="btn-sm btn-proof" data-id="${w.id}">Bukti</button>${!w.lunas ? `<button class="btn-sm btn-lunas" data-id="${w.id}" data-nama="${w.nama}">Lunas</button>` : `<button class="btn-sm btn-undo" data-id="${w.id}" data-nama="${w.nama}">Batal</button>`}<button class="btn-sm btn-email" data-id="${w.id}" data-nama="${w.nama}">+Email</button>${delBtn}` : "";
+        div.innerHTML = `<div><div style="font-weight:700; font-size:15px;">${w.nama}</div><div style="font-size:12px; color:#64748B;">${w.noRumah}${w.adaBukti ? " • 📎 Bukti" : ""}${w.emailTerhubung ? " • 🔗 Email" : ""}</div></div><div style="display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:4px;">${statusHtml}${adminBtns}</div>`;
+        container.appendChild(div);
+      });
+
+      if (!isAdmin) return;
+      container.querySelectorAll(".btn-proof").forEach((b) => b.onclick = () => openProofModal(b.dataset.id));
+      container.querySelectorAll(".btn-lunas").forEach((b) => b.onclick = async () => {
+        if (!confirm(`Konfirmasi ${b.dataset.nama} LUNAS?`)) return;
+        await updateDoc(doc(db, "status_publik", b.dataset.id), { lunas: true, menungguVerifikasi: false });
+        await updateDoc(doc(db, "tagihan_privat", b.dataset.id), { lunas: true, menungguVerifikasi: false });
+      });
+      container.querySelectorAll(".btn-undo").forEach((b) => b.onclick = async () => {
+        if (!confirm(`Batalkan lunas ${b.dataset.nama}?`)) return;
+        await updateDoc(doc(db, "status_publik", b.dataset.id), { lunas: false, menungguVerifikasi: false });
+        await updateDoc(doc(db, "tagihan_privat", b.dataset.id), { lunas: false, menungguVerifikasi: false });
+      });
+      container.querySelectorAll(".btn-email").forEach((b) => b.onclick = async () => {
+        const em = (prompt(`Gmail untuk ${b.dataset.nama}:`) || "").trim().toLowerCase();
+        if (!em.includes("@")) return;
+        await setDoc(doc(db, "users", em), { role: "warga", wargaId: b.dataset.id, nama: b.dataset.nama });
+        await updateDoc(doc(db, "status_publik", b.dataset.id), { emailTerhubung: true, emailLinked: em });
+        await updateDoc(doc(db, "tagihan_privat", b.dataset.id), { emailLinked: em });
+        alert("Email berhasil dihubungkan!");
+      });
+      container.querySelectorAll(".btn-del").forEach((b) => b.onclick = async () => {
+        if (!confirm(`Hapus permanen data "${b.dataset.nama}" dari RT 02 Bagusrangin?`)) return;
+        await deleteDoc(doc(db, "status_publik", b.dataset.id));
+        await deleteDoc(doc(db, "tagihan_privat", b.dataset.id));
+        if (b.dataset.email) await deleteDoc(doc(db, "users", b.dataset.email));
+        alert("Data warga berhasil dihapus.");
+      });
+    }
+
+    async function openProofModal(wargaId) {
+      activeModalWargaId = wargaId;
+      const snap = await getDoc(doc(db, "tagihan_privat", wargaId));
+      if (!snap.exists()) return;
+      const d = snap.data();
+      document.getElementById("modalTitle").textContent = `${d.nama} (${d.noRumah})`;
+      document.getElementById("modalDetails").innerHTML = `<strong>Nominal:</strong> ${fmtRp(d.nominal)}<br><strong>Metode:</strong> ${d.metodeBayar || "-"}<br><strong>Waktu:</strong> ${d.waktuKirim || "-"}<br><strong>Catatan:</strong> ${d.catatanBayar || "-"}`;
+      document.getElementById("modalImgWrap").innerHTML = d.buktiFoto ? `<img src="${d.buktiFoto}" class="preview-img" style="max-height:320px;" />` : `<div style="padding:12px; background:#F8FAFC; border-radius:8px; font-size:13px; color:#64748B;">Belum ada foto bukti terlampir.</div>`;
+      document.getElementById("btnModalConfirmLunas").classList.toggle("hidden", !!d.lunas);
+      document.getElementById("proofModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnCloseModal").onclick = () => document.getElementById("proofModal").classList.add("hidden");
+    document.getElementById("adminProofFile").onchange = async (e) => {
+      if (!e.target.files[0] || !activeModalWargaId) return;
+      const base64 = await compressImage(e.target.files[0], 700, 0.65);
+      await updateDoc(doc(db, "tagihan_privat", activeModalWargaId), { buktiFoto: base64, metodeBayar: "Tunai / Serah Terima Langsung (Admin)", waktuKirim: new Date().toLocaleString("id-ID") });
+      await updateDoc(doc(db, "status_publik", activeModalWargaId), { adaBukti: true });
+      openProofModal(activeModalWargaId);
+    };
+    document.getElementById("btnModalConfirmLunas").onclick = async () => {
+      await updateDoc(doc(db, "status_publik", activeModalWargaId), { lunas: true, menungguVerifikasi: false });
+      await updateDoc(doc(db, "tagihan_privat", activeModalWargaId), { lunas: true, menungguVerifikasi: false });
+      document.getElementById("proofModal").classList.add("hidden");
+    };
+
+    document.getElementById("searchInput").oninput = renderList;
+    document.getElementById("btnAddWarga").onclick = async () => {
+      const nama = document.getElementById("inNama").value.trim(), noRumah = document.getElementById("inRumah").value.trim(), nominal = Number(document.getElementById("inNominal").value), email = document.getElementById("inEmail").value.trim().toLowerCase();
+      if (!nama || !noRumah || !nominal) return alert("Nama, No. Rumah, dan Nominal wajib diisi!");
+      const wargaId = "w_" + Date.now(), hasEmail = email.includes("@");
+      if (hasEmail) await setDoc(doc(db, "users", email), { role: "warga", wargaId, nama });
+      await setDoc(doc(db, "status_publik", wargaId), { nama, noRumah, lunas: false, menungguVerifikasi: false, adaBukti: false, emailTerhubung: hasEmail, emailLinked: hasEmail ? email : "" });
+      await setDoc(doc(db, "tagihan_privat", wargaId), { nama, noRumah, nominal, lunas: false, menungguVerifikasi: false, buktiFoto: "", emailLinked: hasEmail ? email : "" });
+      document.getElementById("inNama").value = ""; document.getElementById("inRumah").value = ""; document.getElementById("inNominal").value = ""; document.getElementById("inEmail").value = "";
+      alert("Data warga berhasil disimpan!");
+    };
+
+    document.getElementById("btnCopyWa").onclick = () => {
+      const belum = publicWargaList.filter((w) => !w.lunas).map((w, i) => `${i + 1}. ${w.nama} (${w.noRumah})`);
+      navigator.clipboard.writeText(`*Pengingat Iuran Wajib RT 02 Bagusrangin*\n\nAssalamu'alaikum Wr. Wb. Bapak/Ibu warga RT 02, mengingatkan pembayaran iuran wajib bulan ini (jatuh tempo tgl 10).\n\nDaftar yang belum tercatat lunas:\n${belum.length ? belum.join("\n") : "Alhamdulillah sudah lunas semua!"}\n\nCek & konfirmasi pembayaran melalui aplikasi:\n${window.location.href}\n\nHatur nuhun.`);
+      alert("Pesan pengingat WA berhasil disalin!");
+    };
+
+    document.getElementById("btnResetMonth").onclick = async () => {
+      if (!confirm("Reset semua warga menjadi Belum Lunas untuk bulan baru?")) return;
+      for (const w of publicWargaList) {
+        await updateDoc(doc(db, "status_publik", w.id), { lunas: false, menungguVerifikasi: false, adaBukti: false });
+        await updateDoc(doc(db, "tagihan_privat", w.id), { lunas: false, menungguVerifikasi: false, buktiFoto: "", catatanBayar: "" });
+      }
+      alert("Semua status & bukti telah direset untuk bulan baru!");
+    };
+  </script>
+</body>
+</html>
