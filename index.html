@@ -31,7 +31,9 @@
     .btn{width:100%;border:none;border-radius:10px;padding:13px;font-size:15px;font-weight:700;cursor:pointer}
     .b-pri{background:#0F766E;color:#FFF}.b-pri:disabled{background:#94A3B8}
     .b-sec{background:#F1F5F9;color:#0F766E;border:1.5px solid #0F766E;margin-top:10px}
-    .b-wa{background:#15803D;color:#FFF;margin-bottom:8px}.b-rst{background:#DC2626;color:#FFF}
+    .b-wa{background:#15803D;color:#FFF;margin-bottom:8px}
+    .b-csv{background:#0369A1;color:#FFF;margin-bottom:8px}
+    .b-rst{background:#DC2626;color:#FFF}
     .b-sm{padding:6px 8px;font-size:12px;border-radius:8px;border:none;font-weight:700;background:#0F766E;color:#FFF;cursor:pointer}
     .b-undo{background:#FEF3C7;color:#92400E}.b-del{background:#FEE2E2;color:#991B1B}.b-prf{background:#E0F2FE;color:#075985}.b-em{background:#E2E8F0;color:#1E293B}
     input,select,textarea{width:100%;padding:12px;border:1px solid #CBD5E1;border-radius:10px;font-size:15px;margin-bottom:10px;background:#FFF}
@@ -91,7 +93,7 @@
       <div style="font-size:36px;margin-bottom:8px">⏳</div>
       <h3 style="margin:0 0 8px;color:#1D4ED8">Menunggu Persetujuan Pengurus RT 02</h3>
       <p id="pendInfo" style="font-weight:700;margin:0 0 10px"></p>
-      <p style="font-size:14px;color:#475569;line-height:1.5;margin:0">Pendaftaran Anda telah diterima. Demi menjaga privasi warga RT 02 Bagusrangin, akun baru dapat digunakan setelah diverifikasi dan disetujui oleh Ketua RT 02 (Pa Andri).</p>
+      <p style="font-size:14px;color:#475569;line-height:1.5;margin:0">Pendaftaran Anda telah diterima. Demi menjaga privasi warga RT 02 Bagusrangin, akun baru dapat digunakan setelah diverifikasi dan disetujui oleh Ketua RT 02 (Parete 02 Bagusrangin).</p>
     </div>
 
     <div id="vApp" class="hide">
@@ -145,6 +147,7 @@
         <div class="lbl" style="color:#92400E">Panel Pengurus RT 02</div>
         <p id="admSum" style="font-size:16px;font-weight:700;margin:6px 0 12px">Memuat...</p>
         <button id="btnWa" type="button" class="btn b-wa">Salin Pengingat Grup WA (Tanpa Nominal)</button>
+        <button id="btnCsv" type="button" class="btn b-csv">📥 Unduh Rekap Arsip Bulanan (Excel / CSV)</button>
         <button id="btnRst" type="button" class="btn b-rst">Reset Status Bulan Baru</button>
 
         <details style="margin-top:12px">
@@ -200,7 +203,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const app = initializeApp({
       apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
@@ -481,8 +484,42 @@
       alert("Pesan pengingat WA disalin!");
     };
 
+    $("btnCsv").onclick = async () => {
+      $("btnCsv").disabled = true; $("btnCsv").textContent = "Menyiapkan File Arsip...";
+      try {
+        const snap = await getDocs(collection(db, "tagihan_privat"));
+        const rows = [];
+        snap.forEach((ds) => rows.push({ id: ds.id, ...ds.data() }));
+        rows.sort((a, b) => (a.noRumah || "").localeCompare(b.noRumah || "", undefined, { numeric: true }));
+        const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const bln = bulanIni();
+        let totalLunas = 0;
+        const lines = [
+          `"REKAP ARSIP IURAN WAJIB RT 02 BAGUSRANGIN - PERIODE ${bln.toUpperCase()}"`,
+          `"Tanggal Unduh: ${new Date().toLocaleString("id-ID")}"`,
+          "",
+          ["No", "Nama Warga", "No. Rumah / Blok", "Nominal Iuran (Rp)", "Status", "Metode Bayar", "Waktu Konfirmasi", "Catatan", "No. WA", "Email Terhubung"].map(esc).join(",")
+        ];
+        rows.forEach((w, i) => {
+          const st = w.lunas ? "Lunas" : w.menungguVerifikasi ? "Menunggu Konfirmasi" : "Belum Lunas";
+          if (w.lunas) totalLunas += Number(w.nominal || 0);
+          lines.push([i + 1, w.nama, w.noRumah, Number(w.nominal || 0), st, w.metodeBayar || "-", w.waktuKirim || "-", w.catatanBayar || "-", w.wa || "-", w.emailLinked || "-"].map(esc).join(","));
+        });
+        lines.push("", `"","","TOTAL TERKUMPUL (LUNAS)",${totalLunas},"","","","","",""`);
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `Arsip_Iuran_RT02_${bln.replace(/\s+/g, "_")}.csv`;
+        document.body.appendChild(a); a.click(); a.remove();
+      } catch (e) {
+        alert("Gagal mengunduh arsip: " + e.message);
+      } finally {
+        $("btnCsv").disabled = false; $("btnCsv").textContent = "📥 Unduh Rekap Arsip Bulanan (Excel / CSV)";
+      }
+    };
+
     $("btnRst").onclick = async () => {
-      if (!confirm("Reset semua warga menjadi Lampu Merah (Belum Lunas) untuk bulan baru? Riwayat bulanan tetap aman tersimpan.")) return;
+      if (!confirm("Reset semua warga menjadi Lampu Merah (Belum Lunas) untuk bulan baru? Pastikan Anda sudah mengunduh arsip bulan ini jika diperlukan.")) return;
       for (const w of list) {
         await updateDoc(doc(db, "status_publik", w.id), { lunas: false, menungguVerifikasi: false, adaBukti: false });
         await updateDoc(doc(db, "tagihan_privat", w.id), { lunas: false, menungguVerifikasi: false, buktiFoto: "", catatanBayar: "" });
