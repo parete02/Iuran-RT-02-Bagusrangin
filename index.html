@@ -166,7 +166,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const app = initializeApp({
@@ -180,28 +180,20 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
 
     let currentUserData = null, publicWargaList = [], compressedBase64 = "", qrisBase64 = "", activeModalWargaId = null;
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
     const errBox = document.getElementById("loginError");
     const btnLogin = document.getElementById("btnLogin");
 
-    function showError(msg) {
-      errBox.textContent = msg;
-      errBox.classList.remove("hidden");
-      btnLogin.disabled = false;
-      btnLogin.textContent = "Masuk dengan Google";
-    }
-
-    getRedirectResult(auth).catch((e) => showError("Error Login: " + e.code + " — " + e.message));
-
     btnLogin.onclick = async () => {
       errBox.classList.add("hidden");
-      btnLogin.disabled = true;
-      btnLogin.textContent = "Mengalihkan ke Google...";
-      try { await signInWithRedirect(auth, provider); }
-      catch (e) { showError("Error: " + e.code + " — " + e.message); }
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        errBox.textContent = "Error Login: " + e.code + " — " + e.message;
+        errBox.classList.remove("hidden");
+      }
     };
 
     document.getElementById("btnLogout").onclick = () => signOut(auth);
@@ -248,7 +240,7 @@
       document.getElementById("btnLogout").classList.toggle("hidden", !user);
       document.getElementById("unregisteredView").classList.add("hidden");
       document.getElementById("appView").classList.add("hidden");
-      if (!user) { btnLogin.disabled = false; btnLogin.textContent = "Masuk dengan Google"; return; }
+      if (!user) return;
 
       try {
         const email = user.email.toLowerCase();
@@ -264,7 +256,10 @@
         listenQrisInfo();
         loadPrivateCard(currentUserData.wargaId);
         listenPublicList();
-      } catch (e) { alert("Error database: " + e.message); }
+      } catch (e) {
+        errBox.textContent = "Error database: " + e.message;
+        errBox.classList.remove("hidden");
+      }
     });
 
     function listenQrisInfo() {
@@ -340,94 +335,4 @@
       filtered.forEach((w) => {
         const div = document.createElement("div");
         div.className = "list-item";
-        const statusHtml = w.lunas ? `<span class="badge badge-lunas">✅ Lunas</span>` : w.menungguVerifikasi ? `<span class="badge badge-wait">Menunggu Konfirmasi</span>` : `<span class="badge badge-belum">Belum Lunas</span>`;
-        const delBtn = w.id !== "w_admin" ? `<button class="btn-sm btn-del" data-id="${w.id}" data-nama="${w.nama}" data-email="${w.emailLinked || ""}">Hapus</button>` : "";
-        const adminBtns = isAdmin ? `<button class="btn-sm btn-proof" data-id="${w.id}">Bukti</button>${!w.lunas ? `<button class="btn-sm btn-lunas" data-id="${w.id}" data-nama="${w.nama}">Lunas</button>` : `<button class="btn-sm btn-undo" data-id="${w.id}" data-nama="${w.nama}">Batal</button>`}<button class="btn-sm btn-email" data-id="${w.id}" data-nama="${w.nama}">+Email</button>${delBtn}` : "";
-        div.innerHTML = `<div><div style="font-weight:700; font-size:15px;">${w.nama}</div><div style="font-size:12px; color:#64748B;">${w.noRumah}${w.adaBukti ? " • 📎 Bukti" : ""}${w.emailTerhubung ? " • 🔗 Email" : ""}</div></div><div style="display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:4px;">${statusHtml}${adminBtns}</div>`;
-        container.appendChild(div);
-      });
-
-      if (!isAdmin) return;
-      container.querySelectorAll(".btn-proof").forEach((b) => b.onclick = () => openProofModal(b.dataset.id));
-      container.querySelectorAll(".btn-lunas").forEach((b) => b.onclick = async () => {
-        if (!confirm(`Konfirmasi ${b.dataset.nama} LUNAS?`)) return;
-        await updateDoc(doc(db, "status_publik", b.dataset.id), { lunas: true, menungguVerifikasi: false });
-        await updateDoc(doc(db, "tagihan_privat", b.dataset.id), { lunas: true, menungguVerifikasi: false });
-      });
-      container.querySelectorAll(".btn-undo").forEach((b) => b.onclick = async () => {
-        if (!confirm(`Batalkan lunas ${b.dataset.nama}?`)) return;
-        await updateDoc(doc(db, "status_publik", b.dataset.id), { lunas: false, menungguVerifikasi: false });
-        await updateDoc(doc(db, "tagihan_privat", b.dataset.id), { lunas: false, menungguVerifikasi: false });
-      });
-      container.querySelectorAll(".btn-email").forEach((b) => b.onclick = async () => {
-        const em = (prompt(`Gmail untuk ${b.dataset.nama}:`) || "").trim().toLowerCase();
-        if (!em.includes("@")) return;
-        await setDoc(doc(db, "users", em), { role: "warga", wargaId: b.dataset.id, nama: b.dataset.nama });
-        await updateDoc(doc(db, "status_publik", b.dataset.id), { emailTerhubung: true, emailLinked: em });
-        await updateDoc(doc(db, "tagihan_privat", b.dataset.id), { emailLinked: em });
-        alert("Email berhasil dihubungkan!");
-      });
-      container.querySelectorAll(".btn-del").forEach((b) => b.onclick = async () => {
-        if (!confirm(`Hapus permanen data "${b.dataset.nama}" dari RT 02 Bagusrangin?`)) return;
-        await deleteDoc(doc(db, "status_publik", b.dataset.id));
-        await deleteDoc(doc(db, "tagihan_privat", b.dataset.id));
-        if (b.dataset.email) await deleteDoc(doc(db, "users", b.dataset.email));
-        alert("Data warga berhasil dihapus.");
-      });
-    }
-
-    async function openProofModal(wargaId) {
-      activeModalWargaId = wargaId;
-      const snap = await getDoc(doc(db, "tagihan_privat", wargaId));
-      if (!snap.exists()) return;
-      const d = snap.data();
-      document.getElementById("modalTitle").textContent = `${d.nama} (${d.noRumah})`;
-      document.getElementById("modalDetails").innerHTML = `<strong>Nominal:</strong> ${fmtRp(d.nominal)}<br><strong>Metode:</strong> ${d.metodeBayar || "-"}<br><strong>Waktu:</strong> ${d.waktuKirim || "-"}<br><strong>Catatan:</strong> ${d.catatanBayar || "-"}`;
-      document.getElementById("modalImgWrap").innerHTML = d.buktiFoto ? `<img src="${d.buktiFoto}" class="preview-img" style="max-height:320px;" />` : `<div style="padding:12px; background:#F8FAFC; border-radius:8px; font-size:13px; color:#64748B;">Belum ada foto bukti terlampir.</div>`;
-      document.getElementById("btnModalConfirmLunas").classList.toggle("hidden", !!d.lunas);
-      document.getElementById("proofModal").classList.remove("hidden");
-    }
-
-    document.getElementById("btnCloseModal").onclick = () => document.getElementById("proofModal").classList.add("hidden");
-    document.getElementById("adminProofFile").onchange = async (e) => {
-      if (!e.target.files[0] || !activeModalWargaId) return;
-      const base64 = await compressImage(e.target.files[0], 700, 0.65);
-      await updateDoc(doc(db, "tagihan_privat", activeModalWargaId), { buktiFoto: base64, metodeBayar: "Tunai / Serah Terima Langsung (Admin)", waktuKirim: new Date().toLocaleString("id-ID") });
-      await updateDoc(doc(db, "status_publik", activeModalWargaId), { adaBukti: true });
-      openProofModal(activeModalWargaId);
-    };
-    document.getElementById("btnModalConfirmLunas").onclick = async () => {
-      await updateDoc(doc(db, "status_publik", activeModalWargaId), { lunas: true, menungguVerifikasi: false });
-      await updateDoc(doc(db, "tagihan_privat", activeModalWargaId), { lunas: true, menungguVerifikasi: false });
-      document.getElementById("proofModal").classList.add("hidden");
-    };
-
-    document.getElementById("searchInput").oninput = renderList;
-    document.getElementById("btnAddWarga").onclick = async () => {
-      const nama = document.getElementById("inNama").value.trim(), noRumah = document.getElementById("inRumah").value.trim(), nominal = Number(document.getElementById("inNominal").value), email = document.getElementById("inEmail").value.trim().toLowerCase();
-      if (!nama || !noRumah || !nominal) return alert("Nama, No. Rumah, dan Nominal wajib diisi!");
-      const wargaId = "w_" + Date.now(), hasEmail = email.includes("@");
-      if (hasEmail) await setDoc(doc(db, "users", email), { role: "warga", wargaId, nama });
-      await setDoc(doc(db, "status_publik", wargaId), { nama, noRumah, lunas: false, menungguVerifikasi: false, adaBukti: false, emailTerhubung: hasEmail, emailLinked: hasEmail ? email : "" });
-      await setDoc(doc(db, "tagihan_privat", wargaId), { nama, noRumah, nominal, lunas: false, menungguVerifikasi: false, buktiFoto: "", emailLinked: hasEmail ? email : "" });
-      document.getElementById("inNama").value = ""; document.getElementById("inRumah").value = ""; document.getElementById("inNominal").value = ""; document.getElementById("inEmail").value = "";
-      alert("Data warga berhasil disimpan!");
-    };
-
-    document.getElementById("btnCopyWa").onclick = () => {
-      const belum = publicWargaList.filter((w) => !w.lunas).map((w, i) => `${i + 1}. ${w.nama} (${w.noRumah})`);
-      navigator.clipboard.writeText(`*Pengingat Iuran Wajib RT 02 Bagusrangin*\n\nAssalamu'alaikum Wr. Wb. Bapak/Ibu warga RT 02, mengingatkan pembayaran iuran wajib bulan ini (jatuh tempo tgl 10).\n\nDaftar yang belum tercatat lunas:\n${belum.length ? belum.join("\n") : "Alhamdulillah sudah lunas semua!"}\n\nCek & konfirmasi pembayaran melalui aplikasi:\n${window.location.href}\n\nHatur nuhun.`);
-      alert("Pesan pengingat WA berhasil disalin!");
-    };
-
-    document.getElementById("btnResetMonth").onclick = async () => {
-      if (!confirm("Reset semua warga menjadi Belum Lunas untuk bulan baru?")) return;
-      for (const w of publicWargaList) {
-        await updateDoc(doc(db, "status_publik", w.id), { lunas: false, menungguVerifikasi: false, adaBukti: false });
-        await updateDoc(doc(db, "tagihan_privat", w.id), { lunas: false, menungguVerifikasi: false, buktiFoto: "", catatanBayar: "" });
-      }
-      alert("Semua status & bukti telah direset untuk bulan baru!");
-    };
-  </script>
-</body>
-</html>
+        const statusHtml = w.lunas ? `<span class="badge badge-lunas">✅ Lunas</span>` : w.menungguVerifikasi ? `<span class="badge badge-wait">Menunggu Konfirmasi</span>` : `<span class="bad
