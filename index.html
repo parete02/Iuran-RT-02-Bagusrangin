@@ -27,8 +27,9 @@
     .badge-belum { background: #FEF3C7; color: #92400E; }
     .nominal-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 12px; margin: 14px 0; text-align: center; }
     .nominal-amount { font-size: 28px; font-weight: 800; color: #0F172A; margin: 2px 0; }
-    .btn { width: 100%; border: none; border-radius: 10px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .btn { width: 100%; border: none; border-radius: 10px; padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; -webkit-tap-highlight-color: transparent; }
     .btn-primary { background: #0F766E; color: #FFF; }
+    .btn-primary:active { background: #115E59; }
     .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
     .btn-wa { background: #15803D; color: #FFF; margin-bottom: 8px; }
     .btn-reset { background: #DC2626; color: #FFF; }
@@ -37,10 +38,11 @@
     input[type="text"], input[type="number"] { width: 100%; padding: 11px 12px; border: 1px solid #CBD5E1; border-radius: 10px; font-size: 15px; margin-bottom: 10px; }
     .list-item { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid #F1F5F9; gap: 6px; }
     .list-item:last-child { border-bottom: none; }
-    .login-screen { text-align: center; padding: 48px 20px; }
+    .login-screen { text-align: center; padding: 42px 20px; }
     .hidden { display: none !important; }
     .admin-form { background: #FFF; padding: 12px; border-radius: 10px; margin-top: 10px; border: 1px solid #FDE68A; }
     .hint { font-size: 12px; color: #64748B; margin: -6px 0 10px; }
+    .error-box { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 10px 12px; border-radius: 10px; font-size: 13px; margin-top: 12px; text-align: left; }
   </style>
 </head>
 <body>
@@ -56,7 +58,8 @@
     <div id="loginView" class="card login-screen">
       <h2 style="margin-top:0;">Selamat Datang Warga RT 02</h2>
       <p style="color:#475569; line-height:1.5;">Masuk dengan akun Google untuk melihat rincian tagihan pribadi dan status pembayaran warga.</p>
-      <button id="btnLogin" class="btn btn-primary" style="margin-top:12px;">Masuk dengan Google</button>
+      <button id="btnLogin" type="button" class="btn btn-primary" style="margin-top:12px;">Masuk dengan Google</button>
+      <div id="loginError" class="error-box hidden"></div>
     </div>
 
     <div id="unregisteredView" class="card hidden">
@@ -79,14 +82,14 @@
           <div style="font-size:12px; color:#64748B;">Kewajiban Bulan Ini (Jatuh Tempo Tgl 10)</div>
           <div id="myNominal" class="nominal-amount">Rp 0</div>
         </div>
-        <button id="btnConfirmPay" class="btn btn-primary">Konfirmasi Sudah Bayar / Transfer</button>
+        <button id="btnConfirmPay" type="button" class="btn btn-primary">Konfirmasi Sudah Bayar / Transfer</button>
       </div>
 
       <div id="adminPanel" class="card admin-card hidden">
         <div class="label-mini" style="color:#92400E;">Panel Pengurus RT 02</div>
         <p id="adminSummary" style="font-size:16px; font-weight:700; margin:6px 0 12px;">Memuat rekap...</p>
-        <button id="btnCopyWa" class="btn btn-wa">Salin Pengingat Grup WA (Tanpa Nominal)</button>
-        <button id="btnResetMonth" class="btn btn-reset">Reset Status Bulan Baru</button>
+        <button id="btnCopyWa" type="button" class="btn btn-wa">Salin Pengingat Grup WA (Tanpa Nominal)</button>
+        <button id="btnResetMonth" type="button" class="btn btn-reset">Reset Status Bulan Baru</button>
 
         <details style="margin-top:12px;" open>
           <summary style="font-weight:700; cursor:pointer; color:#92400E;">+ Tambah Data Warga Baru</summary>
@@ -96,7 +99,7 @@
             <input type="number" id="inNominal" placeholder="Nominal Iuran Bulanan (wajib, misal: 25000)" />
             <input type="text" id="inEmail" placeholder="Email Google Warga (opsional - boleh kosong)" />
             <div class="hint">*Email boleh dikosongkan dan baru diisi jika warga ingin login sendiri.</div>
-            <button id="btnAddWarga" class="btn btn-primary">Simpan Data Warga</button>
+            <button id="btnAddWarga" type="button" class="btn btn-primary">Simpan Data Warga</button>
           </div>
         </details>
       </div>
@@ -111,7 +114,7 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
@@ -133,9 +136,40 @@
     let publicWargaList = [];
 
     const fmtRp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+    const errBox = document.getElementById("loginError");
+    const btnLogin = document.getElementById("btnLogin");
 
-    document.getElementById("btnLogin").onclick = () => signInWithPopup(auth, provider);
-    document.getElementById("btnLogout").onclick = () => signOut(auth);
+    function showError(msg) {
+      errBox.textContent = msg;
+      errBox.classList.remove("hidden");
+      btnLogin.disabled = false;
+      btnLogin.textContent = "Masuk dengan Google";
+    }
+
+    getRedirectResult(auth).catch((err) => {
+      showError("Gagal login: " + err.code + " — " + err.message);
+    });
+
+    btnLogin.addEventListener("click", async () => {
+      errBox.classList.add("hidden");
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Menghubungkan ke Google...";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        if (err.code === "auth/popup-blocked" || err.code === "auth/popup-closed-by-user" || err.code === "auth/operation-not-supported-in-this-environment") {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirErr) {
+            showError("Error: " + redirErr.code + " — " + redirErr.message);
+          }
+        } else {
+          showError("Error: " + err.code + " — " + err.message);
+        }
+      }
+    });
+
+    document.getElementById("btnLogout").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, async (user) => {
       document.getElementById("loginView").classList.toggle("hidden", !!user);
@@ -143,22 +177,31 @@
       document.getElementById("unregisteredView").classList.add("hidden");
       document.getElementById("appView").classList.add("hidden");
 
-      if (!user) return;
-      const email = user.email.toLowerCase();
-      const userSnap = await getDoc(doc(db, "users", email));
-
-      if (!userSnap.exists()) {
-        document.getElementById("unregEmail").textContent = email;
-        document.getElementById("unregisteredView").classList.remove("hidden");
+      if (!user) {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Masuk dengan Google";
         return;
       }
 
-      currentUserData = { email, ...userSnap.data() };
-      document.getElementById("appView").classList.remove("hidden");
-      document.getElementById("adminPanel").classList.toggle("hidden", currentUserData.role !== "admin");
+      try {
+        const email = user.email.toLowerCase();
+        const userSnap = await getDoc(doc(db, "users", email));
 
-      loadPrivateCard(currentUserData.wargaId);
-      listenPublicList();
+        if (!userSnap.exists()) {
+          document.getElementById("unregEmail").textContent = email;
+          document.getElementById("unregisteredView").classList.remove("hidden");
+          return;
+        }
+
+        currentUserData = { email, ...userSnap.data() };
+        document.getElementById("appView").classList.remove("hidden");
+        document.getElementById("adminPanel").classList.toggle("hidden", currentUserData.role !== "admin");
+
+        loadPrivateCard(currentUserData.wargaId);
+        listenPublicList();
+      } catch (err) {
+        alert("Gagal membaca database: " + err.message);
+      }
     });
 
     function loadPrivateCard(wargaId) {
@@ -170,4 +213,158 @@
         document.getElementById("myNominal").textContent = fmtRp(d.nominal);
 
         const badge = document.getElementById("myBadge");
-        const btn = document.get
+        const btn = document.getElementById("btnConfirmPay");
+        if (d.lunas) {
+          badge.className = "badge badge-lunas";
+          badge.textContent = "✅ Sudah Lunas";
+          btn.classList.add("hidden");
+        } else if (d.menungguVerifikasi) {
+          badge.className = "badge badge-wait";
+          badge.textContent = "🕒 Menunggu Verifikasi";
+          btn.disabled = true;
+          btn.textContent = "Konfirmasi Terkirim ke Bendahara";
+          btn.classList.remove("hidden");
+        } else {
+          badge.className = "badge badge-belum";
+          badge.textContent = "⏳ Belum Lunas";
+          btn.disabled = false;
+          btn.textContent = "Konfirmasi Sudah Bayar / Transfer";
+          btn.classList.remove("hidden");
+        }
+      });
+    }
+
+    document.getElementById("btnConfirmPay").onclick = async () => {
+      const id = currentUserData.wargaId;
+      await updateDoc(doc(db, "tagihan_privat", id), { menungguVerifikasi: true });
+      await updateDoc(doc(db, "status_publik", id), { menungguVerifikasi: true });
+    };
+
+    function listenPublicList() {
+      onSnapshot(collection(db, "status_publik"), (snap) => {
+        publicWargaList = [];
+        snap.forEach((docSnap) => publicWargaList.push({ id: docSnap.id, ...docSnap.data() }));
+        publicWargaList.sort((a, b) => (a.noRumah || "").localeCompare(b.noRumah || "", undefined, { numeric: true }));
+        renderList();
+      });
+    }
+
+    function renderList() {
+      const q = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = publicWargaList.filter((w) =>
+        (w.nama || "").toLowerCase().includes(q) || (w.noRumah || "").toLowerCase().includes(q)
+      );
+
+      const lunasCount = publicWargaList.filter((w) => w.lunas).length;
+      document.getElementById("adminSummary").textContent = `Terkumpul: ${lunasCount} dari ${publicWargaList.length} warga sudah lunas.`;
+
+      const container = document.getElementById("publicList");
+      container.innerHTML = "";
+      const isAdmin = currentUserData?.role === "admin";
+
+      filtered.forEach((w) => {
+        const div = document.createElement("div");
+        div.className = "list-item";
+        const statusHtml = w.lunas
+          ? `<span class="badge badge-lunas">✅ Lunas</span>`
+          : w.menungguVerifikasi
+          ? `<span class="badge badge-wait">🕒 Verifikasi</span>`
+          : `<span class="badge badge-belum">⏳ Belum</span>`;
+
+        const adminBtns = isAdmin
+          ? `${!w.lunas ? `<button class="btn-sm btn-lunas" data-id="${w.id}">Lunas</button>` : ""}
+             <button class="btn-sm btn-link-email" data-id="${w.id}" data-nama="${w.nama}">+Email</button>`
+          : "";
+
+        div.innerHTML = `
+          <div>
+            <div style="font-weight:700; font-size:15px;">${w.nama}</div>
+            <div style="font-size:12px; color:#64748B;">${w.noRumah}${w.emailTerhubung ? " • 🔗 Terhubung" : ""}</div>
+          </div>
+          <div style="display:flex; align-items:center; flex-wrap:wrap; justify-content:flex-end; gap:4px;">
+            ${statusHtml}${adminBtns}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      if (isAdmin) {
+        container.querySelectorAll(".btn-lunas").forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.getAttribute("data-id");
+            await updateDoc(doc(db, "status_publik", id), { lunas: true, menungguVerifikasi: false });
+            await updateDoc(doc(db, "tagihan_privat", id), { lunas: true, menungguVerifikasi: false });
+          };
+        });
+
+        container.querySelectorAll(".btn-link-email").forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.getAttribute("data-id");
+            const nama = btn.getAttribute("data-nama");
+            const emailInput = prompt(`Masukkan alamat Gmail untuk ${nama} agar bisa login sendiri:`);
+            if (!emailInput) return;
+            const emailClean = emailInput.trim().toLowerCase();
+            if (!emailClean.includes("@")) return alert("Format email tidak valid.");
+            await setDoc(doc(db, "users", emailClean), { role: "warga", wargaId: id, nama });
+            await updateDoc(doc(db, "status_publik", id), { emailTerhubung: true });
+            alert(`Email ${emailClean} berhasil dihubungkan ke ${nama}!`);
+          };
+        });
+      }
+    }
+
+    document.getElementById("searchInput").oninput = renderList;
+
+    document.getElementById("btnAddWarga").onclick = async () => {
+      const nama = document.getElementById("inNama").value.trim();
+      const noRumah = document.getElementById("inRumah").value.trim();
+      const nominal = Number(document.getElementById("inNominal").value);
+      const email = document.getElementById("inEmail").value.trim().toLowerCase();
+      if (!nama || !noRumah || !nominal) return alert("Nama, No. Rumah, dan Nominal wajib diisi!");
+
+      const wargaId = "w_" + Date.now();
+      const hasEmail = email.includes("@");
+
+      if (hasEmail) {
+        await setDoc(doc(db, "users", email), { role: "warga", wargaId, nama });
+      }
+      await setDoc(doc(db, "status_publik", wargaId), {
+        nama,
+        noRumah,
+        lunas: false,
+        menungguVerifikasi: false,
+        emailTerhubung: hasEmail
+      });
+      await setDoc(doc(db, "tagihan_privat", wargaId), {
+        nama,
+        noRumah,
+        nominal,
+        lunas: false,
+        menungguVerifikasi: false
+      });
+
+      document.getElementById("inNama").value = "";
+      document.getElementById("inRumah").value = "";
+      document.getElementById("inNominal").value = "";
+      document.getElementById("inEmail").value = "";
+      alert("Data warga berhasil disimpan!");
+    };
+
+    document.getElementById("btnCopyWa").onclick = () => {
+      const belum = publicWargaList.filter((w) => !w.lunas).map((w, i) => `${i + 1}. ${w.nama} (${w.noRumah})`);
+      const teks = `*Pengingat Iuran Wajib RT 02 Bagusrangin*\n\nAssalamu'alaikum Wr. Wb. Bapak/Ibu warga RT 02, mengingatkan pembayaran iuran wajib bulan ini (jatuh tempo tgl 10).\n\nDaftar yang belum tercatat lunas:\n${belum.length ? belum.join("\n") : "Alhamdulillah sudah lunas semua!"}\n\nCek & konfirmasi pembayaran melalui aplikasi:\n${window.location.href}\n\nHatur nuhun.`;
+      navigator.clipboard.writeText(teks);
+      alert("Pesan pengingat WA berhasil disalin!");
+    };
+
+    document.getElementById("btnResetMonth").onclick = async () => {
+      if (!confirm("Yakin reset status semua warga menjadi Belum Lunas untuk bulan baru?")) return;
+      for (const w of publicWargaList) {
+        await updateDoc(doc(db, "status_publik", w.id), { lunas: false, menungguVerifikasi: false });
+        await updateDoc(doc(db, "tagihan_privat", w.id), { lunas: false, menungguVerifikasi: false });
+      }
+      alert("Semua status telah direset untuk bulan baru!");
+    };
+  </script>
+</body>
+</html>
