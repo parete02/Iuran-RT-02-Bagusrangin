@@ -216,6 +216,11 @@
       box-shadow: 0 4px 14px rgba(59, 130, 246, 0.35);
     }
 
+    .btn-login:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
     .login-sub-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1165,7 +1170,7 @@
             </div>
           </div>
 
-          <button type="submit" class="btn-login">MASUK</button>
+          <button type="submit" id="btn-submit-login" class="btn-login">MASUK</button>
         </form>
 
         <div class="login-sub-actions">
@@ -1196,10 +1201,10 @@
 
       <div class="card-warga warga-profile-card">
         <div class="warga-profile-left">
-          <div class="avatar-circle" id="warga-initials">TR</div>
+          <div class="avatar-circle" id="warga-initials">WR</div>
           <div class="warga-profile-info">
             <h3 id="warga-greeting">Selamat Pagi, Warga RT 02</h3>
-            <p id="warga-address">Bagusrangin No. 19</p>
+            <p id="warga-address">Bagusrangin</p>
           </div>
         </div>
         <button type="button" class="btn-keluar" onclick="logoutUser()">Keluar</button>
@@ -1502,7 +1507,7 @@
           <label>Buat Kata Sandi</label>
           <input type="password" id="reg-pass" class="form-control" minlength="6" placeholder="Minimal 6 karakter" required />
         </div>
-        <button type="submit" class="btn-login">Kirim Pendaftaran ke Ketua RT</button>
+        <button type="submit" id="btn-submit-register" class="btn-login">Kirim Pendaftaran ke Ketua RT</button>
       </form>
     </div>
   </div>
@@ -1542,7 +1547,7 @@
           <label>Catatan Singkat (Opsional)</label>
           <input type="text" id="upload-note-input" class="input-light" placeholder="Contoh: Transfer via m-Banking BCA" />
         </div>
-        <button type="submit" class="btn-primary-light">Kirim Bukti untuk Dicek Ketua RT</button>
+        <button type="submit" id="btn-submit-upload" class="btn-primary-light">Kirim Bukti untuk Dicek Ketua RT</button>
       </form>
     </div>
   </div>
@@ -1558,24 +1563,43 @@
     </div>
   </div>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      sendPasswordResetEmail,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      collection,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
+      authDomain: "iuran-wajib-rt-02.firebaseapp.com",
+      projectId: "iuran-wajib-rt-02",
+      storageBucket: "iuran-wajib-rt-02.firebasestorage.app",
+      messagingSenderId: "1094291576795",
+      appId: "1:1094291576795:web:2fbe803485650c286479fe",
+      measurementId: "G-HBVWSQ8661"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const ADMIN_EMAIL = "rt02bagusrangin@gmail.com";
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const YEARS = ["2025", "2026", "2027", "2028", "2029", "2030"];
-
-    // Hash satu arah terenkripsi untuk perlindungan privasi penuh (tanpa teks polos di kode sumber)
-    const ADMIN_ID_TOKEN = "0a361c242d23fcd8";
-    const ADMIN_KEY_TOKEN = "369179b30cdc1e18";
-
-    function secureHash(str) {
-      let a = 5381;
-      let b = 1000003;
-      for (let i = 0; i < str.length; i++) {
-        const code = str.charCodeAt(i);
-        a = (a * 31 + code) % 1000000007;
-        b = (b * 37 + code) % 1000000009;
-      }
-      return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
-    }
 
     function createEmptyYearMap() {
       const map = {};
@@ -1588,121 +1612,18 @@
       return map;
     }
 
-    const STORAGE_KEY = "rt02_bagusrangin_portal_v2";
-
-    function getDefaultState() {
-      const r08 = createEmptyYearMap();
-      r08["2025"].wajib = Array(12).fill("lunas");
-      r08["2025"].sab = Array(12).fill("lunas");
-      r08["2026"].wajib[0] = "lunas";
-      r08["2026"].wajib[1] = "dicek";
-      r08["2026"].sab[0] = "lunas";
-      r08["2026"].sab[1] = "lunas";
-      r08["2026"].sab[2] = "dicek";
-
-      const r19 = createEmptyYearMap();
-      r19["2025"].wajib = Array(12).fill("lunas");
-      r19["2025"].sab = Array(12).fill("lunas");
-      r19["2026"].wajib[0] = "lunas";
-      r19["2026"].wajib[1] = "lunas";
-      r19["2026"].wajib[2] = "lunas";
-      r19["2026"].sab[0] = "lunas";
-      r19["2026"].sab[1] = "dicek";
-
-      const r22 = createEmptyYearMap();
-
-      return {
-        residents: [
-          {
-            id: "w08",
-            nama: "Warga Rumah No. 08",
-            rumah: "Bagusrangin No. 08",
-            nik: "3273021405850008",
-            kk: "3273021004120008",
-            email: "rumah08@rt02bagusrangin.id",
-            passHash: secureHash("warga08"),
-            status: "disetujui",
-            iuran: r08
-          },
-          {
-            id: "w19",
-            nama: "Warga Rumah No. 19",
-            rumah: "Bagusrangin No. 19",
-            nik: "3273022108820019",
-            kk: "3273021106140019",
-            email: "rumah19@rt02bagusrangin.id",
-            passHash: secureHash("warga19"),
-            status: "disetujui",
-            iuran: r19
-          },
-          {
-            id: "w22",
-            nama: "Warga Rumah No. 22",
-            rumah: "Bagusrangin No. 22",
-            nik: "3273020903900022",
-            kk: "3273021509180022",
-            email: "rumah22@rt02bagusrangin.id",
-            passHash: secureHash("warga22"),
-            status: "menunggu",
-            iuran: r22
-          }
-        ],
-        proofs: [
-          {
-            id: "p1",
-            residentId: "w08",
-            rumah: "Rumah No. 08",
-            jenis: "wajib",
-            jenisLabel: "Iuran Wajib",
-            year: "2026",
-            monthIdx: 1,
-            note: "Transfer QRIS Feb 2026",
-            imageData: ""
-          },
-          {
-            id: "p2",
-            residentId: "w08",
-            rumah: "Rumah No. 08",
-            jenis: "sab",
-            jenisLabel: "Sedekah Air Bersih",
-            year: "2026",
-            monthIdx: 2,
-            note: "Transfer QRIS Mar 2026",
-            imageData: ""
-          },
-          {
-            id: "p3",
-            residentId: "w19",
-            rumah: "Rumah No. 19",
-            jenis: "sab",
-            jenisLabel: "Sedekah Air Bersih",
-            year: "2026",
-            monthIdx: 1,
-            note: "Transfer QRIS Feb 2026",
-            imageData: ""
-          }
-        ],
-        suratList: [],
-        laporList: []
-      };
-    }
-
-    let appState = loadState();
-    let currentSession = null;
+    let residentsList = [];
+    let tagihanMap = {};
+    let currentResidentProfile = null;
+    let currentTagihanDoc = null;
     let activeUploadTarget = null;
+    let unsubscribers = [];
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
-      } catch (e) {}
-      return getDefaultState();
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
+    function clearListeners() {
+      unsubscribers.forEach(fn => {
+        try { fn(); } catch (e) {}
+      });
+      unsubscribers = [];
     }
 
     function maskDigits(numStr) {
@@ -1717,72 +1638,134 @@
       box.classList.remove("hidden");
     }
 
-    function openModal(id) {
+    window.openModal = function(id) {
       document.getElementById(id).classList.remove("hidden");
-    }
+    };
 
-    function closeModal(id) {
+    window.closeModal = function(id) {
       document.getElementById(id).classList.add("hidden");
-    }
+    };
 
     document.getElementById("btn-toggle-pass").addEventListener("click", () => {
       const inp = document.getElementById("login-password");
       inp.type = inp.type === "password" ? "text" : "password";
     });
 
-    document.getElementById("btn-open-register").addEventListener("click", () => openModal("modal-register"));
-    document.getElementById("btn-open-forgot").addEventListener("click", () => openModal("modal-forgot"));
+    document.getElementById("btn-open-register").addEventListener("click", () => window.openModal("modal-register"));
+    document.getElementById("btn-open-forgot").addEventListener("click", () => window.openModal("modal-forgot"));
 
-    // Form Login Handler
-    document.getElementById("form-login").addEventListener("submit", (e) => {
+    // Kompresi gambar bukti QRIS agar ringan & muat di Firestore (< 300KB)
+    function compressImageToBase64(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            const maxW = 720;
+            let w = img.width;
+            let h = img.height;
+            if (w > maxW) {
+              h = Math.round((h * maxW) / w);
+              w = maxW;
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+          };
+          img.onerror = () => resolve("");
+          img.src = ev.target.result;
+        };
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // ================= AUTH STATE LISTENER =================
+    onAuthStateChanged(auth, async (user) => {
+      clearListeners();
+      if (!user) {
+        document.getElementById("view-warga").classList.add("hidden");
+        document.getElementById("view-admin").classList.add("hidden");
+        document.getElementById("view-login").classList.remove("hidden");
+        return;
+      }
+
+      const emailLower = (user.email || "").toLowerCase();
+
+      // 1. Jika Admin Ketua RT 02
+      if (emailLower === ADMIN_EMAIL) {
+        enterAdminView();
+        return;
+      }
+
+      // 2. Jika Warga: Cek dokumen di koleksi users/{email}
+      try {
+        const userRef = doc(db, "users", emailLower);
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          await signOut(auth);
+          showLoginAlert("Data profil warga tidak ditemukan. Silakan lakukan pendaftaran warga baru.", "error");
+          return;
+        }
+
+        const data = snap.data();
+        const role = data.role || "pending";
+
+        if (role === "pending") {
+          await signOut(auth);
+          showLoginAlert("🟡 Akun Anda berstatus MENUNGGU VERIFIKASI Ketua RT 02. Anda belum dapat masuk sebelum Ketua RT menyetujui pendaftaran Anda.", "warn");
+          return;
+        }
+
+        if (role === "ditolak") {
+          await signOut(auth);
+          showLoginAlert("🔴 Pendaftaran akun Anda DITOLAK oleh Ketua RT 02. Silakan hubungi pengurus RT 02 Bagusrangin.", "error");
+          return;
+        }
+
+        if (role === "warga") {
+          currentResidentProfile = { email: emailLower, ...data };
+          enterWargaView();
+        }
+      } catch (err) {
+        showLoginAlert("Gagal memuat status akun: " + err.message, "error");
+      }
+    });
+
+    // ================= FORM LOGIN =================
+    document.getElementById("form-login").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = document.getElementById("btn-submit-login");
       const email = document.getElementById("login-email").value.trim().toLowerCase();
       const pass = document.getElementById("login-password").value;
 
-      const emailToken = secureHash(email);
-      const passToken = secureHash(pass);
+      btn.disabled = true;
+      btn.textContent = "MEMERIKSA AKUN...";
+      document.getElementById("login-alert").classList.add("hidden");
 
-      // Verifikasi Admin Ketua RT 02
-      if (emailToken === ADMIN_ID_TOKEN) {
-        if (passToken === ADMIN_KEY_TOKEN) {
-          currentSession = { role: "admin" };
-          enterAdminView();
-          return;
-        } else {
-          showLoginAlert("Kata sandi Ketua RT 02 tidak sesuai.", "error");
-          return;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        let msg = "Email atau kata sandi tidak sesuai.";
+        if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+          msg = "Email belum terdaftar atau kata sandi salah. Gunakan 'Daftar Warga Baru' jika belum memiliki akun.";
+        } else if (err.code === "auth/too-many-requests") {
+          msg = "Terlalu banyak percobaan masuk. Silakan tunggu beberapa menit.";
         }
+        showLoginAlert(msg, "error");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "MASUK";
       }
-
-      // Verifikasi Akun Warga
-      const resident = appState.residents.find(r => r.email.toLowerCase() === email);
-      if (!resident) {
-        showLoginAlert("Email belum terdaftar. Silakan gunakan tombol 'Daftar Warga Baru'.", "error");
-        return;
-      }
-
-      if (resident.passHash !== passToken) {
-        showLoginAlert("Kata sandi yang Anda masukkan salah.", "error");
-        return;
-      }
-
-      if (resident.status === "menunggu") {
-        showLoginAlert("🟡 Akun Anda berstatus MENUNGGU VERIFIKASI Ketua RT 02. Anda belum dapat masuk sebelum Ketua RT menyetujui pendaftaran Anda.", "warn");
-        return;
-      }
-
-      if (resident.status === "ditolak") {
-        showLoginAlert("🔴 Pendaftaran akun Anda DITOLAK oleh Ketua RT 02. Silakan hubungi pengurus RT 02 Bagusrangin.", "error");
-        return;
-      }
-
-      currentSession = { role: "warga", residentId: resident.id };
-      enterWargaView();
     });
 
-    // Form Pendaftaran Warga Baru
-    document.getElementById("form-register").addEventListener("submit", (e) => {
+    // ================= FORM DAFTAR WARGA BARU =================
+    document.getElementById("form-register").addEventListener("submit", async (e) => {
       e.preventDefault();
+      const btn = document.getElementById("btn-submit-register");
       const nama = document.getElementById("reg-nama").value.trim();
       const rumah = document.getElementById("reg-rumah").value.trim();
       const nik = document.getElementById("reg-nik").value.trim();
@@ -1790,87 +1773,128 @@
       const email = document.getElementById("reg-email").value.trim().toLowerCase();
       const pass = document.getElementById("reg-pass").value;
 
-      if (secureHash(email) === ADMIN_ID_TOKEN || appState.residents.some(r => r.email.toLowerCase() === email)) {
-        alert("Alamat email ini sudah terdaftar.");
+      if (email === ADMIN_EMAIL) {
+        alert("Email ini khusus untuk akun Ketua RT 02.");
         return;
       }
 
-      const newResident = {
-        id: "w_" + Date.now(),
-        nama,
-        rumah,
-        nik,
-        kk,
-        email,
-        passHash: secureHash(pass),
-        status: "menunggu",
-        iuran: createEmptyYearMap()
-      };
+      btn.disabled = true;
+      btn.textContent = "MENGIRIM PENDAFTARAN...";
 
-      appState.residents.push(newResident);
-      saveState();
-      closeModal("modal-register");
-      document.getElementById("form-register").reset();
-      showLoginAlert("🟡 Pendaftaran berhasil dikirim! Akun Anda menunggu verifikasi Ketua RT 02 sebelum dapat masuk.", "warn");
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        const wargaId = "w_" + Date.now();
+
+        // Sesuai Security Rules: allow create if request.auth.token.email.lower() == email && request.resource.data.role == 'pending'
+        await setDoc(doc(db, "users", email), {
+          uid: cred.user.uid,
+          wargaId: wargaId,
+          nama: nama,
+          rumah: rumah,
+          nik: nik,
+          kk: kk,
+          email: email,
+          role: "pending",
+          createdAt: new Date().toISOString()
+        });
+
+        await signOut(auth);
+        window.closeModal("modal-register");
+        document.getElementById("form-register").reset();
+        showLoginAlert("🟡 Pendaftaran berhasil dikirim secara real-time! Akun Anda berstatus MENUNGGU VERIFIKASI Ketua RT 02 sebelum dapat masuk.", "warn");
+      } catch (err) {
+        let msg = "Gagal mendaftar: " + err.message;
+        if (err.code === "auth/email-already-in-use") {
+          msg = "Alamat email ini sudah terdaftar. Silakan masuk atau gunakan Lupa Kata Sandi.";
+        }
+        alert(msg);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Kirim Pendaftaran ke Ketua RT";
+      }
     });
 
-    function submitForgot() {
+    window.submitForgot = async function() {
       const val = document.getElementById("forgot-input").value.trim();
-      if (!val) {
-        alert("Masukkan email atau nomor rumah terlebih dahulu.");
+      if (!val || !val.includes("@")) {
+        alert("Masukkan alamat email terdaftar Anda untuk menerima tautan pengaturan ulang kata sandi.");
         return;
       }
-      closeModal("modal-forgot");
-      showLoginAlert("Permintaan pemulihan kata sandi untuk " + val + " telah dicatat untuk verifikasi Ketua RT 02.", "success");
-    }
+      try {
+        await sendPasswordResetEmail(auth, val);
+        window.closeModal("modal-forgot");
+        showLoginAlert("Tautan pemulihan kata sandi telah dikirim ke email " + val + ". Silakan periksa kotak masuk atau folder Spam.", "success");
+      } catch (err) {
+        alert("Gagal mengirim email pemulihan: " + err.message);
+      }
+    };
 
-    function logoutUser() {
-      currentSession = null;
-      document.getElementById("view-warga").classList.add("hidden");
-      document.getElementById("view-admin").classList.add("hidden");
-      document.getElementById("view-login").classList.remove("hidden");
-      document.getElementById("login-alert").classList.add("hidden");
-      document.getElementById("login-password").value = "";
-    }
+    window.logoutUser = async function() {
+      clearListeners();
+      currentResidentProfile = null;
+      currentTagihanDoc = null;
+      await signOut(auth);
+    };
 
-    /* ==================== LOGIKA PORTAL WARGA ==================== */
+    /* ==================== LOGIKA PORTAL WARGA (REAL-TIME FIRESTORE) ==================== */
     function enterWargaView() {
-      const res = appState.residents.find(r => r.id === currentSession.residentId);
+      const res = currentResidentProfile;
       if (!res) return;
 
       document.getElementById("view-login").classList.add("hidden");
       document.getElementById("view-admin").classList.add("hidden");
       document.getElementById("view-warga").classList.remove("hidden");
 
-      const parts = res.nama.split(" ");
+      const parts = (res.nama || "Warga").split(" ");
       const initials = parts.slice(0, 2).map(p => p[0]).join("").toUpperCase();
       document.getElementById("warga-initials").textContent = initials || "WR";
       document.getElementById("warga-greeting").textContent = "Selamat Pagi, " + res.nama;
       document.getElementById("warga-address").textContent = res.rumah;
 
-      switchWargaTab("iuran");
-      renderWargaIuran();
-      renderWargaSurat();
-      renderWargaLapor();
+      window.switchWargaTab("iuran");
       renderWargaProfil();
+
+      // Pantau dokumen tagihan_privat/{wargaId} secara real-time
+      const tagihanRef = doc(db, "tagihan_privat", res.wargaId);
+      const unsub = onSnapshot(tagihanRef, (snap) => {
+        if (snap.exists()) {
+          currentTagihanDoc = snap.data();
+        } else {
+          currentTagihanDoc = {
+            wargaId: res.wargaId,
+            nama: res.nama,
+            rumah: res.rumah,
+            iuran: createEmptyYearMap(),
+            proofs: [],
+            suratList: [],
+            laporList: [],
+            lunas: false,
+            nominal: 0
+          };
+        }
+        renderWargaIuran();
+        renderWargaSurat();
+        renderWargaLapor();
+      });
+      unsubscribers.push(unsub);
     }
 
-    function switchWargaTab(tab) {
+    window.switchWargaTab = function(tab) {
       ["iuran", "surat", "lapor", "profil"].forEach(t => {
         document.getElementById("warga-tab-" + t).classList.toggle("active", t === tab);
         document.getElementById("warga-panel-" + t).classList.toggle("hidden", t !== tab);
       });
-    }
+    };
 
-    function renderWargaIuran() {
-      const res = appState.residents.find(r => r.id === currentSession.residentId);
-      if (!res) return;
+    window.renderWargaIuran = function() {
+      if (!currentTagihanDoc) return;
       const year = document.getElementById("warga-year-select").value;
-      const dataYear = res.iuran[year] || { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
+      const iuranObj = currentTagihanDoc.iuran || createEmptyYearMap();
+      const dataYear = iuranObj[year] || { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
 
       renderWargaGrid("warga-grid-wajib", dataYear.wajib, "wajib", year);
       renderWargaGrid("warga-grid-sab", dataYear.sab, "sab", year);
-    }
+    };
 
     function renderWargaGrid(containerId, arr, jenis, year) {
       const el = document.getElementById(containerId);
@@ -1906,25 +1930,36 @@
       document.getElementById("upload-modal-desc").textContent =
         "Periode: " + MONTHS[monthIdx] + " " + year + ". Setelah dikirim, status akan berubah menjadi Dicek hingga disetujui Ketua RT 02.";
       document.getElementById("form-upload-bukti").reset();
-      openModal("modal-upload");
+      window.openModal("modal-upload");
     }
 
-    document.getElementById("form-upload-bukti").addEventListener("submit", (e) => {
+    document.getElementById("form-upload-bukti").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!activeUploadTarget) return;
-      const res = appState.residents.find(r => r.id === currentSession.residentId);
-      const fileInp = document.getElementById("upload-file-input");
-      const note = document.getElementById("upload-note-input").value.trim() || "Bukti transfer QRIS";
-      const file = fileInp.files[0];
+      if (!activeUploadTarget || !currentResidentProfile || !currentTagihanDoc) return;
 
-      const finalizeUpload = (imgData) => {
+      const btn = document.getElementById("btn-submit-upload");
+      btn.disabled = true;
+      btn.textContent = "MENGIRIM BUKTI...";
+
+      try {
+        const fileInp = document.getElementById("upload-file-input");
+        const note = document.getElementById("upload-note-input").value.trim() || "Bukti transfer QRIS";
+        const file = fileInp.files[0];
+        const imgData = file ? await compressImageToBase64(file) : "";
+
         const { jenis, year, monthIdx } = activeUploadTarget;
-        res.iuran[year][jenis][monthIdx] = "dicek";
+        const updatedIuran = JSON.parse(JSON.stringify(currentTagihanDoc.iuran || createEmptyYearMap()));
+        if (!updatedIuran[year]) {
+          updatedIuran[year] = { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
+        }
+        updatedIuran[year][jenis][monthIdx] = "dicek";
 
-        appState.proofs.unshift({
+        const updatedProofs = Array.isArray(currentTagihanDoc.proofs) ? [...currentTagihanDoc.proofs] : [];
+        updatedProofs.unshift({
           id: "p_" + Date.now(),
-          residentId: res.id,
-          rumah: res.rumah.replace("Bagusrangin ", "Rumah "),
+          wargaId: currentResidentProfile.wargaId,
+          rumah: currentResidentProfile.rumah,
+          nama: currentResidentProfile.nama,
           jenis,
           jenisLabel: jenis === "wajib" ? "Iuran Wajib" : "Sedekah Air Bersih",
           year,
@@ -1933,46 +1968,54 @@
           imageData: imgData
         });
 
-        saveState();
-        closeModal("modal-upload");
-        renderWargaIuran();
-      };
+        // Update sesuai Security Rules Firestore (menjaga field lunas & nominal tidak berubah)
+        await updateDoc(doc(db, "tagihan_privat", currentResidentProfile.wargaId), {
+          iuran: updatedIuran,
+          proofs: updatedProofs
+        });
 
-      if (file) {
-        const reader = new FileReader();
-        reader.onload = () => finalizeUpload(reader.result);
-        reader.readAsDataURL(file);
-      } else {
-        finalizeUpload("");
+        window.closeModal("modal-upload");
+      } catch (err) {
+        alert("Gagal mengirim bukti pembayaran: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Kirim Bukti untuk Dicek Ketua RT";
       }
     });
 
     // Pengajuan Surat Warga
-    document.getElementById("form-warga-surat").addEventListener("submit", (e) => {
+    document.getElementById("form-warga-surat").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const res = appState.residents.find(r => r.id === currentSession.residentId);
+      if (!currentResidentProfile || !currentTagihanDoc) return;
       const jenis = document.getElementById("surat-jenis").value;
       const ket = document.getElementById("surat-ket").value.trim();
 
-      appState.suratList.unshift({
-        id: "s_" + Date.now(),
-        residentId: res.id,
-        nama: res.nama,
-        rumah: res.rumah,
-        jenis,
-        ket,
-        status: "menunggu",
-        nomorSurat: ""
-      });
+      try {
+        const updatedSurat = Array.isArray(currentTagihanDoc.suratList) ? [...currentTagihanDoc.suratList] : [];
+        updatedSurat.unshift({
+          id: "s_" + Date.now(),
+          wargaId: currentResidentProfile.wargaId,
+          nama: currentResidentProfile.nama,
+          rumah: currentResidentProfile.rumah,
+          jenis,
+          ket,
+          status: "menunggu",
+          nomorSurat: ""
+        });
 
-      saveState();
-      document.getElementById("form-warga-surat").reset();
-      renderWargaSurat();
+        await updateDoc(doc(db, "tagihan_privat", currentResidentProfile.wargaId), {
+          suratList: updatedSurat
+        });
+
+        document.getElementById("form-warga-surat").reset();
+      } catch (err) {
+        alert("Gagal mengajukan surat: " + err.message);
+      }
     });
 
     function renderWargaSurat() {
       const container = document.getElementById("warga-surat-list");
-      const mine = appState.suratList.filter(s => s.residentId === currentSession.residentId);
+      const mine = (currentTagihanDoc && Array.isArray(currentTagihanDoc.suratList)) ? currentTagihanDoc.suratList : [];
       if (mine.length === 0) {
         container.innerHTML = `<p style="font-size:12.5px;color:#64748b;margin-top:12px;">Belum ada riwayat pengajuan surat pengantar.</p>`;
         return;
@@ -1989,30 +2032,37 @@
     }
 
     // Lapor Warga
-    document.getElementById("form-warga-lapor").addEventListener("submit", (e) => {
+    document.getElementById("form-warga-lapor").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const res = appState.residents.find(r => r.id === currentSession.residentId);
+      if (!currentResidentProfile || !currentTagihanDoc) return;
       const kategori = document.getElementById("lapor-kategori").value;
       const isi = document.getElementById("lapor-isi").value.trim();
 
-      appState.laporList.unshift({
-        id: "l_" + Date.now(),
-        residentId: res.id,
-        nama: res.nama,
-        rumah: res.rumah,
-        kategori,
-        isi,
-        status: "baru"
-      });
+      try {
+        const updatedLapor = Array.isArray(currentTagihanDoc.laporList) ? [...currentTagihanDoc.laporList] : [];
+        updatedLapor.unshift({
+          id: "l_" + Date.now(),
+          wargaId: currentResidentProfile.wargaId,
+          nama: currentResidentProfile.nama,
+          rumah: currentResidentProfile.rumah,
+          kategori,
+          isi,
+          status: "baru"
+        });
 
-      saveState();
-      document.getElementById("form-warga-lapor").reset();
-      renderWargaLapor();
+        await updateDoc(doc(db, "tagihan_privat", currentResidentProfile.wargaId), {
+          laporList: updatedLapor
+        });
+
+        document.getElementById("form-warga-lapor").reset();
+      } catch (err) {
+        alert("Gagal mengirim laporan: " + err.message);
+      }
     });
 
     function renderWargaLapor() {
       const container = document.getElementById("warga-lapor-list");
-      const mine = appState.laporList.filter(l => l.residentId === currentSession.residentId);
+      const mine = (currentTagihanDoc && Array.isArray(currentTagihanDoc.laporList)) ? currentTagihanDoc.laporList : [];
       if (mine.length === 0) {
         container.innerHTML = `<p style="font-size:12.5px;color:#64748b;margin-top:12px;">Belum ada laporan yang dikirim.</p>`;
         return;
@@ -2029,7 +2079,7 @@
     }
 
     function renderWargaProfil() {
-      const res = appState.residents.find(r => r.id === currentSession.residentId);
+      const res = currentResidentProfile;
       if (!res) return;
       document.getElementById("warga-profil-detail").innerHTML = `
         <div class="history-item-light">
@@ -2051,22 +2101,46 @@
       `;
     }
 
-    /* ==================== LOGIKA PANEL KETUA RT 02 (ADMIN) ==================== */
+    /* ==================== LOGIKA PANEL KETUA RT 02 (ADMIN REAL-TIME) ==================== */
     function enterAdminView() {
       document.getElementById("view-login").classList.add("hidden");
       document.getElementById("view-warga").classList.add("hidden");
       document.getElementById("view-admin").classList.remove("hidden");
 
-      switchAdminTab("iuran");
-      refreshAdminAll();
+      window.switchAdminTab("iuran");
+
+      // 1. Listener Real-Time koleksi 'users'
+      const unsubUsers = onSnapshot(collection(db, "users"), (snapshot) => {
+        const list = [];
+        snapshot.forEach(docSnap => {
+          const d = docSnap.data();
+          if ((docSnap.id || "").toLowerCase() !== ADMIN_EMAIL) {
+            list.push({ docId: docSnap.id, ...d });
+          }
+        });
+        residentsList = list;
+        refreshAdminAll();
+      });
+
+      // 2. Listener Real-Time koleksi 'tagihan_privat'
+      const unsubTagihan = onSnapshot(collection(db, "tagihan_privat"), (snapshot) => {
+        const map = {};
+        snapshot.forEach(docSnap => {
+          map[docSnap.id] = docSnap.data();
+        });
+        tagihanMap = map;
+        refreshAdminAll();
+      });
+
+      unsubscribers.push(unsubUsers, unsubTagihan);
     }
 
-    function switchAdminTab(tab) {
+    window.switchAdminTab = function(tab) {
       ["iuran", "surat", "lapor", "warga"].forEach(t => {
         document.getElementById("admin-tab-" + t).classList.toggle("active", t === tab);
         document.getElementById("admin-panel-" + t).classList.toggle("hidden", t !== tab);
       });
-    }
+    };
 
     function refreshAdminAll() {
       renderAdminStatsAndQueue();
@@ -2081,45 +2155,64 @@
       let perluCount = 0;
       let lunasCount = 0;
 
-      appState.residents.forEach(r => {
-        const yData = r.iuran[year];
-        if (!yData) return;
-        yData.wajib.forEach(st => {
-          if (st === "dicek") perluCount++;
-          if (st === "lunas") lunasCount++;
-        });
-        yData.sab.forEach(st => {
-          if (st === "dicek") perluCount++;
-          if (st === "lunas") lunasCount++;
-        });
+      const allProofs = [];
+      const allPendingSurat = [];
+      const allNewLapor = [];
+
+      const approvedResidents = residentsList.filter(r => r.role === "warga");
+      const pendingResidents = residentsList.filter(r => (r.role || "pending") === "pending");
+
+      approvedResidents.forEach(r => {
+        const tDoc = tagihanMap[r.wargaId];
+        if (!tDoc) return;
+        const yData = (tDoc.iuran && tDoc.iuran[year]) ? tDoc.iuran[year] : null;
+        if (yData) {
+          (yData.wajib || []).forEach(st => {
+            if (st === "dicek") perluCount++;
+            if (st === "lunas") lunasCount++;
+          });
+          (yData.sab || []).forEach(st => {
+            if (st === "dicek") perluCount++;
+            if (st === "lunas") lunasCount++;
+          });
+        }
+        if (Array.isArray(tDoc.proofs)) {
+          tDoc.proofs.forEach(p => allProofs.push({ ...p, wargaId: r.wargaId }));
+        }
+        if (Array.isArray(tDoc.suratList)) {
+          tDoc.suratList.forEach(s => {
+            if (s.status === "menunggu") allPendingSurat.push({ ...s, wargaId: r.wargaId });
+          });
+        }
+        if (Array.isArray(tDoc.laporList)) {
+          tDoc.laporList.forEach(l => {
+            if (l.status === "baru") allNewLapor.push({ ...l, wargaId: r.wargaId });
+          });
+        }
       });
 
-      const pendingResidents = appState.residents.filter(r => r.status === "menunggu");
-      const pendingSurat = appState.suratList.filter(s => s.status === "menunggu");
-      const newLapor = appState.laporList.filter(l => l.status === "baru");
-
-      const totalAntrean = appState.proofs.length + pendingResidents.length + pendingSurat.length;
+      const totalAntrean = allProofs.length + pendingResidents.length + allPendingSurat.length;
 
       document.getElementById("stat-perlu-setujui").textContent = perluCount + pendingResidents.length;
       document.getElementById("stat-lunas-setujui").textContent = lunasCount;
       document.getElementById("queue-count-badge").textContent = totalAntrean + " item";
 
       updateNavBadge("badge-warga-baru", pendingResidents.length);
-      updateNavBadge("badge-surat-baru", pendingSurat.length);
-      updateNavBadge("badge-lapor-baru", newLapor.length);
+      updateNavBadge("badge-surat-baru", allPendingSurat.length);
+      updateNavBadge("badge-lapor-baru", allNewLapor.length);
 
       const qContainer = document.getElementById("admin-queue-list");
       let html = "";
 
-      appState.proofs.forEach(p => {
+      allProofs.forEach(p => {
         html += `
           <div class="queue-item">
             <div class="queue-item-text">
-              ${p.rumah} • ${p.jenisLabel} (${MONTHS[p.monthIdx]} ${p.year})
+              ${p.rumah || p.nama} • ${p.jenisLabel} (${MONTHS[p.monthIdx]} ${p.year})
             </div>
             <div class="queue-actions">
-              <button type="button" class="btn-bukti" onclick="previewProof('${p.id}')">🖼️ Bukti</button>
-              <button type="button" class="btn-setujui" onclick="approveProof('${p.id}')">✓ Setujui</button>
+              <button type="button" class="btn-bukti" onclick="previewProof('${p.wargaId}', '${p.id}')">🖼️ Bukti</button>
+              <button type="button" class="btn-setujui" onclick="approveProof('${p.wargaId}', '${p.id}')">✓ Setujui</button>
             </div>
           </div>
         `;
@@ -2133,14 +2226,14 @@
               <div class="queue-item-sub">Status: 🟡 Menunggu Verifikasi</div>
             </div>
             <div class="queue-actions">
-              <button type="button" class="btn-tolak" onclick="setResidentStatus('${r.id}', 'ditolak')">✕ Tolak</button>
-              <button type="button" class="btn-setujui" onclick="setResidentStatus('${r.id}', 'disetujui')">✓ Setujui</button>
+              <button type="button" class="btn-tolak" onclick="setResidentRole('${r.docId}', 'ditolak')">✕ Tolak</button>
+              <button type="button" class="btn-setujui" onclick="setResidentRole('${r.docId}', 'warga')">✓ Setujui</button>
             </div>
           </div>
         `;
       });
 
-      pendingSurat.forEach(s => {
+      allPendingSurat.forEach(s => {
         html += `
           <div class="queue-item">
             <div>
@@ -2148,7 +2241,7 @@
               <div class="queue-item-sub">${s.ket}</div>
             </div>
             <div class="queue-actions">
-              <button type="button" class="btn-setujui" onclick="approveSurat('${s.id}')">✓ Setujui</button>
+              <button type="button" class="btn-setujui" onclick="approveSurat('${s.wargaId}', '${s.id}')">✓ Setujui</button>
             </div>
           </div>
         `;
@@ -2171,12 +2264,14 @@
       }
     }
 
-    function previewProof(proofId) {
-      const p = appState.proofs.find(item => item.id === proofId);
+    window.previewProof = function(wargaId, proofId) {
+      const tDoc = tagihanMap[wargaId];
+      if (!tDoc || !Array.isArray(tDoc.proofs)) return;
+      const p = tDoc.proofs.find(item => item.id === proofId);
       if (!p) return;
       const body = document.getElementById("preview-bukti-body");
       body.innerHTML = `
-        <p><strong>Warga:</strong> ${p.rumah}</p>
+        <p><strong>Warga:</strong> ${p.nama || ""} (${p.rumah})</p>
         <p><strong>Kategori:</strong> ${p.jenisLabel} (${MONTHS[p.monthIdx]} ${p.year})</p>
         <p><strong>Catatan:</strong> ${p.note}</p>
         <div style="margin-top:12px;background:#0d1a33;border:1px solid #2c4a7e;border-radius:12px;padding:12px;text-align:center;">
@@ -2185,42 +2280,71 @@
             : `<p style="color:#94a3b8;">[Struk Transfer QRIS Terlampir — Siap Disetujui]</p>`
           }
         </div>
-        <button type="button" class="btn-login" style="margin-top:14px;" onclick="approveProof('${p.id}'); closeModal('modal-preview-bukti');">✓ Setujui Pembayaran Ini</button>
+        <button type="button" class="btn-login" style="margin-top:14px;" onclick="approveProof('${wargaId}', '${p.id}'); closeModal('modal-preview-bukti');">✓ Setujui Pembayaran Ini</button>
       `;
-      openModal("modal-preview-bukti");
-    }
+      window.openModal("modal-preview-bukti");
+    };
 
-    function approveProof(proofId) {
-      const idx = appState.proofs.findIndex(item => item.id === proofId);
+    window.approveProof = async function(wargaId, proofId) {
+      const tDoc = tagihanMap[wargaId];
+      if (!tDoc) return;
+      const proofs = Array.isArray(tDoc.proofs) ? [...tDoc.proofs] : [];
+      const idx = proofs.findIndex(item => item.id === proofId);
       if (idx === -1) return;
-      const p = appState.proofs[idx];
-      const res = appState.residents.find(r => r.id === p.residentId);
-      if (res && res.iuran[p.year]) {
-        res.iuran[p.year][p.jenis][p.monthIdx] = "lunas";
+
+      const p = proofs[idx];
+      const updatedIuran = JSON.parse(JSON.stringify(tDoc.iuran || createEmptyYearMap()));
+      if (!updatedIuran[p.year]) {
+        updatedIuran[p.year] = { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
       }
-      appState.proofs.splice(idx, 1);
-      saveState();
-      refreshAdminAll();
-    }
+      updatedIuran[p.year][p.jenis][p.monthIdx] = "lunas";
+      proofs.splice(idx, 1);
 
-    function setResidentStatus(residentId, newStatus) {
-      const res = appState.residents.find(r => r.id === residentId);
+      await updateDoc(doc(db, "tagihan_privat", wargaId), {
+        iuran: updatedIuran,
+        proofs: proofs
+      });
+    };
+
+    window.setResidentRole = async function(userEmailDocId, newRole) {
+      const res = residentsList.find(r => r.docId === userEmailDocId);
       if (!res) return;
-      res.status = newStatus;
-      saveState();
-      refreshAdminAll();
-    }
 
-    function renderAdminIuran() {
+      await updateDoc(doc(db, "users", userEmailDocId), {
+        role: newRole
+      });
+
+      // Jika disetujui ('warga'), pastikan dokumen tagihan_privat/{wargaId} sudah siap
+      if (newRole === "warga" && res.wargaId && !tagihanMap[res.wargaId]) {
+        await setDoc(doc(db, "tagihan_privat", res.wargaId), {
+          wargaId: res.wargaId,
+          nama: res.nama,
+          rumah: res.rumah,
+          iuran: createEmptyYearMap(),
+          proofs: [],
+          suratList: [],
+          laporList: [],
+          lunas: false,
+          nominal: 0
+        });
+      }
+    };
+
+    window.renderAdminIuran = function() {
       const year = document.getElementById("admin-year-select").value;
       const container = document.getElementById("admin-resident-iuran-list");
       container.innerHTML = "";
 
-      appState.residents.forEach(res => {
-        if (!res.iuran[year]) {
-          res.iuran[year] = { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
-        }
-        const yData = res.iuran[year];
+      const approvedResidents = residentsList.filter(r => r.role === "warga");
+      if (approvedResidents.length === 0) {
+        container.innerHTML = `<p style="font-size:12.5px;color:#94a3b8;margin-top:8px;">Belum ada warga terverifikasi. Setujui pendaftar baru di menu Data Warga.</p>`;
+        return;
+      }
+
+      approvedResidents.forEach(res => {
+        const tDoc = tagihanMap[res.wargaId] || { iuran: createEmptyYearMap() };
+        const iuranObj = tDoc.iuran || createEmptyYearMap();
+        const yData = iuranObj[year] || { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
 
         const block = document.createElement("div");
         block.className = "resident-block-dark";
@@ -2230,20 +2354,18 @@
             <span>${res.rumah}</span>
           </div>
           <div class="sub-row-label">💳 Iuran Wajib Bulanan:</div>
-          <div class="month-grid-admin" id="admin-wajib-${res.id}"></div>
+          <div class="month-grid-admin" id="admin-wajib-${res.wargaId}"></div>
           <div class="sub-row-label" style="margin-top:10px;">💧 Sedekah Air Bersih (SAB):</div>
-          <div class="month-grid-admin" id="admin-sab-${res.id}"></div>
+          <div class="month-grid-admin" id="admin-sab-${res.wargaId}"></div>
         `;
         container.appendChild(block);
 
-        renderAdminMonthPills(`admin-wajib-${res.id}`, res.id, year, "wajib", yData.wajib);
-        renderAdminMonthPills(`admin-sab-${res.id}`, res.id, year, "sab", yData.sab);
+        renderAdminMonthPills(`admin-wajib-${res.wargaId}`, res, year, "wajib", yData.wajib);
+        renderAdminMonthPills(`admin-sab-${res.wargaId}`, res, year, "sab", yData.sab);
       });
+    };
 
-      renderAdminStatsAndQueue();
-    }
-
-    function renderAdminMonthPills(elId, residentId, year, jenis, arr) {
+    function renderAdminMonthPills(elId, res, year, jenis, arr) {
       const wrap = document.getElementById(elId);
       MONTHS.forEach((m, idx) => {
         const st = arr[idx] || "belum";
@@ -2251,34 +2373,61 @@
         const pill = document.createElement("div");
         pill.className = "m-pill-admin " + st;
         pill.innerHTML = `<span class="dot-ind ${dot}"></span> ${m}`;
-        pill.onclick = () => {
+        pill.onclick = async () => {
           const order = ["belum", "dicek", "lunas"];
           const next = order[(order.indexOf(st) + 1) % order.length];
-          const res = appState.residents.find(r => r.id === residentId);
-          res.iuran[year][jenis][idx] = next;
-          saveState();
-          renderAdminIuran();
+          const tDoc = tagihanMap[res.wargaId] || {
+            wargaId: res.wargaId,
+            nama: res.nama,
+            rumah: res.rumah,
+            iuran: createEmptyYearMap(),
+            proofs: [],
+            suratList: [],
+            laporList: [],
+            lunas: false,
+            nominal: 0
+          };
+          const updatedIuran = JSON.parse(JSON.stringify(tDoc.iuran || createEmptyYearMap()));
+          if (!updatedIuran[year]) {
+            updatedIuran[year] = { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
+          }
+          updatedIuran[year][jenis][idx] = next;
+
+          await setDoc(doc(db, "tagihan_privat", res.wargaId), {
+            ...tDoc,
+            iuran: updatedIuran
+          });
         };
         wrap.appendChild(pill);
       });
     }
 
-    function approveSurat(suratId) {
-      const s = appState.suratList.find(item => item.id === suratId);
+    window.approveSurat = async function(wargaId, suratId) {
+      const tDoc = tagihanMap[wargaId];
+      if (!tDoc || !Array.isArray(tDoc.suratList)) return;
+      const list = [...tDoc.suratList];
+      const s = list.find(item => item.id === suratId);
       if (!s) return;
       s.status = "disetujui";
-      s.nomorSurat = "0" + (appState.suratList.length + 10) + "/RT02-RW07/2026";
-      saveState();
-      refreshAdminAll();
-    }
+      s.nomorSurat = "0" + (Math.floor(Math.random() * 89) + 10) + "/RT02-RW07/2026";
+      await updateDoc(doc(db, "tagihan_privat", wargaId), { suratList: list });
+    };
 
     function renderAdminSurat() {
       const container = document.getElementById("admin-surat-list");
-      if (appState.suratList.length === 0) {
+      const allSurat = [];
+      residentsList.forEach(r => {
+        const tDoc = tagihanMap[r.wargaId];
+        if (tDoc && Array.isArray(tDoc.suratList)) {
+          tDoc.suratList.forEach(s => allSurat.push({ ...s, wargaId: r.wargaId }));
+        }
+      });
+
+      if (allSurat.length === 0) {
         container.innerHTML = `<p style="font-size:12.5px;color:#94a3b8;">Belum ada pengajuan surat pengantar dari warga.</p>`;
         return;
       }
-      container.innerHTML = appState.suratList.map(s => `
+      container.innerHTML = allSurat.map(s => `
         <div class="warga-verify-card">
           <div class="warga-verify-top">
             <div>
@@ -2291,28 +2440,38 @@
             </span>
           </div>
           ${s.status !== "disetujui"
-            ? `<button type="button" class="btn-setujui" style="margin-top:9px;width:100%;" onclick="approveSurat('${s.id}')">✓ Setujui &amp; Terbitkan Nomor Surat</button>`
+            ? `<button type="button" class="btn-setujui" style="margin-top:9px;width:100%;" onclick="approveSurat('${s.wargaId}', '${s.id}')">✓ Setujui &amp; Terbitkan Nomor Surat</button>`
             : `<div style="font-size:11.5px;color:#86efac;margin-top:7px;">No. Registrasi: ${s.nomorSurat}</div>`
           }
         </div>
       `).join("");
     }
 
-    function resolveLapor(laporId) {
-      const l = appState.laporList.find(item => item.id === laporId);
+    window.resolveLapor = async function(wargaId, laporId) {
+      const tDoc = tagihanMap[wargaId];
+      if (!tDoc || !Array.isArray(tDoc.laporList)) return;
+      const list = [...tDoc.laporList];
+      const l = list.find(item => item.id === laporId);
       if (!l) return;
       l.status = "selesai";
-      saveState();
-      refreshAdminAll();
-    }
+      await updateDoc(doc(db, "tagihan_privat", wargaId), { laporList: list });
+    };
 
     function renderAdminLapor() {
       const container = document.getElementById("admin-lapor-list");
-      if (appState.laporList.length === 0) {
+      const allLapor = [];
+      residentsList.forEach(r => {
+        const tDoc = tagihanMap[r.wargaId];
+        if (tDoc && Array.isArray(tDoc.laporList)) {
+          tDoc.laporList.forEach(l => allLapor.push({ ...l, wargaId: r.wargaId }));
+        }
+      });
+
+      if (allLapor.length === 0) {
         container.innerHTML = `<p style="font-size:12.5px;color:#94a3b8;">Belum ada laporan warga yang masuk.</p>`;
         return;
       }
-      container.innerHTML = appState.laporList.map(l => `
+      container.innerHTML = allLapor.map(l => `
         <div class="warga-verify-card">
           <div class="warga-verify-top">
             <div>
@@ -2325,7 +2484,7 @@
             </span>
           </div>
           ${l.status !== "selesai"
-            ? `<button type="button" class="btn-setujui" style="margin-top:9px;width:100%;" onclick="resolveLapor('${l.id}')">✓ Setujui / Tandai Selesai</button>`
+            ? `<button type="button" class="btn-setujui" style="margin-top:9px;width:100%;" onclick="resolveLapor('${l.wargaId}', '${l.id}')">✓ Setujui / Tandai Selesai</button>`
             : ""
           }
         </div>
@@ -2334,9 +2493,14 @@
 
     function renderAdminWarga() {
       const container = document.getElementById("admin-warga-list");
-      container.innerHTML = appState.residents.map(r => {
-        const chipClass = r.status === "disetujui" ? "chip-green" : r.status === "ditolak" ? "chip-red" : "chip-yellow";
-        const chipText = r.status === "disetujui" ? "🟢 Disetujui" : r.status === "ditolak" ? "🔴 Ditolak" : "🟡 Menunggu Verifikasi";
+      if (residentsList.length === 0) {
+        container.innerHTML = `<p style="font-size:12.5px;color:#94a3b8;">Belum ada pendaftar warga baru.</p>`;
+        return;
+      }
+      container.innerHTML = residentsList.map(r => {
+        const role = r.role || "pending";
+        const chipClass = role === "warga" ? "chip-green" : role === "ditolak" ? "chip-red" : "chip-yellow";
+        const chipText = role === "warga" ? "🟢 Disetujui" : role === "ditolak" ? "🔴 Ditolak" : "🟡 Menunggu Verifikasi";
 
         return `
           <div class="warga-verify-card">
@@ -2350,9 +2514,9 @@
               <span class="status-chip ${chipClass}">${chipText}</span>
             </div>
             <div class="verify-btn-row">
-              <button type="button" class="v-btn v-btn-red" onclick="setResidentStatus('${r.id}', 'ditolak')">🔴 Ditolak</button>
-              <button type="button" class="v-btn v-btn-yellow" onclick="setResidentStatus('${r.id}', 'menunggu')">🟡 Menunggu</button>
-              <button type="button" class="v-btn v-btn-green" onclick="setResidentStatus('${r.id}', 'disetujui')">🟢 Setujui</button>
+              <button type="button" class="v-btn v-btn-red" onclick="setResidentRole('${r.docId}', 'ditolak')">🔴 Ditolak</button>
+              <button type="button" class="v-btn v-btn-yellow" onclick="setResidentRole('${r.docId}', 'pending')">🟡 Menunggu</button>
+              <button type="button" class="v-btn v-btn-green" onclick="setResidentRole('${r.docId}', 'warga')">🟢 Setujui</button>
             </div>
           </div>
         `;
