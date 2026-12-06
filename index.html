@@ -986,6 +986,7 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
+      user-select: none;
     }
 
     .m-pill-admin.lunas {
@@ -1699,6 +1700,11 @@
       return String(val);
     }
 
+    function getSafeWargaId(res) {
+      if (!res) return "";
+      return res.wargaId || res.uid || res.docId || res.email || "";
+    }
+
     function createEmptyYearMap() {
       const map = {};
       YEARS.forEach(y => {
@@ -1823,7 +1829,7 @@
         }
 
         if (role === "warga") {
-          currentResidentProfile = { email: emailLower, ...data };
+          currentResidentProfile = { email: emailLower, docId: emailLower, ...data };
           enterWargaView();
         }
       } catch (err) {
@@ -1882,8 +1888,10 @@
 
         if (existingSnap.exists()) {
           const oldData = existingSnap.data();
+          const ensuredId = oldData.wargaId || cred.user.uid || email;
           await updateDoc(userDocRef, {
             uid: cred.user.uid,
+            wargaId: ensuredId,
             nama: nama || oldData.nama,
             rumah: rumah || safeRumah(oldData),
             nik: nik,
@@ -1966,7 +1974,7 @@
       window.switchWargaTab("iuran");
       renderWargaProfil();
 
-      const wargaId = res.wargaId || res.uid || res.email;
+      const wargaId = getSafeWargaId(res);
       const tagihanRef = doc(db, "tagihan_privat", wargaId);
       const unsub = onSnapshot(tagihanRef, (snap) => {
         if (snap.exists()) {
@@ -2066,7 +2074,7 @@
         }
         updatedIuran[year][jenis][monthIdx] = "dicek";
 
-        const wargaId = currentResidentProfile.wargaId;
+        const wargaId = getSafeWargaId(currentResidentProfile);
         const updatedProofs = Array.isArray(currentTagihanDoc.proofs) ? [...currentTagihanDoc.proofs] : [];
         updatedProofs.unshift({
           id: "p_" + Date.now(),
@@ -2081,7 +2089,11 @@
           imageData: imgData
         });
 
-        await updateDoc(doc(db, "tagihan_privat", wargaId), {
+        await setDoc(doc(db, "tagihan_privat", wargaId), {
+          ...currentTagihanDoc,
+          wargaId: wargaId,
+          nama: safeName(currentResidentProfile),
+          rumah: safeRumah(currentResidentProfile),
           iuran: updatedIuran,
           proofs: updatedProofs
         });
@@ -2103,7 +2115,7 @@
       const ket = document.getElementById("surat-ket").value.trim();
 
       try {
-        const wargaId = currentResidentProfile.wargaId;
+        const wargaId = getSafeWargaId(currentResidentProfile);
         const updatedSurat = Array.isArray(currentTagihanDoc.suratList) ? [...currentTagihanDoc.suratList] : [];
         updatedSurat.unshift({
           id: "s_" + Date.now(),
@@ -2116,7 +2128,9 @@
           nomorSurat: ""
         });
 
-        await updateDoc(doc(db, "tagihan_privat", wargaId), {
+        await setDoc(doc(db, "tagihan_privat", wargaId), {
+          ...currentTagihanDoc,
+          wargaId: wargaId,
           suratList: updatedSurat
         });
 
@@ -2152,7 +2166,7 @@
       const isi = document.getElementById("lapor-isi").value.trim();
 
       try {
-        const wargaId = currentResidentProfile.wargaId;
+        const wargaId = getSafeWargaId(currentResidentProfile);
         const updatedLapor = Array.isArray(currentTagihanDoc.laporList) ? [...currentTagihanDoc.laporList] : [];
         updatedLapor.unshift({
           id: "l_" + Date.now(),
@@ -2164,7 +2178,9 @@
           status: "baru"
         });
 
-        await updateDoc(doc(db, "tagihan_privat", wargaId), {
+        await setDoc(doc(db, "tagihan_privat", wargaId), {
+          ...currentTagihanDoc,
+          wargaId: wargaId,
           laporList: updatedLapor
         });
 
@@ -2313,7 +2329,8 @@
       const pendingResidents = residentsList.filter(r => (r.role || "pending") === "pending");
 
       approvedResidents.forEach(r => {
-        const tDoc = tagihanMap[r.wargaId];
+        const wId = getSafeWargaId(r);
+        const tDoc = tagihanMap[wId];
         if (!tDoc) return;
         const yData = (tDoc.iuran && tDoc.iuran[year]) ? tDoc.iuran[year] : null;
         if (yData) {
@@ -2327,16 +2344,16 @@
           });
         }
         if (Array.isArray(tDoc.proofs)) {
-          tDoc.proofs.forEach(p => allProofs.push({ ...p, wargaId: r.wargaId }));
+          tDoc.proofs.forEach(p => allProofs.push({ ...p, wargaId: wId }));
         }
         if (Array.isArray(tDoc.suratList)) {
           tDoc.suratList.forEach(s => {
-            if (s.status === "menunggu") allPendingSurat.push({ ...s, wargaId: r.wargaId });
+            if (s.status === "menunggu") allPendingSurat.push({ ...s, wargaId: wId });
           });
         }
         if (Array.isArray(tDoc.laporList)) {
           tDoc.laporList.forEach(l => {
-            if (l.status === "baru") allNewLapor.push({ ...l, wargaId: r.wargaId });
+            if (l.status === "baru") allNewLapor.push({ ...l, wargaId: wId });
           });
         }
       });
@@ -2457,25 +2474,32 @@
     };
 
     window.setResidentRole = async function(userEmailDocId, newRole) {
-      const res = residentsList.find(r => r.docId === userEmailDocId);
-      if (!res) return;
+      try {
+        const res = residentsList.find(r => r.docId === userEmailDocId);
+        if (!res) return;
 
-      await updateDoc(doc(db, "users", userEmailDocId), {
-        role: newRole
-      });
+        const ensuredWargaId = getSafeWargaId(res);
 
-      if (newRole === "warga" && res.wargaId && !tagihanMap[res.wargaId]) {
-        await setDoc(doc(db, "tagihan_privat", res.wargaId), {
-          wargaId: res.wargaId,
-          nama: safeName(res),
-          rumah: safeRumah(res),
-          iuran: createEmptyYearMap(),
-          proofs: [],
-          suratList: [],
-          laporList: [],
-          lunas: false,
-          nominal: 0
+        await updateDoc(doc(db, "users", userEmailDocId), {
+          role: newRole,
+          wargaId: ensuredWargaId
         });
+
+        if (newRole === "warga" && !tagihanMap[ensuredWargaId]) {
+          await setDoc(doc(db, "tagihan_privat", ensuredWargaId), {
+            wargaId: ensuredWargaId,
+            nama: safeName(res),
+            rumah: safeRumah(res),
+            iuran: createEmptyYearMap(),
+            proofs: [],
+            suratList: [],
+            laporList: [],
+            lunas: false,
+            nominal: 0
+          });
+        }
+      } catch (err) {
+        alert("Gagal memperbarui status warga: " + err.message);
       }
     };
 
@@ -2491,7 +2515,9 @@
       }
 
       approvedResidents.forEach(res => {
-        const tDoc = tagihanMap[res.wargaId] || { iuran: createEmptyYearMap() };
+        const wId = getSafeWargaId(res);
+        const domSafeId = wId.replace(/[^a-zA-Z0-9_-]/g, "_");
+        const tDoc = tagihanMap[wId] || { iuran: createEmptyYearMap() };
         const iuranObj = tDoc.iuran || createEmptyYearMap();
         const yData = iuranObj[year] || { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
 
@@ -2503,19 +2529,20 @@
             <span>${safeRumah(res)}</span>
           </div>
           <div class="sub-row-label">💳 Iuran Wajib Bulanan:</div>
-          <div class="month-grid-admin" id="admin-wajib-${res.wargaId}"></div>
+          <div class="month-grid-admin" id="admin-wajib-${domSafeId}"></div>
           <div class="sub-row-label" style="margin-top:10px;">💧 Sedekah Air Bersih (SAB):</div>
-          <div class="month-grid-admin" id="admin-sab-${res.wargaId}"></div>
+          <div class="month-grid-admin" id="admin-sab-${domSafeId}"></div>
         `;
         container.appendChild(block);
 
-        renderAdminMonthPills(`admin-wajib-${res.wargaId}`, res, year, "wajib", yData.wajib);
-        renderAdminMonthPills(`admin-sab-${res.wargaId}`, res, year, "sab", yData.sab);
+        renderAdminMonthPills(`admin-wajib-${domSafeId}`, res, wId, year, "wajib", yData.wajib);
+        renderAdminMonthPills(`admin-sab-${domSafeId}`, res, wId, year, "sab", yData.sab);
       });
     };
 
-    function renderAdminMonthPills(elId, res, year, jenis, arr) {
+    function renderAdminMonthPills(elId, res, wId, year, jenis, arr) {
       const wrap = document.getElementById(elId);
+      if (!wrap) return;
       MONTHS.forEach((m, idx) => {
         const st = arr[idx] || "belum";
         const dot = st === "lunas" ? "dot-green" : st === "dicek" ? "dot-yellow" : "dot-red";
@@ -2523,29 +2550,34 @@
         pill.className = "m-pill-admin " + st;
         pill.innerHTML = `<span class="dot-ind ${dot}"></span> ${m}`;
         pill.onclick = async () => {
-          const order = ["belum", "dicek", "lunas"];
-          const next = order[(order.indexOf(st) + 1) % order.length];
-          const tDoc = tagihanMap[res.wargaId] || {
-            wargaId: res.wargaId,
-            nama: safeName(res),
-            rumah: safeRumah(res),
-            iuran: createEmptyYearMap(),
-            proofs: [],
-            suratList: [],
-            laporList: [],
-            lunas: false,
-            nominal: 0
-          };
-          const updatedIuran = JSON.parse(JSON.stringify(tDoc.iuran || createEmptyYearMap()));
-          if (!updatedIuran[year]) {
-            updatedIuran[year] = { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
-          }
-          updatedIuran[year][jenis][idx] = next;
+          try {
+            const order = ["belum", "dicek", "lunas"];
+            const next = order[(order.indexOf(st) + 1) % order.length];
+            const tDoc = tagihanMap[wId] || {
+              wargaId: wId,
+              nama: safeName(res),
+              rumah: safeRumah(res),
+              iuran: createEmptyYearMap(),
+              proofs: [],
+              suratList: [],
+              laporList: [],
+              lunas: false,
+              nominal: 0
+            };
+            const updatedIuran = JSON.parse(JSON.stringify(tDoc.iuran || createEmptyYearMap()));
+            if (!updatedIuran[year]) {
+              updatedIuran[year] = { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
+            }
+            updatedIuran[year][jenis][idx] = next;
 
-          await setDoc(doc(db, "tagihan_privat", res.wargaId), {
-            ...tDoc,
-            iuran: updatedIuran
-          });
+            await setDoc(doc(db, "tagihan_privat", wId), {
+              ...tDoc,
+              wargaId: wId,
+              iuran: updatedIuran
+            });
+          } catch (err) {
+            alert("Gagal mengubah status bulan: " + err.message);
+          }
         };
         wrap.appendChild(pill);
       });
@@ -2566,9 +2598,10 @@
       const container = document.getElementById("admin-surat-list");
       const allSurat = [];
       residentsList.forEach(r => {
-        const tDoc = tagihanMap[r.wargaId];
+        const wId = getSafeWargaId(r);
+        const tDoc = tagihanMap[wId];
         if (tDoc && Array.isArray(tDoc.suratList)) {
-          tDoc.suratList.forEach(s => allSurat.push({ ...s, wargaId: r.wargaId }));
+          tDoc.suratList.forEach(s => allSurat.push({ ...s, wargaId: wId }));
         }
       });
 
@@ -2610,9 +2643,10 @@
       const container = document.getElementById("admin-lapor-list");
       const allLapor = [];
       residentsList.forEach(r => {
-        const tDoc = tagihanMap[r.wargaId];
+        const wId = getSafeWargaId(r);
+        const tDoc = tagihanMap[wId];
         if (tDoc && Array.isArray(tDoc.laporList)) {
-          tDoc.laporList.forEach(l => allLapor.push({ ...l, wargaId: r.wargaId }));
+          tDoc.laporList.forEach(l => allLapor.push({ ...l, wargaId: wId }));
         }
       });
 
