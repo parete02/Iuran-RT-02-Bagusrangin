@@ -149,7 +149,14 @@
       font-size: 16px;
       font-weight: 800;
       color: var(--accent-gold);
-      margin-bottom: 6px;
+      margin-bottom: 4px;
+    }
+
+    .live-clock-bar {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #7dd3fc;
+      margin-bottom: 8px;
     }
 
     .welcome-banner p {
@@ -304,8 +311,16 @@
 
     .warga-top-bar {
       display: flex;
-      justify-content: flex-end;
+      align-items: center;
+      justify-content: space-between;
       margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .warga-clock-text {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1e40af;
     }
 
     .status-pill-light {
@@ -925,6 +940,7 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 8px;
+      gap: 8px;
     }
 
     .resident-block-head h4 {
@@ -936,6 +952,7 @@
     .resident-block-head span {
       font-size: 11.5px;
       color: #cbd5e1;
+      text-align: right;
     }
 
     .sub-row-label {
@@ -1133,7 +1150,8 @@
       </div>
 
       <div class="card-dark welcome-banner">
-        <h2>Selamat Pagi Warga RT 02 Bagusrangin</h2>
+        <h2 id="login-greeting-title">Selamat Datang Warga RT 02 Bagusrangin</h2>
+        <div class="live-clock-bar" id="live-clock-login">Memuat waktu setempat...</div>
         <p>
           <strong>Maksud &amp; Tujuan:</strong> Memudahkan pelayanan administrasi, pencatatan Iuran Wajib, Sedekah Air Bersih (SAB), serta komunikasi langsung antara warga dan Ketua RT 02 Bagusrangin secara terbuka.
         </p>
@@ -1194,6 +1212,7 @@
     <!-- ==================== 2. PORTAL WARGA (TEMA CERAH) ==================== -->
     <section id="view-warga" class="hidden">
       <div class="warga-top-bar">
+        <div class="warga-clock-text" id="live-clock-warga"></div>
         <div class="status-pill-light">
           <span class="status-dot"></span> Online • Stabil
         </div>
@@ -1203,7 +1222,7 @@
         <div class="warga-profile-left">
           <div class="avatar-circle" id="warga-initials">WR</div>
           <div class="warga-profile-info">
-            <h3 id="warga-greeting">Selamat Pagi, Warga RT 02</h3>
+            <h3 id="warga-greeting">Selamat Datang, Warga RT 02</h3>
             <p id="warga-address">Bagusrangin</p>
           </div>
         </div>
@@ -1368,7 +1387,7 @@
           </div>
           <div>
             <h2>Panel Ketua RT 02 (Parete)</h2>
-            <p>Administrasi RW 07 Bagusrangin</p>
+            <p id="live-clock-admin">Administrasi RW 07 Bagusrangin</p>
           </div>
         </div>
         <button type="button" class="btn-keluar-dark" onclick="logoutUser()">Keluar</button>
@@ -1520,13 +1539,13 @@
         <button type="button" class="btn-close-modal" onclick="closeModal('modal-forgot')">✕</button>
       </div>
       <p style="font-size:13px;line-height:1.5;color:#cbd5e1;margin-bottom:14px;">
-        Demi keamanan data 156 warga RT 02 Bagusrangin, pengaturan ulang kata sandi diverifikasi langsung oleh Ketua RT 02 (Pa Andri Teguh Prasetyo) setelah mencocokkan nomor rumah terdaftar.
+        Masukkan alamat email terdaftar Anda. Tautan resmi pengaturan ulang kata sandi akan langsung dikirim ke kotak masuk email Anda.
       </p>
       <div class="form-group">
-        <label>Masukkan Email / Nomor Rumah Terdaftar</label>
-        <input type="text" id="forgot-input" class="form-control" placeholder="Contoh: Bagusrangin No. 19" />
+        <label>Alamat Email Terdaftar</label>
+        <input type="email" id="forgot-input" class="form-control" placeholder="nama@email.com" />
       </div>
-      <button type="button" class="btn-login" onclick="submitForgot()">Kirim Permintaan Reset ke Ketua RT</button>
+      <button type="button" class="btn-login" onclick="submitForgot()">Kirim Tautan Reset Kata Sandi</button>
     </div>
   </div>
 
@@ -1601,6 +1620,82 @@
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const YEARS = ["2025", "2026", "2027", "2028", "2029", "2030"];
 
+    let residentsList = [];
+    let tagihanMap = {};
+    let currentResidentProfile = null;
+    let currentTagihanDoc = null;
+    let activeUploadTarget = null;
+    let unsubscribers = [];
+
+    // ================= WAKTU & SALAM REAL-TIME =================
+    function getGreetingByHour(hour) {
+      if (hour >= 4 && hour < 11) return "Selamat Pagi";
+      if (hour >= 11 && hour < 15) return "Selamat Siang";
+      if (hour >= 15 && hour < 18) return "Selamat Sore";
+      return "Selamat Malam";
+    }
+
+    function updateRealTimeClock() {
+      const now = new Date();
+      const greet = getGreetingByHour(now.getHours());
+      const dateStr = now.toLocaleDateString("id-ID", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+      const timeStr = now.toLocaleTimeString("id-ID", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      }).replace(/\./g, ":");
+
+      const loginTitle = document.getElementById("login-greeting-title");
+      if (loginTitle) {
+        loginTitle.textContent = greet + " Warga RT 02 Bagusrangin";
+      }
+
+      const clockLogin = document.getElementById("live-clock-login");
+      if (clockLogin) {
+        clockLogin.textContent = "🕒 " + dateStr + " • " + timeStr + " WIB";
+      }
+
+      const clockWarga = document.getElementById("live-clock-warga");
+      if (clockWarga) {
+        clockWarga.textContent = "🕒 " + timeStr + " WIB";
+      }
+
+      const clockAdmin = document.getElementById("live-clock-admin");
+      if (clockAdmin) {
+        clockAdmin.textContent = "🕒 " + dateStr + " • " + timeStr + " WIB";
+      }
+
+      if (currentResidentProfile) {
+        const wargaGreet = document.getElementById("warga-greeting");
+        if (wargaGreet) {
+          wargaGreet.textContent = greet + ", " + safeName(currentResidentProfile);
+        }
+      }
+    }
+
+    setInterval(updateRealTimeClock, 1000);
+    updateRealTimeClock();
+
+    // ================= HELPER ANTI-UNDEFINED =================
+    function safeName(obj) {
+      if (!obj) return "Warga RT 02";
+      return obj.nama || obj.name || obj.fullName || obj.email || "Warga RT 02";
+    }
+
+    function safeRumah(obj) {
+      if (!obj) return "Bagusrangin";
+      const val = obj.rumah || obj.alamat || obj.noRumah || obj.nomorRumah || obj.blok;
+      if (!val || String(val).trim() === "" || String(val) === "undefined") {
+        return "Bagusrangin";
+      }
+      return String(val);
+    }
+
     function createEmptyYearMap() {
       const map = {};
       YEARS.forEach(y => {
@@ -1612,13 +1707,6 @@
       return map;
     }
 
-    let residentsList = [];
-    let tagihanMap = {};
-    let currentResidentProfile = null;
-    let currentTagihanDoc = null;
-    let activeUploadTarget = null;
-    let unsubscribers = [];
-
     function clearListeners() {
       unsubscribers.forEach(fn => {
         try { fn(); } catch (e) {}
@@ -1627,8 +1715,9 @@
     }
 
     function maskDigits(numStr) {
-      if (!numStr || numStr.length < 10) return "****************";
-      return numStr.slice(0, 6) + "******" + numStr.slice(-4);
+      if (!numStr || String(numStr).length < 10) return "****************";
+      const s = String(numStr);
+      return s.slice(0, 6) + "******" + s.slice(-4);
     }
 
     function showLoginAlert(msg, type) {
@@ -1654,7 +1743,6 @@
     document.getElementById("btn-open-register").addEventListener("click", () => window.openModal("modal-register"));
     document.getElementById("btn-open-forgot").addEventListener("click", () => window.openModal("modal-forgot"));
 
-    // Kompresi gambar bukti QRIS agar ringan & muat di Firestore (< 300KB)
     function compressImageToBase64(file) {
       return new Promise((resolve) => {
         const reader = new FileReader();
@@ -1695,19 +1783,17 @@
 
       const emailLower = (user.email || "").toLowerCase();
 
-      // 1. Jika Admin Ketua RT 02
       if (emailLower === ADMIN_EMAIL) {
         enterAdminView();
         return;
       }
 
-      // 2. Jika Warga: Cek dokumen di koleksi users/{email}
       try {
         const userRef = doc(db, "users", emailLower);
         const snap = await getDoc(userRef);
         if (!snap.exists()) {
           await signOut(auth);
-          showLoginAlert("Data profil warga tidak ditemukan. Silakan lakukan pendaftaran warga baru.", "error");
+          showLoginAlert("Profil akun belum terdaftar di database warga. Silakan klik 'Daftar Warga Baru'.", "error");
           return;
         }
 
@@ -1749,10 +1835,8 @@
       try {
         await signInWithEmailAndPassword(auth, email, pass);
       } catch (err) {
-        let msg = "Email atau kata sandi tidak sesuai.";
-        if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
-          msg = "Email belum terdaftar atau kata sandi salah. Gunakan 'Daftar Warga Baru' jika belum memiliki akun.";
-        } else if (err.code === "auth/too-many-requests") {
+        let msg = "Email belum terdaftar di sistem masuk atau kata sandi salah. Jika Anda warga lama/baru yang belum membuat sandi masuk, silakan klik 'Daftar Warga Baru' di bawah.";
+        if (err.code === "auth/too-many-requests") {
           msg = "Terlalu banyak percobaan masuk. Silakan tunggu beberapa menit.";
         }
         showLoginAlert(msg, "error");
@@ -1783,20 +1867,35 @@
 
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
-        const wargaId = "w_" + Date.now();
+        const userDocRef = doc(db, "users", email);
+        const existingSnap = await getDoc(userDocRef);
 
-        // Sesuai Security Rules: allow create if request.auth.token.email.lower() == email && request.resource.data.role == 'pending'
-        await setDoc(doc(db, "users", email), {
-          uid: cred.user.uid,
-          wargaId: wargaId,
-          nama: nama,
-          rumah: rumah,
-          nik: nik,
-          kk: kk,
-          email: email,
-          role: "pending",
-          createdAt: new Date().toISOString()
-        });
+        if (existingSnap.exists()) {
+          // Jika dokumen warga lama sudah ada di Firestore, pertahankan wargaId-nya agar riwayat iuran tidak hilang
+          const oldData = existingSnap.data();
+          await updateDoc(userDocRef, {
+            uid: cred.user.uid,
+            nama: nama || oldData.nama,
+            rumah: rumah || safeRumah(oldData),
+            nik: nik,
+            kk: kk,
+            email: email,
+            role: "pending"
+          });
+        } else {
+          const wargaId = "w_" + Date.now();
+          await setDoc(userDocRef, {
+            uid: cred.user.uid,
+            wargaId: wargaId,
+            nama: nama,
+            rumah: rumah,
+            nik: nik,
+            kk: kk,
+            email: email,
+            role: "pending",
+            createdAt: new Date().toISOString()
+          });
+        }
 
         await signOut(auth);
         window.closeModal("modal-register");
@@ -1805,7 +1904,7 @@
       } catch (err) {
         let msg = "Gagal mendaftar: " + err.message;
         if (err.code === "auth/email-already-in-use") {
-          msg = "Alamat email ini sudah terdaftar. Silakan masuk atau gunakan Lupa Kata Sandi.";
+          msg = "Alamat email ini sudah terdaftar. Silakan masuk atau gunakan tombol Lupa Kata Sandi.";
         }
         alert(msg);
       } finally {
@@ -1815,7 +1914,7 @@
     });
 
     window.submitForgot = async function() {
-      const val = document.getElementById("forgot-input").value.trim();
+      const val = document.getElementById("forgot-input").value.trim().toLowerCase();
       if (!val || !val.includes("@")) {
         alert("Masukkan alamat email terdaftar Anda untuk menerima tautan pengaturan ulang kata sandi.");
         return;
@@ -1845,25 +1944,29 @@
       document.getElementById("view-admin").classList.add("hidden");
       document.getElementById("view-warga").classList.remove("hidden");
 
-      const parts = (res.nama || "Warga").split(" ");
+      const displayName = safeName(res);
+      const displayRumah = safeRumah(res);
+      const parts = displayName.split(" ");
       const initials = parts.slice(0, 2).map(p => p[0]).join("").toUpperCase();
+      const greet = getGreetingByHour(new Date().getHours());
+
       document.getElementById("warga-initials").textContent = initials || "WR";
-      document.getElementById("warga-greeting").textContent = "Selamat Pagi, " + res.nama;
-      document.getElementById("warga-address").textContent = res.rumah;
+      document.getElementById("warga-greeting").textContent = greet + ", " + displayName;
+      document.getElementById("warga-address").textContent = displayRumah;
 
       window.switchWargaTab("iuran");
       renderWargaProfil();
 
-      // Pantau dokumen tagihan_privat/{wargaId} secara real-time
-      const tagihanRef = doc(db, "tagihan_privat", res.wargaId);
+      const wargaId = res.wargaId || res.uid || res.email;
+      const tagihanRef = doc(db, "tagihan_privat", wargaId);
       const unsub = onSnapshot(tagihanRef, (snap) => {
         if (snap.exists()) {
           currentTagihanDoc = snap.data();
         } else {
           currentTagihanDoc = {
-            wargaId: res.wargaId,
-            nama: res.nama,
-            rumah: res.rumah,
+            wargaId: wargaId,
+            nama: displayName,
+            rumah: displayRumah,
             iuran: createEmptyYearMap(),
             proofs: [],
             suratList: [],
@@ -1954,12 +2057,13 @@
         }
         updatedIuran[year][jenis][monthIdx] = "dicek";
 
+        const wargaId = currentResidentProfile.wargaId;
         const updatedProofs = Array.isArray(currentTagihanDoc.proofs) ? [...currentTagihanDoc.proofs] : [];
         updatedProofs.unshift({
           id: "p_" + Date.now(),
-          wargaId: currentResidentProfile.wargaId,
-          rumah: currentResidentProfile.rumah,
-          nama: currentResidentProfile.nama,
+          wargaId: wargaId,
+          rumah: safeRumah(currentResidentProfile),
+          nama: safeName(currentResidentProfile),
           jenis,
           jenisLabel: jenis === "wajib" ? "Iuran Wajib" : "Sedekah Air Bersih",
           year,
@@ -1968,8 +2072,7 @@
           imageData: imgData
         });
 
-        // Update sesuai Security Rules Firestore (menjaga field lunas & nominal tidak berubah)
-        await updateDoc(doc(db, "tagihan_privat", currentResidentProfile.wargaId), {
+        await updateDoc(doc(db, "tagihan_privat", wargaId), {
           iuran: updatedIuran,
           proofs: updatedProofs
         });
@@ -1991,19 +2094,20 @@
       const ket = document.getElementById("surat-ket").value.trim();
 
       try {
+        const wargaId = currentResidentProfile.wargaId;
         const updatedSurat = Array.isArray(currentTagihanDoc.suratList) ? [...currentTagihanDoc.suratList] : [];
         updatedSurat.unshift({
           id: "s_" + Date.now(),
-          wargaId: currentResidentProfile.wargaId,
-          nama: currentResidentProfile.nama,
-          rumah: currentResidentProfile.rumah,
+          wargaId: wargaId,
+          nama: safeName(currentResidentProfile),
+          rumah: safeRumah(currentResidentProfile),
           jenis,
           ket,
           status: "menunggu",
           nomorSurat: ""
         });
 
-        await updateDoc(doc(db, "tagihan_privat", currentResidentProfile.wargaId), {
+        await updateDoc(doc(db, "tagihan_privat", wargaId), {
           suratList: updatedSurat
         });
 
@@ -2039,18 +2143,19 @@
       const isi = document.getElementById("lapor-isi").value.trim();
 
       try {
+        const wargaId = currentResidentProfile.wargaId;
         const updatedLapor = Array.isArray(currentTagihanDoc.laporList) ? [...currentTagihanDoc.laporList] : [];
         updatedLapor.unshift({
           id: "l_" + Date.now(),
-          wargaId: currentResidentProfile.wargaId,
-          nama: currentResidentProfile.nama,
-          rumah: currentResidentProfile.rumah,
+          wargaId: wargaId,
+          nama: safeName(currentResidentProfile),
+          rumah: safeRumah(currentResidentProfile),
           kategori,
           isi,
           status: "baru"
         });
 
-        await updateDoc(doc(db, "tagihan_privat", currentResidentProfile.wargaId), {
+        await updateDoc(doc(db, "tagihan_privat", wargaId), {
           laporList: updatedLapor
         });
 
@@ -2084,11 +2189,11 @@
       document.getElementById("warga-profil-detail").innerHTML = `
         <div class="history-item-light">
           <h5>Nama Terdaftar</h5>
-          <p>${res.nama}</p>
+          <p>${safeName(res)}</p>
         </div>
         <div class="history-item-light">
           <h5>Alamat Lingkungan</h5>
-          <p>${res.rumah}, RT 02 RW 07 Bagusrangin</p>
+          <p>${safeRumah(res)}, RT 02 RW 07 Bagusrangin</p>
         </div>
         <div class="history-item-light">
           <h5>NIK (Disamarkan Otomatis)</h5>
@@ -2109,7 +2214,6 @@
 
       window.switchAdminTab("iuran");
 
-      // 1. Listener Real-Time koleksi 'users'
       const unsubUsers = onSnapshot(collection(db, "users"), (snapshot) => {
         const list = [];
         snapshot.forEach(docSnap => {
@@ -2122,7 +2226,6 @@
         refreshAdminAll();
       });
 
-      // 2. Listener Real-Time koleksi 'tagihan_privat'
       const unsubTagihan = onSnapshot(collection(db, "tagihan_privat"), (snapshot) => {
         const map = {};
         snapshot.forEach(docSnap => {
@@ -2208,7 +2311,7 @@
         html += `
           <div class="queue-item">
             <div class="queue-item-text">
-              ${p.rumah || p.nama} • ${p.jenisLabel} (${MONTHS[p.monthIdx]} ${p.year})
+              ${p.rumah || p.nama || "Warga"} • ${p.jenisLabel} (${MONTHS[p.monthIdx]} ${p.year})
             </div>
             <div class="queue-actions">
               <button type="button" class="btn-bukti" onclick="previewProof('${p.wargaId}', '${p.id}')">🖼️ Bukti</button>
@@ -2222,7 +2325,7 @@
         html += `
           <div class="queue-item">
             <div>
-              <div class="queue-item-text">Pendaftar Baru: ${r.nama} (${r.rumah})</div>
+              <div class="queue-item-text">Pendaftar Baru: ${safeName(r)} (${safeRumah(r)})</div>
               <div class="queue-item-sub">Status: 🟡 Menunggu Verifikasi</div>
             </div>
             <div class="queue-actions">
@@ -2237,7 +2340,7 @@
         html += `
           <div class="queue-item">
             <div>
-              <div class="queue-item-text">Surat: ${s.jenis} — ${s.rumah}</div>
+              <div class="queue-item-text">Surat: ${s.jenis} — ${s.rumah || s.nama}</div>
               <div class="queue-item-sub">${s.ket}</div>
             </div>
             <div class="queue-actions">
@@ -2271,7 +2374,7 @@
       if (!p) return;
       const body = document.getElementById("preview-bukti-body");
       body.innerHTML = `
-        <p><strong>Warga:</strong> ${p.nama || ""} (${p.rumah})</p>
+        <p><strong>Warga:</strong> ${p.nama || ""} (${p.rumah || "Bagusrangin"})</p>
         <p><strong>Kategori:</strong> ${p.jenisLabel} (${MONTHS[p.monthIdx]} ${p.year})</p>
         <p><strong>Catatan:</strong> ${p.note}</p>
         <div style="margin-top:12px;background:#0d1a33;border:1px solid #2c4a7e;border-radius:12px;padding:12px;text-align:center;">
@@ -2314,12 +2417,11 @@
         role: newRole
       });
 
-      // Jika disetujui ('warga'), pastikan dokumen tagihan_privat/{wargaId} sudah siap
       if (newRole === "warga" && res.wargaId && !tagihanMap[res.wargaId]) {
         await setDoc(doc(db, "tagihan_privat", res.wargaId), {
           wargaId: res.wargaId,
-          nama: res.nama,
-          rumah: res.rumah,
+          nama: safeName(res),
+          rumah: safeRumah(res),
           iuran: createEmptyYearMap(),
           proofs: [],
           suratList: [],
@@ -2350,8 +2452,8 @@
         block.className = "resident-block-dark";
         block.innerHTML = `
           <div class="resident-block-head">
-            <h4>${res.nama}</h4>
-            <span>${res.rumah}</span>
+            <h4>${safeName(res)}</h4>
+            <span>${safeRumah(res)}</span>
           </div>
           <div class="sub-row-label">💳 Iuran Wajib Bulanan:</div>
           <div class="month-grid-admin" id="admin-wajib-${res.wargaId}"></div>
@@ -2378,8 +2480,8 @@
           const next = order[(order.indexOf(st) + 1) % order.length];
           const tDoc = tagihanMap[res.wargaId] || {
             wargaId: res.wargaId,
-            nama: res.nama,
-            rumah: res.rumah,
+            nama: safeName(res),
+            rumah: safeRumah(res),
             iuran: createEmptyYearMap(),
             proofs: [],
             suratList: [],
@@ -2432,7 +2534,7 @@
           <div class="warga-verify-top">
             <div>
               <div style="font-size:13.5px;font-weight:800;color:#ffffff;">${s.jenis}</div>
-              <div style="font-size:12px;color:#34d399;margin-top:2px;">${s.nama} (${s.rumah})</div>
+              <div style="font-size:12px;color:#34d399;margin-top:2px;">${s.nama} (${s.rumah || "Bagusrangin"})</div>
               <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${s.ket}</div>
             </div>
             <span class="status-chip ${s.status === "disetujui" ? "chip-green" : "chip-yellow"}">
@@ -2476,7 +2578,7 @@
           <div class="warga-verify-top">
             <div>
               <div style="font-size:13.5px;font-weight:800;color:#ffffff;">${l.kategori}</div>
-              <div style="font-size:12px;color:#34d399;margin-top:2px;">${l.nama} (${l.rumah})</div>
+              <div style="font-size:12px;color:#34d399;margin-top:2px;">${l.nama} (${l.rumah || "Bagusrangin"})</div>
               <div style="font-size:12px;color:#cbd5e1;margin-top:3px;">${l.isi}</div>
             </div>
             <span class="status-chip ${l.status === "selesai" ? "chip-green" : "chip-yellow"}">
@@ -2506,9 +2608,9 @@
           <div class="warga-verify-card">
             <div class="warga-verify-top">
               <div>
-                <div style="font-size:14px;font-weight:800;color:#ffffff;">${r.nama}</div>
-                <div style="font-size:12px;color:#34d399;">${r.rumah}</div>
-                <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">Email: ${r.email}</div>
+                <div style="font-size:14px;font-weight:800;color:#ffffff;">${safeName(r)}</div>
+                <div style="font-size:12px;color:#34d399;">${safeRumah(r)}</div>
+                <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">Email: ${r.email || r.docId}</div>
                 <div style="font-size:11px;color:#cbd5e1;font-family:monospace;margin-top:2px;">NIK: ${maskDigits(r.nik)} | KK: ${maskDigits(r.kk)}</div>
               </div>
               <span class="status-chip ${chipClass}">${chipText}</span>
