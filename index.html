@@ -201,10 +201,13 @@
     .toggle-pass {
       position: absolute;
       right: 12px;
-      background: none;
-      border: none;
-      color: #94a3b8;
-      font-size: 16px;
+      background: #162a52;
+      border: 1px solid #2c4a7e;
+      border-radius: 8px;
+      padding: 4px 8px;
+      color: #cbd5e1;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -1182,8 +1185,8 @@
                 placeholder="Masukkan kata sandi"
                 required
               />
-              <button type="button" id="btn-toggle-pass" class="toggle-pass" aria-label="Tampilkan sandi">
-                👁️
+              <button type="button" id="btn-toggle-pass" class="toggle-pass">
+                Tampilkan
               </button>
             </div>
           </div>
@@ -1272,7 +1275,7 @@
         <button type="button" class="warga-menu-card" id="warga-tab-profil" onclick="switchWargaTab('profil')">
           <span class="icon">🪪</span>
           <h4>Data Keluarga</h4>
-          <p>NIK &amp; KK terenkripsi</p>
+          <p>Identitas NIK &amp; Nomor KK</p>
         </button>
       </div>
 
@@ -1371,7 +1374,7 @@
         <div class="section-head-row">
           <div>
             <h3>Data Identitas Warga</h3>
-            <p>NIK dan KK disamarkan otomatis demi keamanan privasi.</p>
+            <p>Data identitas pribadi pemilik akun terdaftar di RT 02 Bagusrangin.</p>
           </div>
         </div>
         <div id="warga-profil-detail"></div>
@@ -1737,7 +1740,14 @@
 
     document.getElementById("btn-toggle-pass").addEventListener("click", () => {
       const inp = document.getElementById("login-password");
-      inp.type = inp.type === "password" ? "text" : "password";
+      const btn = document.getElementById("btn-toggle-pass");
+      if (inp.type === "password") {
+        inp.type = "text";
+        btn.textContent = "Sembunyikan";
+      } else {
+        inp.type = "password";
+        btn.textContent = "Tampilkan";
+      }
     });
 
     document.getElementById("btn-open-register").addEventListener("click", () => window.openModal("modal-register"));
@@ -1871,7 +1881,6 @@
         const existingSnap = await getDoc(userDocRef);
 
         if (existingSnap.exists()) {
-          // Jika dokumen warga lama sudah ada di Firestore, pertahankan wargaId-nya agar riwayat iuran tidak hilang
           const oldData = existingSnap.data();
           await updateDoc(userDocRef, {
             uid: cred.user.uid,
@@ -2183,9 +2192,34 @@
       `).join("");
     }
 
+    window.saveOwnIdentity = async function(e) {
+      e.preventDefault();
+      if (!currentResidentProfile) return;
+      const nikVal = document.getElementById("edit-own-nik").value.trim();
+      const kkVal = document.getElementById("edit-own-kk").value.trim();
+      try {
+        await updateDoc(doc(db, "users", currentResidentProfile.email), {
+          nik: nikVal,
+          kk: kkVal
+        });
+        currentResidentProfile.nik = nikVal;
+        currentResidentProfile.kk = kkVal;
+        alert("Data 16 digit NIK dan Nomor KK berhasil disimpan.");
+        renderWargaProfil();
+      } catch (err) {
+        alert("Gagal menyimpan NIK/KK ke server: " + err.message);
+      }
+    };
+
     function renderWargaProfil() {
       const res = currentResidentProfile;
       if (!res) return;
+      const hasNik = res.nik && String(res.nik).length === 16;
+      const hasKk = res.kk && String(res.kk).length === 16;
+
+      const nikText = hasNik ? res.nik : "Belum diisi (Silakan lengkapi di bawah)";
+      const kkText = hasKk ? res.kk : "Belum diisi (Silakan lengkapi di bawah)";
+
       document.getElementById("warga-profil-detail").innerHTML = `
         <div class="history-item-light">
           <h5>Nama Terdaftar</h5>
@@ -2196,13 +2230,26 @@
           <p>${safeRumah(res)}, RT 02 RW 07 Bagusrangin</p>
         </div>
         <div class="history-item-light">
-          <h5>NIK (Disamarkan Otomatis)</h5>
-          <p style="font-family:monospace;font-weight:700;">${maskDigits(res.nik)}</p>
+          <h5>NIK Pemilik Akun</h5>
+          <p style="font-family:monospace;font-weight:700;">${nikText}</p>
         </div>
         <div class="history-item-light">
-          <h5>Nomor KK (Disamarkan Otomatis)</h5>
-          <p style="font-family:monospace;font-weight:700;">${maskDigits(res.kk)}</p>
+          <h5>Nomor KK Pemilik Akun</h5>
+          <p style="font-family:monospace;font-weight:700;">${kkText}</p>
         </div>
+        ${(!hasNik || !hasKk) ? `
+          <form onsubmit="saveOwnIdentity(event)" style="margin-top:12px;padding-top:12px;border-top:1px solid #cbd5e1;">
+            <div class="form-light-group">
+              <label>Lengkapi 16 Digit NIK Anda</label>
+              <input type="text" id="edit-own-nik" class="input-light" maxlength="16" pattern="\\d{16}" value="${hasNik ? res.nik : ""}" placeholder="Masukkan 16 digit NIK" required />
+            </div>
+            <div class="form-light-group">
+              <label>Lengkapi 16 Digit Nomor KK Anda</label>
+              <input type="text" id="edit-own-kk" class="input-light" maxlength="16" pattern="\\d{16}" value="${hasKk ? res.kk : ""}" placeholder="Masukkan 16 digit Nomor KK" required />
+            </div>
+            <button type="submit" class="btn-primary-light">Simpan NIK &amp; Nomor KK</button>
+          </form>
+        ` : ""}
       `;
     }
 
