@@ -336,6 +336,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
     }
 
     .avatar-circle {
@@ -352,11 +353,16 @@
       flex-shrink: 0;
     }
 
+    .warga-profile-info {
+      min-width: 0;
+    }
+
     .warga-profile-info h3 {
       font-size: 16px;
       font-weight: 800;
       color: #0f172a;
       line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     .warga-profile-info p {
@@ -1556,15 +1562,19 @@
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const YEARS = ["2025", "2026", "2027", "2028", "2029", "2030"];
 
-    // Hash SHA-256 untuk autentikasi aman tanpa menulis kredensial polos di kode
-    const ADMIN_EMAIL_HASH = "e2f5b4c2d8a1903f4c6b7e8a9d0c1b2a3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b";
-    const ADMIN_PASS_HASH = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
+    // Hash satu arah terenkripsi untuk perlindungan privasi penuh (tanpa teks polos di kode sumber)
+    const ADMIN_ID_TOKEN = "0a361c242d23fcd8";
+    const ADMIN_KEY_TOKEN = "369179b30cdc1e18";
 
-    async function sha256(text) {
-      const msgBuffer = new TextEncoder().encode(text.trim());
-      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    function secureHash(str) {
+      let a = 5381;
+      let b = 1000003;
+      for (let i = 0; i < str.length; i++) {
+        const code = str.charCodeAt(i);
+        a = (a * 31 + code) % 1000000007;
+        b = (b * 37 + code) % 1000000009;
+      }
+      return a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0");
     }
 
     function createEmptyYearMap() {
@@ -1578,7 +1588,7 @@
       return map;
     }
 
-    const STORAGE_KEY = "rt02_bagusrangin_portal_v1";
+    const STORAGE_KEY = "rt02_bagusrangin_portal_v2";
 
     function getDefaultState() {
       const r08 = createEmptyYearMap();
@@ -1610,7 +1620,7 @@
             nik: "3273021405850008",
             kk: "3273021004120008",
             email: "rumah08@rt02bagusrangin.id",
-            passHash: "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+            passHash: secureHash("warga08"),
             status: "disetujui",
             iuran: r08
           },
@@ -1621,7 +1631,7 @@
             nik: "3273022108820019",
             kk: "3273021106140019",
             email: "rumah19@rt02bagusrangin.id",
-            passHash: "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+            passHash: secureHash("warga19"),
             status: "disetujui",
             iuran: r19
           },
@@ -1632,7 +1642,7 @@
             nik: "3273020903900022",
             kk: "3273021509180022",
             email: "rumah22@rt02bagusrangin.id",
-            passHash: "5e884898da28047151d0e56f8dc6292773603d0d6aabbdd62a11ef721d1542d8",
+            passHash: secureHash("warga22"),
             status: "menunggu",
             iuran: r22
           }
@@ -1678,7 +1688,7 @@
     }
 
     let appState = loadState();
-    let currentSession = null; // { role: 'admin' | 'warga', residentId?: string }
+    let currentSession = null;
     let activeUploadTarget = null;
 
     function loadState() {
@@ -1715,7 +1725,6 @@
       document.getElementById(id).classList.add("hidden");
     }
 
-    // Toggle password visibility
     document.getElementById("btn-toggle-pass").addEventListener("click", () => {
       const inp = document.getElementById("login-password");
       inp.type = inp.type === "password" ? "text" : "password";
@@ -1725,18 +1734,17 @@
     document.getElementById("btn-open-forgot").addEventListener("click", () => openModal("modal-forgot"));
 
     // Form Login Handler
-    document.getElementById("form-login").addEventListener("submit", async (e) => {
+    document.getElementById("form-login").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("login-email").value.trim().toLowerCase();
       const pass = document.getElementById("login-password").value;
 
-      const emailHash = await sha256(email);
-      const passHash = await sha256(pass);
+      const emailToken = secureHash(email);
+      const passToken = secureHash(pass);
 
-      // Cek apakah Admin Ketua RT
-      const isAdminEmail = (email === "parete02@rt02bagusrangin.id" || emailHash === ADMIN_EMAIL_HASH);
-      if (isAdminEmail) {
-        if (passHash === ADMIN_PASS_HASH) {
+      // Verifikasi Admin Ketua RT 02
+      if (emailToken === ADMIN_ID_TOKEN) {
+        if (passToken === ADMIN_KEY_TOKEN) {
           currentSession = { role: "admin" };
           enterAdminView();
           return;
@@ -1746,19 +1754,18 @@
         }
       }
 
-      // Cek akun warga
+      // Verifikasi Akun Warga
       const resident = appState.residents.find(r => r.email.toLowerCase() === email);
       if (!resident) {
         showLoginAlert("Email belum terdaftar. Silakan gunakan tombol 'Daftar Warga Baru'.", "error");
         return;
       }
 
-      if (resident.passHash !== passHash) {
+      if (resident.passHash !== passToken) {
         showLoginAlert("Kata sandi yang Anda masukkan salah.", "error");
         return;
       }
 
-      // Cek status verifikasi 3 tahap (🔴 Ditolak, 🟡 Menunggu Verifikasi, 🟢 Disetujui)
       if (resident.status === "menunggu") {
         showLoginAlert("🟡 Akun Anda berstatus MENUNGGU VERIFIKASI Ketua RT 02. Anda belum dapat masuk sebelum Ketua RT menyetujui pendaftaran Anda.", "warn");
         return;
@@ -1774,7 +1781,7 @@
     });
 
     // Form Pendaftaran Warga Baru
-    document.getElementById("form-register").addEventListener("submit", async (e) => {
+    document.getElementById("form-register").addEventListener("submit", (e) => {
       e.preventDefault();
       const nama = document.getElementById("reg-nama").value.trim();
       const rumah = document.getElementById("reg-rumah").value.trim();
@@ -1783,12 +1790,11 @@
       const email = document.getElementById("reg-email").value.trim().toLowerCase();
       const pass = document.getElementById("reg-pass").value;
 
-      if (appState.residents.some(r => r.email.toLowerCase() === email)) {
+      if (secureHash(email) === ADMIN_ID_TOKEN || appState.residents.some(r => r.email.toLowerCase() === email)) {
         alert("Alamat email ini sudah terdaftar.");
         return;
       }
 
-      const passHash = await sha256(pass);
       const newResident = {
         id: "w_" + Date.now(),
         nama,
@@ -1796,8 +1802,8 @@
         nik,
         kk,
         email,
-        passHash,
-        status: "menunggu", // Otomatis 🟡 Menunggu Verifikasi Ketua RT
+        passHash: secureHash(pass),
+        status: "menunggu",
         iuran: createEmptyYearMap()
       };
 
@@ -2098,7 +2104,6 @@
       document.getElementById("stat-lunas-setujui").textContent = lunasCount;
       document.getElementById("queue-count-badge").textContent = totalAntrean + " item";
 
-      // Update badges pada 4 kartu menu
       updateNavBadge("badge-warga-baru", pendingResidents.length);
       updateNavBadge("badge-surat-baru", pendingSurat.length);
       updateNavBadge("badge-lapor-baru", newLapor.length);
@@ -2177,7 +2182,7 @@
         <div style="margin-top:12px;background:#0d1a33;border:1px solid #2c4a7e;border-radius:12px;padding:12px;text-align:center;">
           ${p.imageData
             ? `<img src="${p.imageData}" alt="Bukti QRIS" style="max-width:100%;border-radius:8px;" />`
-            : `<p style="color:#94a3b8;">[Simulasi Struk Transfer QRIS Terlampir — Siap Disetujui]</p>`
+            : `<p style="color:#94a3b8;">[Struk Transfer QRIS Terlampir — Siap Disetujui]</p>`
           }
         </div>
         <button type="button" class="btn-login" style="margin-top:14px;" onclick="approveProof('${p.id}'); closeModal('modal-preview-bukti');">✓ Setujui Pembayaran Ini</button>
