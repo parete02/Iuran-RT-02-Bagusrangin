@@ -591,34 +591,29 @@
     </div>
   </div>
 
-  <!-- SCRIPT FIREBASE KETAT (TANPA BYPASS PASSWORD ACAK) -->
+  <!-- SCRIPT FIREBASE PROYEK IURAN-WAJIB-RT-02 -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, getDocs, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, doc, getDocs, setDoc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // WAJIB ISI DENGAN KONFIGURASI FIREBASE ASLI ANDA
     const firebaseConfig = {
-      apiKey: "ISI_API_KEY_FIREBASE_ANDA",
-      authDomain: "ISI_PROJECT_ID.firebaseapp.com",
-      projectId: "ISI_PROJECT_ID",
-      storageBucket: "ISI_PROJECT_ID.appspot.com",
-      messagingSenderId: "ISI_SENDER_ID",
-      appId: "ISI_APP_ID"
+      apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
+      authDomain: "iuran-wajib-rt-02.firebaseapp.com",
+      projectId: "iuran-wajib-rt-02",
+      storageBucket: "iuran-wajib-rt-02.firebasestorage.app",
+      messagingSenderId: "1094291576795",
+      appId: "1:1094291576795:web:2fbe803485650c286479fe",
+      measurementId: "G-HBVWSQ8661"
     };
 
-    // DAFTAR EMAIL ADMIN KETUA RT 02
     const ADMIN_EMAILS = ["parete02@bagusrangin.id", "andriteguhprasetyo@gmail.com"];
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const YEARS = [2025, 2026, 2027];
 
-    const isConfigured = !firebaseConfig.apiKey.startsWith("ISI_");
-    let app, auth, db;
-    if (isConfigured) {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-    }
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
 
     let currentSession = null;
     let wargaData = [];
@@ -676,11 +671,6 @@
       const btn = document.getElementById("btn-login-submit");
       errEl.textContent = "";
 
-      if (!isConfigured) {
-        errEl.textContent = "Konfigurasi firebaseConfig belum diisi pada index.html.";
-        return;
-      }
-
       btn.disabled = true;
       btn.textContent = "MEMERIKSA AKUN...";
 
@@ -712,10 +702,6 @@
     // DAFTAR WARGA BARU
     document.getElementById("form-register").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isConfigured) {
-        alert("Isi firebaseConfig terlebih dahulu.");
-        return;
-      }
       const nama = document.getElementById("reg-nama").value.trim();
       const rumah = document.getElementById("reg-rumah").value.trim();
       const email = document.getElementById("reg-email").value.trim().toLowerCase();
@@ -735,7 +721,7 @@
     });
 
     window.logoutApp = async () => {
-      if (isConfigured && auth.currentUser) await signOut(auth);
+      if (auth.currentUser) await signOut(auth);
       currentSession = null;
       document.body.classList.remove("warga-mode");
       document.getElementById("screen-warga").classList.add("hidden");
@@ -1017,6 +1003,7 @@
         w.iuran[q.year][q.jenis][q.idx] = { status: "lunas", nominal: Number(q.nominal || 0) };
         await setDoc(doc(db, "warga", w.id), w);
       }
+      await deleteDoc(doc(db, "antrean", q.id));
       queueData.splice(i, 1);
       renderAdminAll();
     };
