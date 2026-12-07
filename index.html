@@ -1630,6 +1630,7 @@
     let currentTagihanDoc = null;
     let activeUploadTarget = null;
     let unsubscribers = [];
+    let isRegistering = false;
 
     // ================= WAKTU & SALAM REAL-TIME =================
     function getGreetingByHour(hour) {
@@ -1790,6 +1791,8 @@
     // ================= AUTH STATE LISTENER =================
     onAuthStateChanged(auth, async (user) => {
       clearListeners();
+      if (isRegistering) return;
+
       if (!user) {
         document.getElementById("view-warga").classList.add("hidden");
         document.getElementById("view-admin").classList.add("hidden");
@@ -1880,6 +1883,7 @@
 
       btn.disabled = true;
       btn.textContent = "MENGIRIM PENDAFTARAN...";
+      isRegistering = true;
 
       try {
         const cred = await createUserWithEmailAndPassword(auth, email, pass);
@@ -1914,17 +1918,20 @@
           });
         }
 
+        isRegistering = false;
         await signOut(auth);
         window.closeModal("modal-register");
         document.getElementById("form-register").reset();
         showLoginAlert("🟡 Pendaftaran berhasil dikirim secara real-time! Akun Anda berstatus MENUNGGU VERIFIKASI Ketua RT 02 sebelum dapat masuk.", "warn");
       } catch (err) {
+        isRegistering = false;
         let msg = "Gagal mendaftar: " + err.message;
         if (err.code === "auth/email-already-in-use") {
           msg = "Alamat email ini sudah terdaftar. Silakan masuk atau gunakan tombol Lupa Kata Sandi.";
         }
         alert(msg);
       } finally {
+        isRegistering = false;
         btn.disabled = false;
         btn.textContent = "Kirim Pendaftaran ke Ketua RT";
       }
