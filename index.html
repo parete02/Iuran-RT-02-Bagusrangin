@@ -607,7 +607,11 @@
       measurementId: "G-HBVWSQ8661"
     };
 
-    const ADMIN_EMAILS = ["parete02@bagusrangin.id", "andriteguhprasetyo@gmail.com"];
+    const ADMIN_EMAILS = [
+      "parete02@bagusrangin.id",
+      "andriteguhprasetyo@gmail.com",
+      "rt02bagusrangin@gmail.com"
+    ];
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const YEARS = [2025, 2026, 2027];
 
@@ -905,8 +909,9 @@
       const year = document.getElementById("admin-year").value;
       document.getElementById("dana-year-lbl").textContent = year;
 
+      const listWarga = wargaData.filter(w => !ADMIN_EMAILS.includes((w.email || "").toLowerCase()));
       let lunasCount = 0, totalDana = 0;
-      wargaData.forEach(w => {
+      listWarga.forEach(w => {
         const yObj = (w.iuran && w.iuran[year]) || {};
         ["wajib", "sab"].forEach(j => {
           Object.values(yObj[j] || {}).forEach(it => {
@@ -1013,7 +1018,16 @@
       const kw = document.getElementById("search-iuran-warga").value.trim().toLowerCase();
       const box = document.getElementById("admin-kontrol-list");
 
-      const list = wargaData.filter(w => (w.nama || "").toLowerCase().includes(kw) || (w.rumah || "").toLowerCase().includes(kw));
+      const list = wargaData.filter(w =>
+        !ADMIN_EMAILS.includes((w.email || "").toLowerCase()) &&
+        ((w.nama || "").toLowerCase().includes(kw) || (w.rumah || "").toLowerCase().includes(kw))
+      );
+
+      if (list.length === 0) {
+        box.innerHTML = `<div style="font-size:12px; color:#94a3b8; text-align:center; padding:12px 0;">Belum ada data warga. Ketuk tab <strong>Data Warga</strong> lalu <strong>+ Tambah Warga</strong> untuk menambahkan.</div>`;
+        return;
+      }
+
       box.innerHTML = list.map(w => {
         const yObj = (w.iuran && w.iuran[year]) || { wajib: {}, sab: {} };
         let totW = 0, totS = 0;
@@ -1107,7 +1121,10 @@
     window.renderAdminDataWarga = () => {
       const kw = document.getElementById("search-data-warga").value.trim().toLowerCase();
       const box = document.getElementById("admin-data-warga-list");
-      const list = wargaData.filter(w => (w.nama || "").toLowerCase().includes(kw) || (w.rumah || "").toLowerCase().includes(kw));
+      const list = wargaData.filter(w =>
+        !ADMIN_EMAILS.includes((w.email || "").toLowerCase()) &&
+        ((w.nama || "").toLowerCase().includes(kw) || (w.rumah || "").toLowerCase().includes(kw))
+      );
       box.innerHTML = list.map(w => `
         <div class="warga-block-dark">
           <div class="warga-block-top">
