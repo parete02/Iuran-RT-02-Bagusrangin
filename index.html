@@ -476,10 +476,9 @@
   <!-- FIREBASE & APPLICATION SCRIPT -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, collection, doc, getDoc, getDocs, setDoc, updateDoc, addDoc, query, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, collection, doc, getDocs, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    // KONFIGURASI FIREBASE PROJECT RT 02 BAGUSRANGIN
     const firebaseConfig = {
       apiKey: "ISI_API_KEY_FIREBASE_ANDA",
       authDomain: "ISI_PROJECT_ID.firebaseapp.com",
@@ -502,12 +501,8 @@
       db = getFirestore(app);
     }
 
-    // State Aplikasi
     let currentUser = null;
-    let wargaList = JSON.parse(localStorage.getItem("rt02_warga_v1") || "null") || [
-      { id: "w1", nama: "Bpk. Arif S", rumah: "No. 04", email: "arif@bagusrangin.id", nik: "3273021104800001", kk: "3273020101100001", tarifWajib: 50000, tarifSab: 25000, photo: "", iuran: { "2026": { wajib: { 0: { status: "lunas", nominal: 50000 }, 1: { status: "lunas", nominal: 50000 } }, sab: { 0: { status: "lunas", nominal: 25000 } } } } },
-      { id: "w2", nama: "Ibu Siti Aminah", rumah: "No. 09", email: "siti@bagusrangin.id", nik: "3273025205850002", kk: "3273020101100002", tarifWajib: 30000, tarifSab: 20000, photo: "", iuran: { "2026": { wajib: {}, sab: {} } } }
-    ];
+    let wargaList = JSON.parse(localStorage.getItem("rt02_warga_v1") || "[]");
     let queueList = JSON.parse(localStorage.getItem("rt02_queue_v1") || "[]");
     let customQris = localStorage.getItem("rt02_qris_v1") || "";
 
@@ -525,7 +520,6 @@
       return val.slice(0, 4) + "••••••••" + val.slice(-4);
     }
 
-    // Inisialisasi Pilihan Tahun
     function initYearSelectors() {
       ["warga-year-wajib", "warga-year-sab", "admin-year-select"].forEach(id => {
         const el = document.getElementById(id);
@@ -534,7 +528,6 @@
     }
     initYearSelectors();
 
-    // Sinkronisasi Firestore jika aktif
     async function syncFromFirestore() {
       if (useLocalFallback) return;
       const snap = await getDocs(collection(db, "warga"));
@@ -545,7 +538,6 @@
       queueList = qSnap.docs.map(d => ({ id: d.id, ...d.data() }));
     }
 
-    // Login Handler
     document.getElementById("form-login").addEventListener("submit", async (e) => {
       e.preventDefault();
       const email = document.getElementById("login-email").value.trim().toLowerCase();
@@ -576,7 +568,6 @@
       }
     });
 
-    // Aktivasi Akun Warga
     document.getElementById("btn-open-register").onclick = () => {
       document.getElementById("modal-register").classList.remove("hidden");
     };
@@ -612,7 +603,6 @@
 
     window.closeModal = (id) => document.getElementById(id).classList.add("hidden");
 
-    // ==================== PORTAL WARGA ====================
     function showWargaView() {
       document.getElementById("view-login").classList.add("hidden");
       document.getElementById("view-admin").classList.add("hidden");
@@ -665,7 +655,6 @@
       }).join("");
     }
 
-    // Kartu Tagihan Warga
     let activeBillContext = null;
     window.openBillModal = (jenis, year, monthIdx) => {
       const w = currentUser.data;
@@ -728,7 +717,6 @@
       reader.readAsDataURL(file);
     });
 
-    // ==================== CROP / ZOOM / GESER FOTO PROFIL WARGA ====================
     let cropState = { img: null, scale: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
 
     document.getElementById("warga-avatar").onclick = () => {
@@ -802,7 +790,6 @@
       closeModal("modal-crop");
     };
 
-    // ==================== PANEL KETUA RT 02 BAGUSRANGIN (ADMIN) ====================
     function showAdminView() {
       document.getElementById("view-login").classList.add("hidden");
       document.getElementById("view-warga").classList.add("hidden");
@@ -837,7 +824,6 @@
       renderAdminWargaList();
     }
 
-    // Unggah QRIS dari Tombol QRIS
     document.getElementById("input-qris-file").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -882,7 +868,6 @@
       }).join("");
     }
 
-    // Modal Cek (Input Nominal Manual Kosong + Tombol Simpan)
     let activeQueueId = null;
     window.openCekModal = (qId) => {
       const q = queueList.find(item => item.id === qId);
@@ -928,7 +913,6 @@
       refreshAdminDashboard();
     };
 
-    // Kontrol Iuran per Warga
     window.renderAdminIuran = () => {
       const year = document.getElementById("admin-year-select").value;
       const keyword = document.getElementById("admin-search-iuran").value.trim().toLowerCase();
@@ -988,7 +972,6 @@
       refreshAdminDashboard();
     };
 
-    // Modal Atur Tarif Rutin (Otomatis memperbarui bulan berjalan)
     let activeTarifWargaId = null;
     window.openTarifModal = (wargaId) => {
       const w = wargaList.find(item => item.id === wargaId);
@@ -1010,7 +993,6 @@
       w.tarifWajib = newWajib;
       w.tarifSab = newSab;
 
-      // Perbarui otomatis nominal pada tahun berjalan
       const activeYear = document.getElementById("admin-year-select").value;
       if (w.iuran && w.iuran[activeYear]) {
         Object.values(w.iuran[activeYear].wajib || {}).forEach(m => { if (m) m.nominal = newWajib; });
@@ -1025,7 +1007,6 @@
       refreshAdminDashboard();
     });
 
-    // Daftar & Tambah Warga Manual
     window.renderAdminWargaList = () => {
       const keyword = document.getElementById("admin-search-warga").value.trim().toLowerCase();
       const box = document.getElementById("admin-warga-list");
