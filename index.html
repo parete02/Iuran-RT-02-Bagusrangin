@@ -43,104 +43,123 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- ==================== 1. TOP SIMULATION BAR ==================== -->
-  <div class="sticky top-0 z-50 bg-[#0b132b]/95 backdrop-blur-md border-b border-slate-800 px-3 py-2.5 shadow-lg">
-    <div class="max-w-lg mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-1.5 flex-wrap">
-        <span class="text-[11px] font-extrabold tracking-wider text-amber-400 mr-1">SIMULASI:</span>
-        <button id="sim-btn-login" type="button" onclick="switchSimView('login')"
-          class="tap-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#eab308] text-slate-950 shadow-sm">
-          Masuk
-        </button>
-        <button id="sim-btn-warga" type="button" onclick="switchSimView('warga')"
-          class="tap-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#131f3d] text-slate-200 border border-[#1e2d52] hover:border-slate-500">
-          Portal Warga
-        </button>
-        <button id="sim-btn-admin" type="button" onclick="switchSimView('admin')"
-          class="tap-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#131f3d] text-slate-200 border border-[#1e2d52] hover:border-slate-500">
-          Ketua RT 02
-        </button>
-      </div>
-      <button type="button" onclick="resetSimulationData()"
-        class="tap-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#991b1b] hover:bg-[#b91c1c] text-white border border-red-500/40 shadow-sm">
-        ↻ Reset
-      </button>
-    </div>
-  </div>
-
-  <!-- ==================== 2. SCREEN 1: MASUK (LOGIN) ==================== -->
+  <!-- ==================== 1. SCREEN 1: MASUK (LOGIN) ==================== -->
   <main id="view-login" class="flex-1 bg-[#0b132b] text-white py-5 px-4">
     <div class="max-w-lg mx-auto space-y-4">
       <!-- Header Brand & Status -->
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
-          <!-- Logo Resmi RT 02 Bagusrangin -->
-          <div class="w-16 h-16 rounded-full bg-[#071936] border-2 border-[#38bdf8] p-0.5 flex items-center justify-center shrink-0 shadow-lg overflow-hidden">
-            <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo RT 02 Bagusrangin">
+          <!-- Logo Resmi Paten RT 02 Bagusrangin (Khusus Home Screen) -->
+          <div class="w-16 h-16 rounded-full bg-[#04122b] border-2 border-[#38bdf8] p-0.5 flex items-center justify-center shrink-0 shadow-lg overflow-hidden">
+            <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Resmi RT 02 Bagusrangin">
               <defs>
-                <radialGradient id="rt02Sky1" cx="50%" cy="40%" r="55%">
-                  <stop offset="0%" stop-color="#38bdf8"/>
-                  <stop offset="65%" stop-color="#0369a1"/>
-                  <stop offset="100%" stop-color="#071936"/>
+                <radialGradient id="rt02DeepBg" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#0a2e63"/>
+                  <stop offset="100%" stop-color="#030d21"/>
                 </radialGradient>
-                <linearGradient id="rt02BlueSwoosh1" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#0284c7"/>
+                <radialGradient id="rt02SkyPat" cx="48%" cy="42%" r="52%">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="65%" stop-color="#0284c7"/>
+                  <stop offset="100%" stop-color="#072554"/>
+                </radialGradient>
+                <radialGradient id="rt02SunGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="45%" stop-color="#fef08a"/>
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="rt02BlueArc" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#06b6d4"/>
                   <stop offset="50%" stop-color="#2563eb"/>
                   <stop offset="100%" stop-color="#60a5fa"/>
                 </linearGradient>
-                <linearGradient id="rt02LimeSwoosh1" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#bef264"/>
-                  <stop offset="55%" stop-color="#84cc16"/>
-                  <stop offset="100%" stop-color="#16a34a"/>
+                <linearGradient id="rt02GreenArc" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#d9f99d"/>
+                  <stop offset="50%" stop-color="#84cc16"/>
+                  <stop offset="100%" stop-color="#15803d"/>
                 </linearGradient>
-                <radialGradient id="rt02BulbGlow1" cx="50%" cy="50%" r="50%">
+                <radialGradient id="rt02BulbPat" cx="45%" cy="35%" r="55%">
                   <stop offset="0%" stop-color="#fef9c3"/>
                   <stop offset="55%" stop-color="#facc15"/>
-                  <stop offset="100%" stop-color="#ea580c"/>
+                  <stop offset="100%" stop-color="#d97706"/>
                 </radialGradient>
+                <linearGradient id="rt02TextRT" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#60a5fa"/>
+                  <stop offset="50%" stop-color="#2563eb"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
+                <linearGradient id="rt02Text02" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#bef264"/>
+                  <stop offset="55%" stop-color="#84cc16"/>
+                  <stop offset="100%" stop-color="#3f6212"/>
+                </linearGradient>
+                <linearGradient id="rt02Ribbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#1e3a8a"/>
+                  <stop offset="50%" stop-color="#2563eb"/>
+                  <stop offset="100%" stop-color="#1e3a8a"/>
+                </linearGradient>
               </defs>
-              <circle cx="100" cy="100" r="96" fill="#071936"/>
-              <circle cx="100" cy="96" r="78" fill="url(#rt02Sky1)"/>
-              <circle cx="96" cy="74" r="18" fill="#fef08a" opacity="0.85"/>
-              <path d="M 28 112 A 76 76 0 0 1 138 26 A 84 84 0 0 0 22 118 Z" fill="url(#rt02BlueSwoosh1)"/>
-              <path d="M 88 22 A 78 78 0 0 1 174 114 A 84 84 0 0 0 80 28 Z" fill="url(#rt02LimeSwoosh1)"/>
-              <path d="M 32 162 A 82 82 0 0 0 168 162 A 74 74 0 0 1 32 162 Z" fill="url(#rt02LimeSwoosh1)"/>
-              <!-- Lush Tree -->
-              <rect x="52" y="88" width="5" height="16" fill="#78350f"/>
-              <circle cx="48" cy="76" r="13" fill="#15803d"/>
-              <circle cx="60" cy="74" r="12" fill="#22c55e"/>
-              <circle cx="54" cy="64" r="13" fill="#84cc16"/>
-              <!-- Glowing Yellow Innovation Lightbulb -->
-              <g stroke="#facc15" stroke-width="2.5" stroke-linecap="round">
-                <line x1="126" y1="36" x2="126" y2="30"/><line x1="112" y1="42" x2="107" y2="37"/>
-                <line x1="140" y1="42" x2="145" y2="37"/><line x1="107" y1="56" x2="101" y2="56"/>
-                <line x1="145" y1="56" x2="151" y2="56"/>
+              <!-- Dark Navy Background -->
+              <circle cx="100" cy="100" r="98" fill="url(#rt02DeepBg)"/>
+              <!-- Sky Circle & Sun Rays -->
+              <circle cx="100" cy="94" r="76" fill="url(#rt02SkyPat)"/>
+              <circle cx="94" cy="70" r="32" fill="url(#rt02SunGlow)"/>
+              <!-- 3 Flying Birds -->
+              <path d="M 76 44 Q 79 41 82 44 Q 85 41 88 44" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M 86 38 Q 88.5 35.5 91 38 Q 93.5 35.5 96 38" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M 82 51 Q 84.5 48.5 87 51 Q 89.5 48.5 92 51" fill="none" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- Outer Dynamic Blue & Lime Swooshes -->
+              <path d="M 27 110 A 77 77 0 0 1 136 23 A 85 85 0 0 0 21 116 Z" fill="url(#rt02BlueArc)"/>
+              <path d="M 86 19 A 79 79 0 0 1 175 112 A 85 85 0 0 0 78 26 Z" fill="url(#rt02GreenArc)"/>
+              <path d="M 32 166 A 82 82 0 0 0 168 166 A 75 75 0 0 1 32 166 Z" fill="url(#rt02GreenArc)"/>
+              <!-- Lush Green Tree on Left -->
+              <rect x="52" y="84" width="6" height="18" fill="#5c2d0c"/>
+              <circle cx="46" cy="74" r="14" fill="#15803d"/>
+              <circle cx="60" cy="73" r="13" fill="#22c55e"/>
+              <circle cx="52" cy="61" r="14" fill="#84cc16"/>
+              <circle cx="43" cy="66" r="10" fill="#4ade80"/>
+              <!-- Glowing Yellow Innovation Lightbulb with Figure Inside -->
+              <g stroke="#facc15" stroke-width="2.6" stroke-linecap="round">
+                <line x1="125" y1="32" x2="125" y2="26"/>
+                <line x1="110" y1="38" x2="105" y2="33"/>
+                <line x1="140" y1="38" x2="145" y2="33"/>
+                <line x1="105" y1="53" x2="99" y2="53"/>
+                <line x1="145" y1="53" x2="151" y2="53"/>
               </g>
-              <path d="M 115 56 A 12 12 0 1 1 137 56 C 137 63 132 66 132 71 L 120 71 C 120 66 115 63 115 56 Z" fill="url(#rt02BulbGlow1)"/>
-              <rect x="120" y="71" width="12" height="6" rx="1.5" fill="#94a3b8"/>
-              <path d="M 126 65 L 120 55 L 126 60 L 132 55 Z" fill="#16a34a"/>
-              <circle cx="126" cy="53" r="2.5" fill="#0284c7"/>
-              <!-- 3 Community Figures -->
-              <circle cx="143" cy="76" r="4.5" fill="#0284c7"/><rect x="138" y="82" width="10" height="16" rx="4" fill="#0284c7"/>
-              <circle cx="155" cy="73" r="5" fill="#f59e0b"/><rect x="149.5" y="79" width="11" height="19" rx="4.5" fill="#f59e0b"/>
-              <circle cx="167" cy="77" r="4.5" fill="#84cc16"/><rect x="162" y="83" width="10" height="15" rx="4" fill="#84cc16"/>
-              <!-- Houses -->
-              <rect x="64" y="88" width="22" height="18" fill="#f8fafc"/>
-              <polygon points="61,88 75,76 89,88" fill="#1d4ed8"/>
-              <rect x="82" y="80" width="32" height="26" fill="#ffffff"/>
-              <polygon points="78,80 98,64 118,80" fill="#1e40af"/>
-              <rect x="94" y="83" width="8" height="8" fill="#facc15" stroke="#1e3a8a" stroke-width="1"/>
-              <rect x="94" y="95" width="8" height="11" fill="#1d4ed8"/>
-              <rect x="110" y="90" width="24" height="16" fill="#f1f5f9"/>
-              <polygon points="107,90 122,79 137,90" fill="#2563eb"/>
-              <!-- Green Hill -->
-              <path d="M 24 108 Q 75 94 125 104 Q 155 108 176 96 L 176 114 L 24 114 Z" fill="#16a34a"/>
-              <!-- Bold 3D RT 02 BAGUSRANGIN Badge -->
-              <text x="64" y="137" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="34" fill="#2563eb" stroke="#0f172a" stroke-width="2">RT</text>
-              <text x="132" y="137" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="35" fill="#84cc16" stroke="#0f172a" stroke-width="2">02</text>
-              <rect x="24" y="140" width="152" height="28" rx="7" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
-              <text x="100" y="156" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="15.5" fill="#ffffff" letter-spacing="0.5">BAGUSRANGIN</text>
-              <text x="100" y="165" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-style="italic" font-size="6.8" fill="#facc15">Innovation <tspan fill="#ffffff">dan</tspan> <tspan fill="#38bdf8">Transparency</tspan></text>
+              <path d="M 113 53 A 13 13 0 1 1 137 53 C 137 61 132 64 132 69 L 118 69 C 118 64 113 61 113 53 Z" fill="url(#rt02BulbPat)" stroke="#fef08a" stroke-width="1"/>
+              <rect x="119" y="69" width="12" height="6" rx="2" fill="#94a3b8"/>
+              <path d="M 125 64 L 118 53 L 125 58 L 132 53 Z" fill="#16a34a"/>
+              <circle cx="125" cy="50" r="2.8" fill="#0284c7"/>
+              <!-- 3 Community Figures (Blue, Orange, Lime) -->
+              <circle cx="143" cy="76" r="4.8" fill="#0284c7"/>
+              <rect x="138" y="82" width="10" height="17" rx="4.5" fill="#0284c7"/>
+              <circle cx="155" cy="73" r="5.2" fill="#f59e0b"/>
+              <rect x="149.5" y="79" width="11" height="20" rx="5" fill="#f59e0b"/>
+              <circle cx="167" cy="77" r="4.8" fill="#84cc16"/>
+              <rect x="162" y="83" width="10" height="16" rx="4.5" fill="#84cc16"/>
+              <!-- 3 Houses with Blue Roofs & Glowing Windows -->
+              <rect x="63" y="87" width="23" height="19" fill="#f8fafc"/>
+              <polygon points="60,87 74.5,75 89,87" fill="#1d4ed8"/>
+              <rect x="82" y="78" width="33" height="28" fill="#ffffff"/>
+              <polygon points="78,78 98.5,62 119,78" fill="#1e40af"/>
+              <rect x="94" y="81" width="9" height="9" fill="#facc15" stroke="#1e3a8a" stroke-width="1.2"/>
+              <rect x="94" y="94" width="9" height="12" fill="#1d4ed8"/>
+              <rect x="111" y="89" width="25" height="17" fill="#f1f5f9"/>
+              <polygon points="108,89 123.5,78 139,89" fill="#2563eb"/>
+              <!-- Rolling Green Hill & Flowers -->
+              <path d="M 24 108 Q 75 93 125 103 Q 155 107 176 95 L 176 113 L 24 113 Z" fill="#16a34a"/>
+              <circle cx="58" cy="103" r="2.2" fill="#f43f5e"/>
+              <circle cx="66" cy="102" r="2.2" fill="#facc15"/>
+              <circle cx="74" cy="104" r="2" fill="#ec4899"/>
+              <!-- Bold 3D RT 02 Typography -->
+              <text x="64" y="138" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="37" fill="url(#rt02TextRT)" stroke="#071936" stroke-width="2.5">RT</text>
+              <text x="133" y="138" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="url(#rt02Text02)" stroke="#071936" stroke-width="2.5">02</text>
+              <!-- BAGUSRANGIN Banner & Gold Diamond Accent -->
+              <polygon points="100,134 107,138 100,142 93,138" fill="#facc15" stroke="#92400e" stroke-width="0.8"/>
+              <rect x="22" y="140" width="156" height="29" rx="8" fill="url(#rt02Ribbon)" stroke="#60a5fa" stroke-width="1.6"/>
+              <text x="100" y="156" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="16" fill="#ffffff" letter-spacing="0.6">BAGUSRANGIN</text>
+              <line x1="28" y1="163" x2="42" y2="163" stroke="#84cc16" stroke-width="2" stroke-linecap="round"/>
+              <line x1="158" y1="163" x2="172" y2="163" stroke="#84cc16" stroke-width="2" stroke-linecap="round"/>
+              <text x="100" y="165.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-style="italic" font-size="6.9" fill="#facc15">Innovation <tspan fill="#ffffff">dan</tspan> <tspan fill="#38bdf8">Transparency</tspan></text>
             </svg>
           </div>
           <div>
@@ -162,7 +181,7 @@
         </h2>
         <div class="flex items-center gap-1.5 text-xs text-slate-300 font-medium">
           <span>🕒</span>
-          <span id="login-clock">Selasa, 8 Desember 2026 • 12:14:00 WIB</span>
+          <span id="login-clock">Selasa, 8 Desember 2026 • 12:48:00 WIB</span>
         </div>
         <p class="text-xs text-slate-300 leading-relaxed pt-1">
           <strong class="text-white">Maksud &amp; Tujuan:</strong> Memudahkan pelayanan administrasi, pencatatan Iuran Wajib, Sedekah Air Bersih (SAB), serta komunikasi langsung antara warga dan Ketua RT 02 Bagusrangin secara terbuka.
@@ -176,9 +195,6 @@
             <label class="block text-xs font-bold text-slate-200 mb-1.5">Alamat Email Terdaftar</label>
             <input type="email" id="sim-login-email" placeholder="nama@gmail.com"
               class="w-full px-3.5 py-2.5 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-sm text-white placeholder-slate-500 focus:outline-none focus:border-[#38bdf8]" />
-            <p class="text-[11px] text-slate-400 mt-1">
-              Akun uji coba: <button type="button" onclick="fillDemoCreds('warga')" class="text-[#38bdf8] underline font-semibold">yayan@gmail.com</button> (Warga) atau <button type="button" onclick="fillDemoCreds('admin')" class="text-[#facc15] underline font-semibold">ketua.rt02@gmail.com</button> (Ketua RT)
-            </p>
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-200 mb-1.5">Kata Sandi</label>
@@ -229,7 +245,7 @@
       <!-- Top Bar Jam & Status Online -->
       <div class="flex items-center justify-between text-xs">
         <span class="text-slate-500 font-semibold flex items-center gap-1">
-          <span>🕒</span> <span id="warga-clock">12:14:00 WIB</span>
+          <span>🕒</span> <span id="warga-clock">12:48:00 WIB</span>
         </span>
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-[11px] font-bold text-emerald-700">
           <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
@@ -237,7 +253,7 @@
         </span>
       </div>
 
-      <!-- Welcome Card (Display Only Avatar - No Ubah overlay) -->
+      <!-- Welcome Card -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/90 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="w-12 h-12 rounded-full bg-[#155e75] text-white font-extrabold text-lg flex items-center justify-center shrink-0 shadow-sm overflow-hidden border-2 border-emerald-500/40">
@@ -248,7 +264,7 @@
             <h2 id="warga-greeting" class="text-base font-extrabold text-slate-900 leading-tight">
               Selamat Siang, Yayan
             </h2>
-            <p class="text-xs font-bold text-emerald-600 mt-0.5">Bagusrangin No. 12</p>
+            <p id="warga-header-alamat" class="text-xs font-bold text-emerald-600 mt-0.5">Bagusrangin No. 12</p>
           </div>
         </div>
         <button type="button" onclick="switchSimView('login')"
@@ -384,31 +400,30 @@
       <!-- Header Ketua RT 02 -->
       <div class="rounded-2xl bg-[#131f3d] border border-[#1e2d52] p-4 flex items-center justify-between gap-2 shadow-md">
         <div class="flex items-center gap-3">
-          <div class="w-14 h-14 rounded-full bg-[#071936] border-2 border-[#38bdf8] p-0.5 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
+          <div class="w-14 h-14 rounded-full bg-[#04122b] border-2 border-[#38bdf8] p-0.5 flex items-center justify-center shrink-0 shadow-md overflow-hidden">
             <svg class="w-full h-full" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo RT 02 Bagusrangin Admin">
-              <circle cx="100" cy="100" r="96" fill="#071936"/>
-              <circle cx="100" cy="96" r="78" fill="url(#rt02Sky1)"/>
-              <circle cx="96" cy="74" r="18" fill="#fef08a" opacity="0.85"/>
-              <path d="M 28 112 A 76 76 0 0 1 138 26 A 84 84 0 0 0 22 118 Z" fill="url(#rt02BlueSwoosh1)"/>
-              <path d="M 88 22 A 78 78 0 0 1 174 114 A 84 84 0 0 0 80 28 Z" fill="url(#rt02LimeSwoosh1)"/>
-              <path d="M 32 162 A 82 82 0 0 0 168 162 A 74 74 0 0 1 32 162 Z" fill="url(#rt02LimeSwoosh1)"/>
-              <circle cx="52" cy="74" r="14" fill="#22c55e"/>
-              <path d="M 115 56 A 12 12 0 1 1 137 56 C 137 63 132 66 132 71 L 120 71 C 120 66 115 63 115 56 Z" fill="url(#rt02BulbGlow1)"/>
-              <circle cx="155" cy="73" r="5" fill="#f59e0b"/><rect x="149.5" y="79" width="11" height="19" rx="4.5" fill="#f59e0b"/>
-              <rect x="82" y="80" width="32" height="26" fill="#ffffff"/>
-              <polygon points="78,80 98,64 118,80" fill="#1e40af"/>
-              <path d="M 24 108 Q 75 94 125 104 Q 155 108 176 96 L 176 114 L 24 114 Z" fill="#16a34a"/>
-              <text x="64" y="137" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="34" fill="#2563eb" stroke="#0f172a" stroke-width="2">RT</text>
-              <text x="132" y="137" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="35" fill="#84cc16" stroke="#0f172a" stroke-width="2">02</text>
-              <rect x="24" y="140" width="152" height="28" rx="7" fill="#1e3a8a" stroke="#60a5fa" stroke-width="1.5"/>
-              <text x="100" y="156" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="15.5" fill="#ffffff" letter-spacing="0.5">BAGUSRANGIN</text>
-              <text x="100" y="165" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-style="italic" font-size="6.8" fill="#facc15">Innovation <tspan fill="#ffffff">dan</tspan> <tspan fill="#38bdf8">Transparency</tspan></text>
+              <circle cx="100" cy="100" r="98" fill="url(#rt02DeepBg)"/>
+              <circle cx="100" cy="94" r="76" fill="url(#rt02SkyPat)"/>
+              <circle cx="94" cy="70" r="32" fill="url(#rt02SunGlow)"/>
+              <path d="M 27 110 A 77 77 0 0 1 136 23 A 85 85 0 0 0 21 116 Z" fill="url(#rt02BlueArc)"/>
+              <path d="M 86 19 A 79 79 0 0 1 175 112 A 85 85 0 0 0 78 26 Z" fill="url(#rt02GreenArc)"/>
+              <path d="M 32 166 A 82 82 0 0 0 168 166 A 75 75 0 0 1 32 166 Z" fill="url(#rt02GreenArc)"/>
+              <circle cx="52" cy="73" r="14" fill="#22c55e"/>
+              <path d="M 113 53 A 13 13 0 1 1 137 53 C 137 61 132 64 132 69 L 118 69 C 118 64 113 61 113 53 Z" fill="url(#rt02BulbPat)"/>
+              <circle cx="155" cy="73" r="5.2" fill="#f59e0b"/><rect x="149.5" y="79" width="11" height="20" rx="5" fill="#f59e0b"/>
+              <rect x="82" y="78" width="33" height="28" fill="#ffffff"/><polygon points="78,78 98.5,62 119,78" fill="#1e40af"/>
+              <path d="M 24 108 Q 75 93 125 103 Q 155 107 176 95 L 176 113 L 24 113 Z" fill="#16a34a"/>
+              <text x="64" y="138" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="37" fill="url(#rt02TextRT)" stroke="#071936" stroke-width="2.5">RT</text>
+              <text x="133" y="138" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="38" fill="url(#rt02Text02)" stroke="#071936" stroke-width="2.5">02</text>
+              <rect x="22" y="140" width="156" height="29" rx="8" fill="url(#rt02Ribbon)" stroke="#60a5fa" stroke-width="1.6"/>
+              <text x="100" y="156" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="900" font-style="italic" font-size="16" fill="#ffffff" letter-spacing="0.6">BAGUSRANGIN</text>
+              <text x="100" y="165.5" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-style="italic" font-size="6.9" fill="#facc15">Innovation <tspan fill="#ffffff">dan</tspan> <tspan fill="#38bdf8">Transparency</tspan></text>
             </svg>
           </div>
           <div>
             <h2 class="text-base font-extrabold text-white leading-tight">Ketua RT 02 Bagusrangin</h2>
             <p class="text-[11px] text-[#facc15] font-medium flex items-center gap-1 mt-0.5">
-              <span>🕒</span> <span id="admin-clock">Selasa, 8 Desember 2026 • 12:14:00 WIB</span>
+              <span>🕒</span> <span id="admin-clock">Selasa, 8 Desember 2026 • 12:48:00 WIB</span>
             </p>
           </div>
         </div>
@@ -617,9 +632,9 @@
         </div>
         <div class="p-2.5 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1 text-[11px]">
           <div class="font-bold text-blue-900">Data Profil Otomatis Terlampir ke Ketua RT 02:</div>
-          <div class="text-slate-700">Alamat: <strong id="surat-preview-alamat">Bagusrangin No. 12</strong></div>
-          <div class="text-slate-700">NIK (16 Digit KTP): <strong id="surat-preview-nik" class="font-mono text-blue-800">3273081205840001</strong></div>
-          <div class="text-slate-700">Nomor KK (16 Digit): <strong id="surat-preview-kk" class="font-mono text-emerald-700">3273080911120004</strong></div>
+          <div class="text-slate-700">Alamat: <strong id="surat-preview-alamat">-</strong></div>
+          <div class="text-slate-700">NIK (16 Digit KTP): <strong id="surat-preview-nik" class="font-mono text-blue-800">-</strong></div>
+          <div class="text-slate-700">Nomor KK (16 Digit): <strong id="surat-preview-kk" class="font-mono text-emerald-700">-</strong></div>
         </div>
         <div>
           <label class="block font-bold text-slate-700 mb-1">Jenis Surat Pengantar</label>
@@ -760,18 +775,18 @@
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
           <div>
             <span class="text-slate-500 block">Nama Lengkap</span>
-            <strong id="profil-nama-val" class="text-slate-900 text-sm">Yayan</strong>
+            <strong id="profil-nama-val" class="text-slate-900 text-sm">-</strong>
           </div>
           <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[11px] font-bold">Warga Aktif</span>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <span class="text-slate-500 block">Alamat / No. Rumah</span>
-          <strong id="profil-alamat-val" class="text-emerald-700 text-sm">Bagusrangin No. 12, RT 02 / RW 07</strong>
+          <strong id="profil-alamat-val" class="text-emerald-700 text-sm">-</strong>
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
           <div>
             <span class="text-slate-500 block">NIK (16 Digit)</span>
-            <strong id="profil-nik-val" class="font-mono text-blue-700 text-sm">3273************</strong>
+            <strong id="profil-nik-val" class="font-mono text-blue-700 text-sm">-</strong>
           </div>
           <button type="button" onclick="toggleNikKkMask()" id="btn-mask-toggle"
             class="tap-btn px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold text-[11px]">
@@ -780,16 +795,16 @@
         </div>
         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
           <span class="text-slate-500 block">Nomor KK (16 Digit)</span>
-          <strong id="profil-kk-val" class="font-mono text-emerald-700 text-sm">3273************</strong>
+          <strong id="profil-kk-val" class="font-mono text-emerald-700 text-sm">-</strong>
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
             <span class="text-slate-500 block">No. WhatsApp</span>
-            <strong id="profil-wa-val" class="text-slate-900 text-xs">0812-2145-8890</strong>
+            <strong id="profil-wa-val" class="text-slate-900 text-xs">-</strong>
           </div>
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
             <span class="text-slate-500 block">Email Terdaftar</span>
-            <strong id="profil-email-val" class="text-slate-900 text-xs truncate block">yayan@gmail.com</strong>
+            <strong id="profil-email-val" class="text-slate-900 text-xs truncate block">-</strong>
           </div>
         </div>
         <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200 flex items-center justify-between">
@@ -887,21 +902,57 @@
 
   <!-- Modal 9: Daftar Warga Baru -->
   <div id="modal-daftar-warga" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="bg-[#131f3d] border border-[#1e2d52] text-white rounded-2xl max-w-sm w-full p-5 space-y-3">
+    <div class="bg-[#131f3d] border border-[#1e2d52] text-white rounded-2xl max-w-sm w-full p-5 space-y-3 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
-        <h3 class="text-sm font-extrabold text-[#4ade80]">📝 Daftar Warga Baru</h3>
+        <h3 class="text-sm font-extrabold text-[#4ade80]">📝 Daftar Warga Baru RT 02</h3>
         <button type="button" onclick="closeModal('modal-daftar-warga')" class="text-slate-400 hover:text-white text-lg">✕</button>
       </div>
+      <p class="text-[11px] text-slate-300 leading-relaxed">
+        Lengkapi identitas resmi warga RT 02 Bagusrangin. Setelah mendaftar, akun langsung aktif dan siap digunakan masuk ke Portal Warga.
+      </p>
       <form id="form-sim-register" class="space-y-2.5 text-xs">
-        <input type="text" id="reg-sim-nama" required placeholder="Nama Lengkap Warga"
-          class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white" />
-        <input type="text" id="reg-sim-rumah" required placeholder="Alamat (Contoh: Bagusrangin No. 25)"
-          class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white" />
-        <input type="text" id="reg-sim-nik" maxlength="16" required placeholder="NIK 16 Digit"
-          class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white font-mono" />
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Nama Lengkap (Sesuai KTP)</label>
+          <input type="text" id="reg-sim-nama" required placeholder="Contoh: Hendra Wijaya"
+            class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white" />
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Alamat / No. Rumah</label>
+          <input type="text" id="reg-sim-rumah" required placeholder="Contoh: Bagusrangin No. 25"
+            class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">NIK (16 Digit)</label>
+            <input type="text" id="reg-sim-nik" maxlength="16" minlength="16" required placeholder="327308xxxxxxxxxx"
+              class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white font-mono" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Nomor KK (16 Digit)</label>
+            <input type="text" id="reg-sim-kk" maxlength="16" minlength="16" required placeholder="327308xxxxxxxxxx"
+              class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white font-mono" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">No. WhatsApp</label>
+            <input type="tel" id="reg-sim-wa" required placeholder="0812-xxxx-xxxx"
+              class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white" />
+          </div>
+          <div>
+            <label class="block text-slate-300 font-bold mb-1">Email Pendaftaran</label>
+            <input type="email" id="reg-sim-email" required placeholder="nama@gmail.com"
+              class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-300 font-bold mb-1">Buat Kata Sandi</label>
+          <input type="password" id="reg-sim-pass" required placeholder="Minimal 6 karakter"
+            class="w-full px-3 py-2 rounded-xl bg-[#0d1629] border border-[#2a3b5c] text-white" />
+        </div>
         <button type="submit"
-          class="tap-btn w-full py-2.5 rounded-xl bg-[#10b981] font-extrabold text-white">
-          Daftarkan ke Sistem RT 02
+          class="tap-btn w-full py-2.5 rounded-xl bg-[#10b981] hover:bg-[#059669] font-extrabold text-white shadow-md">
+          Daftarkan &amp; Masuk Portal Warga
         </button>
       </form>
     </div>
@@ -911,7 +962,11 @@
   <div id="sim-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 border border-[#38bdf8] text-xs font-bold text-white shadow-2xl text-center max-w-[90vw]"></div>
 
   <script>
-    const STORAGE_KEY = "rt02_bagusrangin_sim_state_v1";
+    const STORAGE_KEY = "rt02_bagusrangin_clean_v1";
+    const ADMIN_ACCOUNT = {
+      nama: "Ketua RT 02 Bagusrangin",
+      email: "ketua.rt02@gmail.com"
+    };
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const FULL_MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
     const DAYS_ID = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
@@ -948,152 +1003,11 @@
       return {
         activeView: "login",
         adminTab: "iuran",
-        wargaList: [
-          {
-            id: "w1",
-            nama: "Yayan",
-            alamat: "Bagusrangin No. 12",
-            avatarUrl: "",
-            nik: "3273081205840001",
-            kk: "3273080911120004",
-            wa: "0812-2145-8890",
-            email: "yayan@gmail.com",
-            tarifWajib: 50000,
-            tarifSab: 25000,
-            payments: {
-              "2025": {
-                wajib: Array(12).fill("lunas"),
-                sab: Array(12).fill("lunas")
-              },
-              "2026": {
-                // Jan, Feb = lunas (2 x 50rb = 100rb), Mar = dicek, Apr-Des = belum
-                wajib: ["lunas", "lunas", "dicek", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum"],
-                // Jan, Feb = lunas (2 x 25rb = 50rb), Mar-Des = belum
-                sab: ["lunas", "lunas", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum"]
-              },
-              "2027": {
-                wajib: Array(12).fill("belum"),
-                sab: Array(12).fill("belum")
-              }
-            }
-          },
-          {
-            id: "w2",
-            nama: "Siti Aminah",
-            alamat: "Bagusrangin No. 18",
-            nik: "3273085408790002",
-            kk: "3273081402100009",
-            wa: "0813-9410-2211",
-            email: "siti.aminah@gmail.com",
-            tarifWajib: 50000,
-            tarifSab: 25000,
-            payments: {
-              "2025": {
-                wajib: Array(12).fill("lunas"),
-                sab: Array(12).fill("lunas")
-              },
-              "2026": {
-                // Jan, Feb, Mar = lunas (3 x 50rb = 150rb)
-                wajib: ["lunas", "lunas", "lunas", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum"],
-                // Jan = lunas (1 x 25rb = 25rb)
-                sab: ["lunas", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum"]
-              },
-              "2027": {
-                wajib: Array(12).fill("belum"),
-                sab: Array(12).fill("belum")
-              }
-            }
-          },
-          {
-            id: "w3",
-            nama: "Budi Santoso",
-            alamat: "Bagusrangin No. 05",
-            nik: "3273081903810007",
-            kk: "3273082208090011",
-            wa: "0857-2201-7734",
-            email: "budi.santoso@gmail.com",
-            tarifWajib: 50000,
-            tarifSab: 25000,
-            payments: {
-              "2025": {
-                wajib: Array(12).fill("lunas"),
-                sab: Array(12).fill("lunas")
-              },
-              "2026": {
-                // Jan = lunas (50rb)
-                wajib: ["lunas", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum"],
-                // Jan = lunas (25rb) -> Total 2026 = 100k + 50k + 150k + 25k + 50k + 25k = Rp 400.000
-                sab: ["lunas", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum", "belum"]
-              },
-              "2027": {
-                wajib: Array(12).fill("belum"),
-                sab: Array(12).fill("belum")
-              }
-            }
-          }
-        ],
-        queue: [
-          {
-            id: "q1",
-            type: "iuran",
-            wargaId: "w1",
-            wargaNama: "Yayan",
-            wargaAlamat: "Bagusrangin No. 12",
-            cat: "wajib",
-            year: "2026",
-            monthIdx: 2,
-            nominal: 50000,
-            note: "Transfer QRIS RT 02 • Ref #QR88412"
-          },
-          {
-            id: "q2",
-            type: "surat",
-            wargaId: "w2",
-            wargaNama: "Siti Aminah",
-            wargaAlamat: "Bagusrangin No. 18",
-            nik: "3273085408790002",
-            kk: "3273081402100009",
-            nomorSurat: "001/SP-RT02/RW07/XII/2026",
-            keperluan: "Surat Pengantar Perpanjangan KTP & KK",
-            keterangan: "Pembaruan data kartu keluarga dan KTP elektronik di Kecamatan Coblong."
-          },
-          {
-            id: "q3",
-            type: "lapor",
-            wargaId: "w1",
-            wargaNama: "Yayan",
-            wargaAlamat: "Bagusrangin No. 12",
-            kategori: "Fasilitas Umum / Penerangan",
-            lokasi: "Gang sebelah pos ronda",
-            isi: "Lampu penerangan gang sebelah pos ronda berkedip, mohon dicek."
-          }
-        ],
-        suratArchive: [
-          {
-            id: "s1",
-            wargaId: "w2",
-            nomorSurat: "001/SP-RT02/RW07/XII/2026",
-            nama: "Siti Aminah",
-            alamat: "Bagusrangin No. 18",
-            nik: "3273085408790002",
-            kk: "3273081402100009",
-            keperluan: "Surat Pengantar Perpanjangan KTP & KK",
-            keterangan: "Pembaruan data kartu keluarga dan KTP elektronik di Kecamatan Coblong.",
-            status: "dicek"
-          }
-        ],
-        laporArchive: [
-          {
-            id: "l1",
-            wargaId: "w1",
-            nama: "Yayan",
-            alamat: "Bagusrangin No. 12",
-            kategori: "Fasilitas Umum / Penerangan",
-            lokasi: "Gang sebelah pos ronda",
-            isi: "Lampu penerangan gang sebelah pos ronda berkedip, mohon dicek.",
-            status: "belum"
-          }
-        ]
+        activeWargaId: null,
+        wargaList: [],
+        queue: [],
+        suratArchive: [],
+        laporArchive: []
       };
     }
 
@@ -1102,19 +1016,25 @@
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.wargaList) && parsed.wargaList.length > 0) {
+          if (parsed && Array.isArray(parsed.wargaList)) {
             return parsed;
           }
         }
       } catch (err) {
-        // Fallback to default initial state
+        // Fallback ke state awal
       }
       return createInitialState();
     }
 
     simState = loadInitialState();
 
-    // ==================== JAM & SAPAAN REAL-TIME WIB ====================
+    function getActiveWarga() {
+      if (!simState || !Array.isArray(simState.wargaList) || simState.wargaList.length === 0) {
+        return null;
+      }
+      return simState.wargaList.find((w) => w.id === simState.activeWargaId) || simState.wargaList[0];
+    }
+
     function updateClocks() {
       const now = new Date();
       const dayName = DAYS_ID[now.getDay()];
@@ -1144,13 +1064,16 @@
       if (adminClockEl) adminClockEl.textContent = fullStr;
       if (loginGreetEl) loginGreetEl.textContent = `Selamat ${waktuSapa} Warga RT 02 Bagusrangin`;
 
-      const yayan = simState.wargaList[0];
-      if (wargaGreetEl && yayan) wargaGreetEl.textContent = `Selamat ${waktuSapa}, ${yayan.nama}`;
+      const aktifWarga = getActiveWarga();
+      if (wargaGreetEl) {
+        wargaGreetEl.textContent = aktifWarga
+          ? `Selamat ${waktuSapa}, ${aktifWarga.nama}`
+          : `Selamat ${waktuSapa}, Warga RT 02`;
+      }
     }
     setInterval(updateClocks, 1000);
     updateClocks();
 
-    // ==================== NAVIGASI SIMULASI ====================
     window.switchSimView = (viewName) => {
       simState.activeView = viewName;
       saveStateToStorage();
@@ -1158,21 +1081,6 @@
       document.getElementById("view-login").classList.toggle("hidden", viewName !== "login");
       document.getElementById("view-warga").classList.toggle("hidden", viewName !== "warga");
       document.getElementById("view-admin").classList.toggle("hidden", viewName !== "admin");
-
-      const btns = {
-        login: document.getElementById("sim-btn-login"),
-        warga: document.getElementById("sim-btn-warga"),
-        admin: document.getElementById("sim-btn-admin")
-      };
-
-      Object.keys(btns).forEach((key) => {
-        if (!btns[key]) return;
-        if (key === viewName) {
-          btns[key].className = "tap-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-[#eab308] text-slate-950 shadow-sm";
-        } else {
-          btns[key].className = "tap-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-[#131f3d] text-slate-200 border border-[#1e2d52] hover:border-slate-500";
-        }
-      });
 
       if (viewName === "warga") renderWargaScreen();
       if (viewName === "admin") renderAdminScreen();
@@ -1190,19 +1098,26 @@
       closeAvatarEditor();
       updateClocks();
       switchSimView(currentView);
-      showToast("Data simulasi dikembalikan ke kondisi awal.");
+      showToast("Data simulasi dikembalikan ke kondisi bersih awal.");
     };
 
-    // ==================== MODAL HELPERS ====================
     window.openModal = (id) => {
       const el = document.getElementById(id);
       if (!el) return;
-      if (id === "modal-warga-surat") {
-        const yayan = simState.wargaList[0];
-        document.getElementById("surat-pemohon-nama").value = yayan.nama;
-        document.getElementById("surat-preview-alamat").textContent = yayan.alamat;
-        document.getElementById("surat-preview-nik").textContent = yayan.nik;
-        document.getElementById("surat-preview-kk").textContent = yayan.kk;
+      const aktifWarga = getActiveWarga();
+
+      if (id === "modal-warga-surat" || id === "modal-warga-lapor" || id === "modal-warga-profil") {
+        if (!aktifWarga) {
+          showToast("Silakan daftar akun warga terlebih dahulu melalui menu Daftar Warga Baru.");
+          return;
+        }
+      }
+
+      if (id === "modal-warga-surat" && aktifWarga) {
+        document.getElementById("surat-pemohon-nama").value = aktifWarga.nama;
+        document.getElementById("surat-preview-alamat").textContent = aktifWarga.alamat;
+        document.getElementById("surat-preview-nik").textContent = aktifWarga.nik;
+        document.getElementById("surat-preview-kk").textContent = aktifWarga.kk;
       } else if (id === "modal-warga-profil") {
         renderWargaProfilModal();
       }
@@ -1212,19 +1127,6 @@
     window.closeModal = (id) => {
       const el = document.getElementById(id);
       if (el) el.classList.add("hidden");
-    };
-
-    // ==================== LOGIN SIMULASI ====================
-    window.fillDemoCreds = (role) => {
-      const emailEl = document.getElementById("sim-login-email");
-      const passEl = document.getElementById("sim-login-pass");
-      if (role === "admin") {
-        emailEl.value = "ketua.rt02@gmail.com";
-        passEl.value = "rt02bagusrangin";
-      } else {
-        emailEl.value = "yayan@gmail.com";
-        passEl.value = "warga1234";
-      }
     };
 
     window.toggleSimPass = () => {
@@ -1242,12 +1144,24 @@
     document.getElementById("form-sim-login").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("sim-login-email").value.trim().toLowerCase();
-      if (email.includes("ketua") || email.includes("admin") || email.includes("rt02bagusrangin")) {
+      if (email === ADMIN_ACCOUNT.email || email.includes("ketua") || email.includes("admin")) {
         switchSimView("admin");
-        showToast("Berhasil masuk ke Dashboard Ketua RT 02.");
-      } else {
+        showToast("Berhasil masuk ke Dashboard Ketua RT 02 Bagusrangin.");
+        return;
+      }
+      const foundWarga = simState.wargaList.find((w) => (w.email || "").toLowerCase() === email);
+      if (foundWarga) {
+        simState.activeWargaId = foundWarga.id;
+        saveStateToStorage();
         switchSimView("warga");
-        showToast("Selamat datang di Portal Warga RT 02 Bagusrangin.");
+        showToast(`Selamat datang, ${foundWarga.nama}!`);
+      } else if (simState.wargaList.length > 0) {
+        simState.activeWargaId = simState.wargaList[0].id;
+        saveStateToStorage();
+        switchSimView("warga");
+        showToast(`Selamat datang, ${simState.wargaList[0].nama}!`);
+      } else {
+        showToast("Email belum terdaftar. Silakan gunakan tombol Daftar Warga Baru atau masuk sebagai Admin.");
       }
     });
 
@@ -1255,15 +1169,21 @@
       e.preventDefault();
       const nama = document.getElementById("reg-sim-nama").value.trim();
       const rumah = document.getElementById("reg-sim-rumah").value.trim();
-      const nik = document.getElementById("reg-sim-nik").value.trim() || "3273080101900099";
+      const nik = document.getElementById("reg-sim-nik").value.trim();
+      const kk = document.getElementById("reg-sim-kk").value.trim();
+      const wa = document.getElementById("reg-sim-wa").value.trim();
+      const email = document.getElementById("reg-sim-email").value.trim().toLowerCase();
+
+      const newId = "w" + Date.now();
       simState.wargaList.push({
-        id: "w" + Date.now(),
+        id: newId,
         nama,
         alamat: rumah,
+        avatarUrl: "",
         nik,
-        kk: "3273080101900088",
-        wa: "0812-0000-0000",
-        email: nama.toLowerCase().replace(/\s+/g, ".") + "@gmail.com",
+        kk,
+        wa,
+        email,
         tarifWajib: 50000,
         tarifSab: 25000,
         payments: {
@@ -1272,21 +1192,22 @@
           "2027": { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") }
         }
       });
+      simState.activeWargaId = newId;
       saveStateToStorage();
       e.target.reset();
       closeModal("modal-daftar-warga");
-      showToast(`Warga baru "${nama}" berhasil didaftarkan!`);
+      switchSimView("warga");
+      showToast(`Pendaftaran berhasil! Selamat datang di Portal Warga, ${nama}.`);
     });
 
-    // ==================== PORTAL WARGA ====================
     window.scrollToWargaPayments = () => {
       const target = document.getElementById("warga-grid-wajib");
       if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
     };
 
     function syncWargaAvatarUI() {
-      const yayan = simState.wargaList[0];
-      const initial = (yayan.nama || "Y").charAt(0).toUpperCase();
+      const aktifWarga = getActiveWarga();
+      const initial = aktifWarga ? (aktifWarga.nama || "W").charAt(0).toUpperCase() : "W";
       const headerImg = document.getElementById("warga-header-avatar-img");
       const headerInit = document.getElementById("warga-header-avatar-initial");
       const modalImg = document.getElementById("modal-profil-avatar-img");
@@ -1297,10 +1218,10 @@
       if (headerInit) headerInit.textContent = initial;
       if (modalInit) modalInit.textContent = initial;
 
-      if (yayan.avatarUrl) {
-        if (headerImg) { headerImg.src = yayan.avatarUrl; headerImg.classList.remove("hidden"); }
+      if (aktifWarga && aktifWarga.avatarUrl) {
+        if (headerImg) { headerImg.src = aktifWarga.avatarUrl; headerImg.classList.remove("hidden"); }
         if (headerInit) headerInit.classList.add("hidden");
-        if (modalImg) { modalImg.src = yayan.avatarUrl; modalImg.classList.remove("hidden"); }
+        if (modalImg) { modalImg.src = aktifWarga.avatarUrl; modalImg.classList.remove("hidden"); }
         if (modalInit) modalInit.classList.add("hidden");
         if (btnEdit) btnEdit.classList.remove("hidden");
         if (btnRemove) btnRemove.classList.remove("hidden");
@@ -1315,15 +1236,16 @@
     }
 
     function renderWargaProfilModal() {
-      const yayan = simState.wargaList[0];
+      const aktifWarga = getActiveWarga();
+      if (!aktifWarga) return;
       syncWargaAvatarUI();
-      document.getElementById("profil-nama-val").textContent = yayan.nama;
-      document.getElementById("profil-alamat-val").textContent = `${yayan.alamat}, RT 02 / RW 07`;
-      document.getElementById("profil-wa-val").textContent = yayan.wa || "0812-2145-8890";
-      document.getElementById("profil-email-val").textContent = yayan.email || "yayan@gmail.com";
-      document.getElementById("profil-tarif-val").textContent = `Wajib ${formatRp(yayan.tarifWajib)} • SAB ${formatRp(yayan.tarifSab)}`;
-      document.getElementById("profil-nik-val").textContent = nikMasked ? yayan.nik.slice(0, 4) + "************" : yayan.nik;
-      document.getElementById("profil-kk-val").textContent = nikMasked ? yayan.kk.slice(0, 4) + "************" : yayan.kk;
+      document.getElementById("profil-nama-val").textContent = aktifWarga.nama;
+      document.getElementById("profil-alamat-val").textContent = `${aktifWarga.alamat}, RT 02 / RW 07`;
+      document.getElementById("profil-wa-val").textContent = aktifWarga.wa || "-";
+      document.getElementById("profil-email-val").textContent = aktifWarga.email || "-";
+      document.getElementById("profil-tarif-val").textContent = `Wajib ${formatRp(aktifWarga.tarifWajib)} • SAB ${formatRp(aktifWarga.tarifSab)}`;
+      document.getElementById("profil-nik-val").textContent = nikMasked ? aktifWarga.nik.slice(0, 4) + "************" : aktifWarga.nik;
+      document.getElementById("profil-kk-val").textContent = nikMasked ? aktifWarga.kk.slice(0, 4) + "************" : aktifWarga.kk;
       document.getElementById("btn-mask-toggle").textContent = nikMasked ? "Tampilkan" : "Samarkan";
     }
 
@@ -1332,7 +1254,6 @@
       renderWargaProfilModal();
     };
 
-    // ==================== EDITOR FOTO PROFIL ====================
     let avatarEditorState = {
       img: null,
       zoom: 1,
@@ -1366,8 +1287,8 @@
     };
 
     window.openAvatarEditor = () => {
-      const yayan = simState.wargaList[0];
-      if (!yayan.avatarUrl) return;
+      const aktifWarga = getActiveWarga();
+      if (!aktifWarga.avatarUrl) return;
       const img = new Image();
       img.onload = () => {
         avatarEditorState.img = img;
@@ -1379,7 +1300,7 @@
         document.getElementById("avatar-editor-panel").classList.remove("hidden");
         drawAvatarEditorCanvas();
       };
-      img.src = yayan.avatarUrl;
+      img.src = aktifWarga.avatarUrl;
     };
 
     window.closeAvatarEditor = () => {
@@ -1463,7 +1384,7 @@
     window.saveEditedAvatar = () => {
       const canvas = document.getElementById("avatar-crop-canvas");
       if (!canvas) return;
-      simState.wargaList[0].avatarUrl = canvas.toDataURL("image/png");
+      getActiveWarga().avatarUrl = canvas.toDataURL("image/png");
       saveStateToStorage();
       closeAvatarEditor();
       syncWargaAvatarUI();
@@ -1471,7 +1392,7 @@
     };
 
     window.removeWargaAvatar = () => {
-      simState.wargaList[0].avatarUrl = "";
+      getActiveWarga().avatarUrl = "";
       document.getElementById("input-warga-avatar").value = "";
       saveStateToStorage();
       closeAvatarEditor();
@@ -1481,36 +1402,53 @@
 
     // ==================== MATRIKS IURAN & AKTIVITAS WARGA ====================
     window.renderWargaScreen = () => {
-      const yayan = simState.wargaList[0];
+      const aktifWarga = getActiveWarga();
       const year = document.getElementById("warga-year-select").value;
-      const dataYear = yayan.payments[year] || { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
+      const alamatEl = document.getElementById("warga-header-alamat");
+      const gridWajib = document.getElementById("warga-grid-wajib");
+      const gridSab = document.getElementById("warga-grid-sab");
+      const feed = document.getElementById("warga-activity-feed");
 
+      updateClocks();
       syncWargaAvatarUI();
+
+      if (!aktifWarga) {
+        if (alamatEl) alamatEl.textContent = "Belum ada akun warga terdaftar";
+        document.getElementById("warga-lunas-wajib").textContent = "Lunas: Rp 0";
+        document.getElementById("warga-lunas-sab").textContent = "Lunas: Rp 0";
+        gridWajib.innerHTML = `<div class="col-span-3 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center text-xs text-slate-500">
+          Silakan klik <strong>Daftar Warga Baru</strong> di halaman Masuk untuk membuat akun warga.
+        </div>`;
+        gridSab.innerHTML = `<div class="col-span-3 rounded-xl bg-slate-50 border border-slate-200 p-3 text-center text-xs text-slate-500">
+          Belum ada data warga aktif.
+        </div>`;
+        feed.innerHTML = "";
+        return;
+      }
+
+      const dataYear = aktifWarga.payments[year] || { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
+      if (alamatEl) alamatEl.textContent = aktifWarga.alamat;
 
       let lunasWajibCount = 0;
       let lunasSabCount = 0;
 
-      const gridWajib = document.getElementById("warga-grid-wajib");
       gridWajib.innerHTML = MONTHS.map((m, idx) => {
         const st = dataYear.wajib[idx];
         if (st === "lunas") lunasWajibCount++;
         return renderWargaMonthCell("wajib", year, idx, m, st);
       }).join("");
 
-      const gridSab = document.getElementById("warga-grid-sab");
       gridSab.innerHTML = MONTHS.map((m, idx) => {
         const st = dataYear.sab[idx];
         if (st === "lunas") lunasSabCount++;
         return renderWargaMonthCell("sab", year, idx, m, st);
       }).join("");
 
-      document.getElementById("warga-lunas-wajib").textContent = `Lunas: ${formatRp(lunasWajibCount * yayan.tarifWajib)}`;
-      document.getElementById("warga-lunas-sab").textContent = `Lunas: ${formatRp(lunasSabCount * yayan.tarifSab)}`;
+      document.getElementById("warga-lunas-wajib").textContent = `Lunas: ${formatRp(lunasWajibCount * aktifWarga.tarifWajib)}`;
+      document.getElementById("warga-lunas-sab").textContent = `Lunas: ${formatRp(lunasSabCount * aktifWarga.tarifSab)}`;
 
-      // Riwayat Layanan Terkini Anda
-      const feed = document.getElementById("warga-activity-feed");
-      const mySurat = simState.suratArchive.filter((s) => s.wargaId === yayan.id);
-      const myLapor = simState.laporArchive.filter((l) => l.wargaId === yayan.id);
+      const mySurat = simState.suratArchive.filter((s) => s.wargaId === aktifWarga.id);
+      const myLapor = simState.laporArchive.filter((l) => l.wargaId === aktifWarga.id);
 
       if (mySurat.length === 0 && myLapor.length === 0) {
         feed.innerHTML = "";
@@ -1570,9 +1508,9 @@
     }
 
     window.openWargaPayModal = (cat, year, monthIdx) => {
-      const yayan = simState.wargaList[0];
+      const aktifWarga = getActiveWarga();
       const labelCat = cat === "wajib" ? "Iuran Wajib Bulanan" : "Sedekah Air Bersih (SAB)";
-      const defaultNominal = cat === "wajib" ? yayan.tarifWajib : yayan.tarifSab;
+      const defaultNominal = cat === "wajib" ? aktifWarga.tarifWajib : aktifWarga.tarifSab;
 
       document.getElementById("modal-pay-title").textContent = `${labelCat} — ${FULL_MONTHS[monthIdx]} ${year}`;
       document.getElementById("pay-cat").value = cat;
@@ -1585,19 +1523,19 @@
 
     document.getElementById("form-warga-pay").addEventListener("submit", (e) => {
       e.preventDefault();
-      const yayan = simState.wargaList[0];
+      const aktifWarga = getActiveWarga();
       const cat = document.getElementById("pay-cat").value;
       const year = document.getElementById("pay-year").value;
       const monthIdx = parseInt(document.getElementById("pay-month-idx").value, 10);
       const nominal = parseInt(document.getElementById("pay-amount").value, 10) || 0;
 
-      yayan.payments[year][cat][monthIdx] = "dicek";
+      aktifWarga.payments[year][cat][monthIdx] = "dicek";
       simState.queue.unshift({
         id: "q" + Date.now(),
         type: "iuran",
-        wargaId: yayan.id,
-        wargaNama: yayan.nama,
-        wargaAlamat: yayan.alamat,
+        wargaId: aktifWarga.id,
+        wargaNama: aktifWarga.nama,
+        wargaAlamat: aktifWarga.alamat,
         cat,
         year,
         monthIdx,
@@ -1613,8 +1551,8 @@
 
     document.getElementById("form-warga-surat").addEventListener("submit", (e) => {
       e.preventDefault();
-      const yayan = simState.wargaList[0];
-      const pemohonNama = document.getElementById("surat-pemohon-nama").value.trim() || yayan.nama;
+      const aktifWarga = getActiveWarga();
+      const pemohonNama = document.getElementById("surat-pemohon-nama").value.trim() || aktifWarga.nama;
       const jenis = document.getElementById("surat-jenis").value;
       const ket = document.getElementById("surat-ket").value.trim();
 
@@ -1623,12 +1561,12 @@
 
       simState.suratArchive.unshift({
         id: "s" + Date.now(),
-        wargaId: yayan.id,
+        wargaId: aktifWarga.id,
         nomorSurat,
         nama: pemohonNama,
-        alamat: yayan.alamat,
-        nik: yayan.nik,
-        kk: yayan.kk,
+        alamat: aktifWarga.alamat,
+        nik: aktifWarga.nik,
+        kk: aktifWarga.kk,
         keperluan: jenis,
         keterangan: ket,
         status: "belum"
@@ -1637,11 +1575,11 @@
       simState.queue.unshift({
         id: "q" + Date.now(),
         type: "surat",
-        wargaId: yayan.id,
+        wargaId: aktifWarga.id,
         wargaNama: pemohonNama,
-        wargaAlamat: yayan.alamat,
-        nik: yayan.nik,
-        kk: yayan.kk,
+        wargaAlamat: aktifWarga.alamat,
+        nik: aktifWarga.nik,
+        kk: aktifWarga.kk,
         nomorSurat,
         keperluan: jenis,
         keterangan: ket
@@ -1656,16 +1594,16 @@
 
     document.getElementById("form-warga-lapor").addEventListener("submit", (e) => {
       e.preventDefault();
-      const yayan = simState.wargaList[0];
+      const aktifWarga = getActiveWarga();
       const kat = document.getElementById("lapor-kat").value;
       const lokasi = document.getElementById("lapor-lokasi").value.trim();
       const detail = document.getElementById("lapor-detail").value.trim();
 
       simState.laporArchive.unshift({
         id: "l" + Date.now(),
-        wargaId: yayan.id,
-        nama: yayan.nama,
-        alamat: yayan.alamat,
+        wargaId: aktifWarga.id,
+        nama: aktifWarga.nama,
+        alamat: aktifWarga.alamat,
         kategori: kat,
         lokasi: lokasi,
         isi: detail,
@@ -1675,9 +1613,9 @@
       simState.queue.unshift({
         id: "q" + Date.now(),
         type: "lapor",
-        wargaId: yayan.id,
-        wargaNama: yayan.nama,
-        wargaAlamat: yayan.alamat,
+        wargaId: aktifWarga.id,
+        wargaNama: aktifWarga.nama,
+        wargaAlamat: aktifWarga.alamat,
         kategori: kat,
         lokasi: lokasi,
         isi: detail
@@ -1884,6 +1822,13 @@
         w.nama.toLowerCase().includes(query) || w.alamat.toLowerCase().includes(query)
       );
 
+      if (filtered.length === 0) {
+        document.getElementById("admin-warga-cards").innerHTML = `<div class="rounded-2xl bg-[#0d1629] border border-[#1e2d52] p-4 text-center text-xs text-slate-400">
+          Belum ada warga terdaftar. Warga yang mendaftar melalui menu <strong>Daftar Warga Baru</strong> akan otomatis muncul di sini.
+        </div>`;
+        return;
+      }
+
       document.getElementById("admin-warga-cards").innerHTML = filtered.map((w) => {
         const py = w.payments[year] || { wajib: Array(12).fill("belum"), sab: Array(12).fill("belum") };
         const totalWajib = py.wajib.filter((s) => s === "lunas").length * w.tarifWajib;
@@ -2028,87 +1973,105 @@
     function renderAdminArchives() {
       // Panel Surat Pengantar
       const suratEl = document.getElementById("admin-surat-archive");
-      suratEl.innerHTML = simState.suratArchive.map((s, idx) => {
-        const isBelum = s.status === "belum";
-        const isDicek = s.status === "dicek";
-        const isLunas = s.status === "lunas" || s.status === "Disetujui";
-        return `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3.5 space-y-2.5">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="font-extrabold text-[#38bdf8]">${s.nomorSurat}</div>
-              <div class="text-white font-bold mt-0.5">${s.nama} <span class="text-slate-400 font-normal">(${s.alamat})</span></div>
-            </div>
-          </div>
-          <div class="rounded-lg bg-[#131f3d] border border-[#1e2d52] px-2.5 py-1.5 font-mono text-[11px] space-y-0.5">
-            <div><span class="text-slate-400">NIK (16 Digit):</span> <strong class="text-[#38bdf8]">${s.nik || "-"}</strong></div>
-            <div><span class="text-slate-400">No. KK (16 Digit):</span> <strong class="text-[#4ade80]">${s.kk || "-"}</strong></div>
-          </div>
-          <div class="text-slate-300">
-            <strong class="text-white">${s.keperluan}</strong>${s.keterangan ? ` — ${s.keterangan}` : ""}
-          </div>
-          <div class="grid grid-cols-3 gap-1.5 pt-1">
-            <button type="button" onclick="setSuratStatus(${idx}, 'belum')"
-              class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isBelum ? "bg-[#7f1d1d] border border-[#ef4444] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
-              🔴 Belum
-            </button>
-            <button type="button" onclick="setSuratStatus(${idx}, 'dicek')"
-              class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isDicek ? "bg-[#713f12] border border-[#eab308] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
-              🟡 Dicek
-            </button>
-            <button type="button" onclick="setSuratStatus(${idx}, 'lunas')"
-              class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isLunas ? "bg-[#065f46] border border-[#10b981] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
-              🟢 Disetujui
-            </button>
-          </div>
+      if (simState.suratArchive.length === 0) {
+        suratEl.innerHTML = `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3.5 text-center text-slate-400">
+          Belum ada permohonan Surat Pengantar masuk.
         </div>`;
-      }).join("");
+      } else {
+        suratEl.innerHTML = simState.suratArchive.map((s, idx) => {
+          const isBelum = s.status === "belum";
+          const isDicek = s.status === "dicek";
+          const isLunas = s.status === "lunas" || s.status === "Disetujui";
+          return `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="font-extrabold text-[#38bdf8]">${s.nomorSurat}</div>
+                <div class="text-white font-bold mt-0.5">${s.nama} <span class="text-slate-400 font-normal">(${s.alamat})</span></div>
+              </div>
+            </div>
+            <div class="rounded-lg bg-[#131f3d] border border-[#1e2d52] px-2.5 py-1.5 font-mono text-[11px] space-y-0.5">
+              <div><span class="text-slate-400">NIK (16 Digit):</span> <strong class="text-[#38bdf8]">${s.nik || "-"}</strong></div>
+              <div><span class="text-slate-400">No. KK (16 Digit):</span> <strong class="text-[#4ade80]">${s.kk || "-"}</strong></div>
+            </div>
+            <div class="text-slate-300">
+              <strong class="text-white">${s.keperluan}</strong>${s.keterangan ? ` — ${s.keterangan}` : ""}
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button type="button" onclick="setSuratStatus(${idx}, 'belum')"
+                class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isBelum ? "bg-[#7f1d1d] border border-[#ef4444] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
+                🔴 Belum
+              </button>
+              <button type="button" onclick="setSuratStatus(${idx}, 'dicek')"
+                class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isDicek ? "bg-[#713f12] border border-[#eab308] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
+                🟡 Dicek
+              </button>
+              <button type="button" onclick="setSuratStatus(${idx}, 'lunas')"
+                class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isLunas ? "bg-[#065f46] border border-[#10b981] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
+                🟢 Disetujui
+              </button>
+            </div>
+          </div>`;
+        }).join("");
+      }
 
       // Panel Lapor Warga
       const laporEl = document.getElementById("admin-lapor-archive");
-      laporEl.innerHTML = simState.laporArchive.map((l, idx) => {
-        const isBelum = l.status === "belum";
-        const isDicek = l.status === "dicek";
-        const isLunas = l.status === "lunas" || l.status === "Selesai";
-        return `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3.5 space-y-2.5">
-          <div>
-            <div class="font-extrabold text-[#facc15]">${l.kategori}</div>
-            <div class="text-white font-bold mt-0.5">${l.nama} <span class="text-slate-400 font-normal">(${l.alamat})</span></div>
-            ${l.lokasi ? `<div class="text-[11px] text-slate-400 mt-0.5">📍 Lokasi: ${l.lokasi}</div>` : ""}
-          </div>
-          <div class="text-slate-200">${l.isi}</div>
-          <div class="grid grid-cols-3 gap-1.5 pt-1">
-            <button type="button" onclick="setLaporStatus(${idx}, 'belum')"
-              class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isBelum ? "bg-[#7f1d1d] border border-[#ef4444] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
-              🔴 Belum
-            </button>
-            <button type="button" onclick="setLaporStatus(${idx}, 'dicek')"
-              class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isDicek ? "bg-[#713f12] border border-[#eab308] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
-              🟡 Dicek
-            </button>
-            <button type="button" onclick="setLaporStatus(${idx}, 'lunas')"
-              class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isLunas ? "bg-[#065f46] border border-[#10b981] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
-              🟢 Selesai
-            </button>
-          </div>
+      if (simState.laporArchive.length === 0) {
+        laporEl.innerHTML = `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3.5 text-center text-slate-400">
+          Belum ada laporan atau aduan warga masuk.
         </div>`;
-      }).join("");
+      } else {
+        laporEl.innerHTML = simState.laporArchive.map((l, idx) => {
+          const isBelum = l.status === "belum";
+          const isDicek = l.status === "dicek";
+          const isLunas = l.status === "lunas" || l.status === "Selesai";
+          return `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3.5 space-y-2.5">
+            <div>
+              <div class="font-extrabold text-[#facc15]">${l.kategori}</div>
+              <div class="text-white font-bold mt-0.5">${l.nama} <span class="text-slate-400 font-normal">(${l.alamat})</span></div>
+              ${l.lokasi ? `<div class="text-[11px] text-slate-400 mt-0.5">📍 Lokasi: ${l.lokasi}</div>` : ""}
+            </div>
+            <div class="text-slate-200">${l.isi}</div>
+            <div class="grid grid-cols-3 gap-1.5 pt-1">
+              <button type="button" onclick="setLaporStatus(${idx}, 'belum')"
+                class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isBelum ? "bg-[#7f1d1d] border border-[#ef4444] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
+                🔴 Belum
+              </button>
+              <button type="button" onclick="setLaporStatus(${idx}, 'dicek')"
+                class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isDicek ? "bg-[#713f12] border border-[#eab308] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
+                🟡 Dicek
+              </button>
+              <button type="button" onclick="setLaporStatus(${idx}, 'lunas')"
+                class="tap-btn py-1.5 px-2 rounded-lg text-[11px] font-bold flex items-center justify-center gap-1 ${isLunas ? "bg-[#065f46] border border-[#10b981] text-white" : "bg-[#16233d] border border-slate-700 text-slate-400"}">
+                🟢 Selesai
+              </button>
+            </div>
+          </div>`;
+        }).join("");
+      }
 
       // Panel Data Warga
       const dirEl = document.getElementById("admin-warga-directory");
-      dirEl.innerHTML = simState.wargaList.map((w) => {
-        const nikDisplay = adminNikMasked ? w.nik.slice(0, 4) + "************" : w.nik;
-        const kkDisplay = adminNikMasked ? w.kk.slice(0, 4) + "************" : w.kk;
-        return `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3 flex items-center justify-between gap-2">
-          <div class="space-y-0.5">
-            <div class="font-extrabold text-[#4ade80]">${w.nama}</div>
-            <div class="text-slate-300">${w.alamat} • WA: ${w.wa || "-"}</div>
-            <div class="text-[11px] text-slate-400 font-mono">NIK: ${nikDisplay} • KK: ${kkDisplay}</div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg bg-[#131f3d] border border-[#1e2d52] text-[11px] font-bold text-[#facc15] shrink-0">
-            W ${formatRp(w.tarifWajib)}
-          </span>
+      if (simState.wargaList.length === 0) {
+        dirEl.innerHTML = `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3.5 text-center text-slate-400">
+          Daftar warga masih kosong (0 warga).
         </div>`;
-      }).join("");
+      } else {
+        dirEl.innerHTML = simState.wargaList.map((w) => {
+          const nikDisplay = adminNikMasked ? w.nik.slice(0, 4) + "************" : w.nik;
+          const kkDisplay = adminNikMasked ? w.kk.slice(0, 4) + "************" : w.kk;
+          return `<div class="rounded-xl bg-[#0d1629] border border-[#1e2d52] p-3 flex items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <div class="font-extrabold text-[#4ade80]">${w.nama}</div>
+              <div class="text-slate-300">${w.alamat} • WA: ${w.wa || "-"}</div>
+              <div class="text-[11px] text-slate-400 font-mono">NIK: ${nikDisplay} • KK: ${kkDisplay}</div>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-[#131f3d] border border-[#1e2d52] text-[11px] font-bold text-[#facc15] shrink-0">
+              W ${formatRp(w.tarifWajib)}
+            </span>
+          </div>`;
+        }).join("");
+      }
     }
 
     // Inisialisasi awal
