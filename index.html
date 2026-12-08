@@ -195,46 +195,6 @@
     color: #ffffff;
   }
 
-  .demo-quick-bar {
-    background: rgba(56, 189, 248, 0.08);
-    border: 1px dashed rgba(56, 189, 248, 0.45);
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
-  }
-
-  .demo-quick-title {
-    font-size: 11px;
-    font-weight: 800;
-    color: #7dd3fc;
-    margin-bottom: 7px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .demo-btn-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-
-  .btn-demo-fill {
-    background: #17274a;
-    border: 1px solid #33528c;
-    color: #e0f2fe;
-    font-size: 11.5px;
-    font-weight: 700;
-    padding: 8px 6px;
-    border-radius: 9px;
-    cursor: pointer;
-    transition: background 0.15s;
-  }
-
-  .btn-demo-fill:hover {
-    background: #1e3361;
-  }
-
   .form-label {
     display: block;
     font-size: 12.5px;
@@ -824,7 +784,7 @@
     color: #a7f3d0;
   }
 
-  /* ==================== PORTAL WARGA (TEMA TERANG) ==================== */
+  /* ==================== PORTAL WARGA (TEMA TERANG BERSIH) ==================== */
   .warga-header-card {
     display: flex;
     align-items: center;
@@ -1442,7 +1402,7 @@
         </select>
       </div>
       <div class="helper-caption">
-        Ketuk kotak bulan pada Wajib atau SAB untuk langsung mengubah status (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;font-weight:700;">Belum</span> &rarr; <span class="dot-s dot-yellow"></span> <span style="color:#fde047;font-weight:700;">Dicek</span> &rarr; <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;font-weight:700;">Lunas</span>) secara 1-klik.
+        Ketuk kotak bulan pada Wajib atau SAB untuk langsung mengubah status (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;font-weight:700;">Belum</span> &rarr; <span class="dot-s dot-yellow"></span> <span style="color:#fde047;font-weight:700;">Dicek</span> &rarr; <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;font-weight:700;">Lunas</span>) &amp; nominal rupiah.
       </div>
       <input type="text" id="admin-search-warga" class="input-dark" placeholder="Cari nama warga..." oninput="renderAdminDashboard()" style="margin-bottom:12px;">
       <div id="admin-dues-list"></div>
@@ -1637,23 +1597,32 @@
     <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:16px;margin-bottom:12px;">
       <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:4px;">KAS RT 02 / RW 07 BAGUSRANGIN</div>
       <div style="font-size:11px;color:#64748b;margin-bottom:12px;">NMID: ID1026002070299 &bull; Lebak Gede, Bandung</div>
-      <svg width="170" height="170" viewBox="0 0 100 100" style="background:#fff;padding:6px;border:1px solid #e2e8f0;border-radius:8px;">
-        <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-        <rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
-        <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-        <rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
-        <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-        <rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
-        <rect x="42" y="10" width="8" height="8" fill="#0f172a"/>
-        <rect x="54" y="18" width="8" height="16" fill="#0f172a"/>
-        <rect x="10" y="42" width="16" height="8" fill="#0f172a"/>
-        <rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
-        <text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
-        <rect x="70" y="44" width="20" height="8" fill="#0f172a"/>
-        <rect x="44" y="70" width="10" height="22" fill="#0f172a"/>
-        <rect x="64" y="68" width="26" height="10" fill="#0f172a"/>
-        <rect x="74" y="82" width="16" height="10" fill="#0f172a"/>
-      </svg>
+      <div id="admin-qris-display" style="display:flex;justify-content:center;align-items:center;">
+        <svg width="170" height="170" viewBox="0 0 100 100" style="background:#fff;padding:6px;border:1px solid #e2e8f0;border-radius:8px;">
+          <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+          <rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
+          <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+          <rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
+          <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+          <rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
+          <rect x="42" y="10" width="8" height="8" fill="#0f172a"/>
+          <rect x="54" y="18" width="8" height="16" fill="#0f172a"/>
+          <rect x="10" y="42" width="16" height="8" fill="#0f172a"/>
+          <rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
+          <text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
+          <rect x="70" y="44" width="20" height="8" fill="#0f172a"/>
+          <rect x="44" y="70" width="10" height="22" fill="#0f172a"/>
+          <rect x="64" y="68" width="26" height="10" fill="#0f172a"/>
+          <rect x="74" y="82" width="16" height="10" fill="#0f172a"/>
+        </svg>
+      </div>
+      <div style="margin-top:12px;">
+        <label style="display:inline-block;background:#2563eb;color:#ffffff;font-size:12px;font-weight:800;padding:8px 14px;border-radius:10px;cursor:pointer;">
+          &#128247; Unggah / Ganti Gambar QRIS
+          <input type="file" id="admin-qris-upload" accept="image/*" style="display:none;" onchange="handleQrisUpload(event)">
+        </label>
+        <div style="font-size:10.5px;color:#64748b;margin-top:5px;">Gambar QRIS otomatis tersinkron ke seluruh portal warga.</div>
+      </div>
     </div>
     <button type="button" class="btn-primary-green" onclick="closeModal('modal-qris')">Tutup</button>
   </div>
@@ -1674,7 +1643,7 @@
   </div>
 </div>
 
-<!-- Modal Atur Status & Nominal Bulan (Admin) -->
+<!-- Modal Atur Bulan Iuran (Admin) -->
 <div id="modal-admin-month" class="modal-backdrop hidden">
   <div class="modal-card-dark">
     <div class="modal-head">
@@ -1714,7 +1683,7 @@
   </div>
 </div>
 
-<!-- Modal Pembayaran QRIS Warga + Pratinjau Bukti Transfer -->
+<!-- Modal Pembayaran QRIS Warga -->
 <div id="modal-warga-pay" class="modal-backdrop hidden">
   <div class="modal-card-light">
     <div class="modal-head">
@@ -1724,27 +1693,12 @@
     <div style="text-align:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:12px;">
       <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:4px;">Pindai QRIS Resmi RT 02 Bagusrangin</div>
       <div id="pay-nominal-tag" style="font-size:13px;font-weight:800;color:#2563eb;margin-bottom:8px;">Tagihan: Rp 50.000</div>
-      <svg width="130" height="130" viewBox="0 0 100 100" style="background:#fff;padding:5px;border:1px solid #cbd5e1;border-radius:8px;">
-        <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-        <rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
-        <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-        <rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
-        <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-        <rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
-        <rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
-        <text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
-        <rect x="44" y="12" width="12" height="16" fill="#0f172a"/>
-        <rect x="12" y="44" width="18" height="10" fill="#0f172a"/>
-        <rect x="70" y="44" width="18" height="10" fill="#0f172a"/>
-        <rect x="44" y="70" width="12" height="20" fill="#0f172a"/>
-        <rect x="66" y="68" width="24" height="22" fill="#0f172a"/>
-      </svg>
+      <div id="warga-qris-display" style="display:flex;justify-content:center;align-items:center;"></div>
     </div>
     <label class="form-label-dark">Unggah Bukti Transfer (Foto/Struk)</label>
-    <input type="file" id="pay-proof-input" accept="image/*" class="input-light" onchange="previewPayProof(event)">
-    <div id="pay-proof-preview-wrap" class="hidden" style="margin-top:10px;text-align:center;">
-      <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px;">Pratinjau Bukti Transfer Siap Kirim:</div>
-      <img id="pay-proof-preview-img" src="" alt="Pratinjau Bukti" style="max-height:160px;max-width:100%;border-radius:10px;border:1px solid #cbd5e1;">
+    <input type="file" id="pay-proof-input" accept="image/*" class="input-light" onchange="handlePayProofSelect(event)">
+    <div id="pay-proof-preview-wrap" class="hidden" style="margin-top:8px;text-align:center;">
+      <img id="pay-proof-preview-img" class="proof-preview-img" alt="Pratinjau Bukti Transfer">
     </div>
     <button type="button" class="btn-primary-blue" onclick="submitWargaPayment()">Kirim Konfirmasi ke Ketua RT 02</button>
   </div>
@@ -1767,7 +1721,7 @@
     </div>
     <label class="form-label-dark">Jenis Keperluan Surat</label>
     <select id="surat-jenis" class="input-light" style="border-color:#f59e0b;margin-bottom:10px;">
-      <option value="Pemutakhiran Data KTP / KK">Pemutakhiran Data KTP / KK</option>
+      <option value="Perpanjangan KTP &amp; KK">Perpanjangan KTP &amp; KK</option>
       <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
       <option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option>
       <option value="Pengantar Nikah / KUA">Pengantar Nikah / KUA</option>
@@ -1800,25 +1754,25 @@
   </div>
 </div>
 
-<!-- Modal Identitas & Foto Profil Warga -->
+<!-- Modal Profil & Editor Foto Warga -->
 <div id="modal-warga-profile" class="modal-backdrop hidden">
   <div class="modal-card-light">
     <div class="modal-head">
-      <div class="modal-title-dark">&#128179; Identitas &amp; Foto Profil Warga</div>
+      <div class="modal-title-dark">&#128100; Identitas &amp; Foto Profil Warga</div>
       <button type="button" class="btn-close-x" onclick="closeModal('modal-warga-profile')">&times;</button>
     </div>
-
-    <div class="profile-field-box" style="display:flex;align-items:center;gap:14px;">
+    <div class="profile-field-box" style="display:flex;align-items:center;gap:12px;">
       <div class="avatar-circle profile-large" id="prof-modal-avatar">W</div>
       <div>
-        <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:6px;">Foto Profil Warga</div>
-        <label style="display:inline-block;background:#0284c7;color:#fff;font-size:12px;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer;">
-          &#128247; Ganti Foto
+        <div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:5px;">Foto Profil Warga</div>
+        <label style="display:inline-block;background:#0284c7;color:#fff;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:8px;cursor:pointer;">
+          &#128247; Pilih / Ganti Foto
           <input type="file" accept="image/*" style="display:none;" onchange="openPhotoCropEditor(event)">
         </label>
-        <div style="font-size:11px;color:#64748b;margin-top:5px;line-height:1.35;">Pilih foto untuk mengatur zoom lingkaran sebelum disimpan.</div>
+        <div style="font-size:10.5px;color:#64748b;margin-top:4px;">Geser &amp; atur zoom foto setelah memilih.</div>
       </div>
     </div>
+
     <!-- Editor Foto Profil (Geser Langsung dengan Jari/Mouse + Zoom) -->
     <div id="photo-crop-editor" class="photo-editor-box hidden">
       <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:3px;">Geser Foto di Lingkaran &amp; Atur Zoom</div>
@@ -1885,7 +1839,7 @@ const ADMIN_EMAIL = 'rt02bagusrangin@gmail.com';
 const ADMIN_PASS = 'Bara0207';
 const YEARS = ['2025', '2026', '2027', '2028', '2029', '2030'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
-const DB_PATH = 'rt02_bagusrangin_v1';
+const DB_PATH = 'rt02_bagusrangin_clean_v1';
 
 const firebaseConfig = {
   apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
@@ -1900,58 +1854,71 @@ const firebaseConfig = {
 
 let dbRef = null;
 let isFirebaseReady = false;
-let isSyncingFromRemote = false;
 
+/* ==================== NOTIFIKASI TOAST ==================== */
+let toastTimer = null;
+function showToast(msg, type = 'info') {
+  const el = document.getElementById('toast-banner');
+  const txt = document.getElementById('toast-text');
+  if (!el || !txt) return;
+  el.className = 'toast-banner toast-' + type;
+  txt.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.classList.add('hidden'); }, 3800);
+}
+
+function hideToast() {
+  const el = document.getElementById('toast-banner');
+  if (el) el.classList.add('hidden');
+}
+
+/* ==================== INISIALISASI FIREBASE REAL-TIME ==================== */
 function initFirebase() {
   const pill = document.getElementById('firebase-status-pill');
   try {
-    if (typeof firebase !== 'undefined' && firebaseConfig.apiKey) {
+    if (typeof firebase !== 'undefined' && firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('ISI_')) {
       if (!firebase.apps.length) {
         firebase.initializeApp(firebaseConfig);
       }
       dbRef = firebase.database().ref(DB_PATH);
       isFirebaseReady = true;
-      if (pill) pill.innerHTML = '<span class="dot-live"></span> Firebase &bull; Real-Time';
+      if (pill) pill.innerHTML = '<span class="dot-live"></span> Firebase &bull; Online';
 
       dbRef.on('value', (snap) => {
         const val = snap.val();
         if (val) {
-          isSyncingFromRemote = true;
           state.wargaList = Array.isArray(val.wargaList) ? val.wargaList : Object.values(val.wargaList || {});
           state.suratList = Array.isArray(val.suratList) ? val.suratList : Object.values(val.suratList || {});
           state.laporList = Array.isArray(val.laporList) ? val.laporList : Object.values(val.laporList || {});
-          state.wargaList.forEach(w => {
-            if (!w.iuran) w.iuran = buatIuranKosong();
-          });
+          state.qrisImage = val.qrisImage || '';
+          state.wargaList.forEach(w => { if (!w.iuran) w.iuran = buatIuranKosong(); });
           localStorage.setItem(DB_PATH, JSON.stringify(state));
-          isSyncingFromRemote = false;
+          renderQrisDisplays();
           refreshActiveView();
         } else {
           saveState();
         }
-      }, () => {
-        if (pill) pill.innerHTML = '<span class="dot-live" style="background:#facc15;"></span> Lokal &bull; Real-Time';
       });
+    } else {
+      if (pill) pill.innerHTML = '<span class="dot-live" style="background:#38bdf8;"></span> Lokal &bull; Siap';
     }
   } catch (err) {
-    if (pill) pill.innerHTML = '<span class="dot-live" style="background:#facc15;"></span> Lokal &bull; Real-Time';
+    if (pill) pill.innerHTML = '<span class="dot-live" style="background:#facc15;"></span> Lokal &bull; Aktif';
   }
 }
 
-/* Sinkronisasi real-time antar tab browser secara instan */
-window.addEventListener('storage', (e) => {
-  if (e.key === DB_PATH && e.newValue) {
+window.addEventListener('storage', (ev) => {
+  if (ev.key === DB_PATH && ev.newValue) {
     try {
-      const parsed = JSON.parse(e.newValue);
-      if (parsed && Array.isArray(parsed.wargaList)) {
-        state = parsed;
-        refreshActiveView();
-      }
-    } catch (err) {}
+      state = JSON.parse(ev.newValue);
+      renderQrisDisplays();
+      refreshActiveView();
+    } catch (e) {}
   }
 });
 
-/* ==================== DATA AWAL SIMULASI VIRTUAL ==================== */
+/* ==================== STRUKTUR DATA & STATE ==================== */
 function buatIuranKosong() {
   const obj = {};
   YEARS.forEach(y => {
@@ -1965,73 +1932,26 @@ function buatIuranKosong() {
 }
 
 function createInitialState() {
-  const iuranDemo = buatIuranKosong();
-  iuranDemo['2026'].wajib['Jan'] = { status: 'lunas', nominal: 50000, proof: '' };
-  iuranDemo['2026'].wajib['Feb'] = { status: 'lunas', nominal: 50000, proof: '' };
-  iuranDemo['2026'].sab['Jan'] = { status: 'lunas', nominal: 25000, proof: '' };
-  iuranDemo['2026'].sab['Feb'] = { status: 'dicek', nominal: 25000, proof: '' };
-
   return {
-    wargaList: [
-      {
-        id: 'w-demo-01',
-        nama: 'Budi Santoso',
-        alamat: 'Bagusrangin No. 08',
-        nik: '3273021405850002',
-        kk: '3273021004120009',
-        wa: '081220345678',
-        email: 'warga@gmail.com',
-        password: '123456',
-        approved: true,
-        photo: '',
-        tarifWajib: 50000,
-        tarifSab: 25000,
-        iuran: iuranDemo
-      }
-    ],
-    suratList: [
-      {
-        id: 'sp-demo-01',
-        wargaId: 'w-demo-01',
-        nomor: '001/SP-RT02/RW07/XII/2026',
-        pemohon: 'Budi Santoso',
-        alamat: 'Bagusrangin No. 08',
-        nik: '3273021405850002',
-        kk: '3273021004120009',
-        jenis: 'Surat Keterangan Domisili',
-        keterangan: 'Keperluan administrasi perbankan',
-        status: 'belum'
-      }
-    ],
-    laporList: []
+    wargaList: [],
+    suratList: [],
+    laporList: [],
+    qrisImage: ''
   };
 }
-
-let state = loadState();
-let session = JSON.parse(sessionStorage.getItem('rt02_session') || 'null');
-let adminYear = '2026';
-let wargaYear = '2026';
-let adminTab = 'iuran';
-let showAdminNik = false;
-let showProfileNik = false;
-let activeTarifWargaId = null;
-let activePayContext = null;
-let pendingProofDataUrl = '';
-let activeMonthPopup = null;
-let cropSourceImage = null;
-let cropOffsetX = 0;
-let cropOffsetY = 0;
-let isDraggingCrop = false;
-let dragStartX = 0;
-let dragStartY = 0;
-let toastTimer = null;
 
 function loadState() {
   try {
     const raw = localStorage.getItem(DB_PATH);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && Array.isArray(parsed.wargaList)) return parsed;
+      if (parsed && Array.isArray(parsed.wargaList)) {
+        if (!Array.isArray(parsed.suratList)) parsed.suratList = [];
+        if (!Array.isArray(parsed.laporList)) parsed.laporList = [];
+        if (typeof parsed.qrisImage !== 'string') parsed.qrisImage = '';
+        parsed.wargaList.forEach(w => { if (!w.iuran) w.iuran = buatIuranKosong(); });
+        return parsed;
+      }
     }
   } catch (e) {}
   const init = createInitialState();
@@ -2039,31 +1959,33 @@ function loadState() {
   return init;
 }
 
+let state = loadState();
+let session = null;
+try {
+  session = JSON.parse(sessionStorage.getItem('rt02_session') || 'null');
+} catch (e) {
+  session = null;
+}
+
+let adminYear = '2026';
+let wargaYear = '2026';
+let adminTab = 'iuran';
+let showAdminNik = false;
+let showProfileNik = false;
+let activeTarifWargaId = null;
+let activePayContext = null;
+let activePayProofData = '';
+let activeMonthPopup = null;
+
 function saveState() {
-  localStorage.setItem(DB_PATH, JSON.stringify(state));
-  if (isFirebaseReady && dbRef && !isSyncingFromRemote) {
+  try {
+    localStorage.setItem(DB_PATH, JSON.stringify(state));
+  } catch (e) {}
+  if (isFirebaseReady && dbRef) {
     dbRef.set(state).catch(() => {});
   }
 }
 
-/* ==================== NOTIFIKASI TOAST ==================== */
-function showToast(msg, type = 'info') {
-  const el = document.getElementById('toast-banner');
-  const txt = document.getElementById('toast-text');
-  el.className = 'toast-banner toast-' + type;
-  txt.textContent = msg;
-  el.classList.remove('hidden');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => {
-    el.classList.add('hidden');
-  }, 3600);
-}
-
-function hideToast() {
-  document.getElementById('toast-banner').classList.add('hidden');
-}
-
-/* ==================== UTILITAS FORMAT & JAM WIB ==================== */
 function formatRupiah(num) {
   return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
 }
@@ -2073,6 +1995,7 @@ function maskDigits(str) {
   return str.slice(0, 4) + '************';
 }
 
+/* ==================== JAM REAL-TIME WIB & SAPAAN ==================== */
 function updateClock() {
   const now = new Date();
   const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -2101,21 +2024,10 @@ function updateClock() {
 }
 setInterval(updateClock, 1000);
 
-/* ==================== AUTENTIKASI & PENDAFTARAN ==================== */
-function fillDemoAccount(role) {
-  if (role === 'admin') {
-    document.getElementById('login-email').value = ADMIN_EMAIL;
-    document.getElementById('login-pass').value = ADMIN_PASS;
-    showToast('Akun Ketua RT 02 diisikan. Ketuk tombol MASUK.', 'info');
-  } else {
-    document.getElementById('login-email').value = 'warga@gmail.com';
-    document.getElementById('login-pass').value = '123456';
-    showToast('Akun Warga Contoh diisikan. Ketuk tombol MASUK.', 'info');
-  }
-}
-
+/* ==================== AUTENTIKASI MASUK & DAFTAR ==================== */
 function togglePass(inputId, btn) {
   const inp = document.getElementById(inputId);
+  if (!inp) return;
   if (inp.type === 'password') {
     inp.type = 'text';
     btn.textContent = 'Sembunyikan';
@@ -2128,12 +2040,12 @@ function togglePass(inputId, btn) {
 function showLoginAlert(msg, isSuccess = false) {
   const a = document.getElementById('login-alert');
   const s = document.getElementById('login-success');
-  a.classList.add('hidden');
-  s.classList.add('hidden');
-  if (isSuccess) {
+  if (a) a.classList.add('hidden');
+  if (s) s.classList.add('hidden');
+  if (isSuccess && s) {
     s.textContent = msg;
     s.classList.remove('hidden');
-  } else {
+  } else if (a) {
     a.textContent = msg;
     a.classList.remove('hidden');
   }
@@ -2151,8 +2063,8 @@ function handleLogin() {
   if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
     session = { role: 'admin', email: ADMIN_EMAIL };
     sessionStorage.setItem('rt02_session', JSON.stringify(session));
-    showToast('Berhasil masuk sebagai Ketua RT 02 Bagusrangin.', 'success');
     renderApp();
+    showToast('Selamat datang, Ketua RT 02 Bagusrangin.', 'success');
     return;
   }
 
@@ -2162,14 +2074,14 @@ function handleLogin() {
     return;
   }
   if (!warga.approved) {
-    showLoginAlert('Akun Anda masih berstatus Menunggu Persetujuan Ketua RT 02. Silakan masuk sebagai Ketua RT 02 untuk menyetujui antrean.');
+    showLoginAlert('Akun Anda masih berstatus Menunggu Persetujuan Ketua RT 02.');
     return;
   }
 
   session = { role: 'warga', id: warga.id };
   sessionStorage.setItem('rt02_session', JSON.stringify(session));
-  showToast(`Selamat datang, ${warga.nama}!`, 'success');
   renderApp();
+  showToast(`Selamat datang, ${warga.nama}.`, 'success');
 }
 
 function logout() {
@@ -2181,6 +2093,9 @@ function logout() {
 }
 
 function openModal(id) {
+  if (id === 'modal-qris') {
+    renderQrisDisplays();
+  }
   if (id === 'modal-warga-surat' && session && session.role === 'warga') {
     const w = state.wargaList.find(x => x.id === session.id);
     if (w) {
@@ -2190,11 +2105,13 @@ function openModal(id) {
       document.getElementById('surat-auto-kk').textContent = w.kk;
     }
   }
-  document.getElementById(id).classList.remove('hidden');
+  const el = document.getElementById(id);
+  if (el) el.classList.remove('hidden');
 }
 
 function closeModal(id) {
-  document.getElementById(id).classList.add('hidden');
+  const el = document.getElementById(id);
+  if (el) el.classList.add('hidden');
 }
 
 function submitRegister() {
@@ -2207,11 +2124,11 @@ function submitRegister() {
   const password = document.getElementById('reg-pass').value.trim();
 
   if (!nama || !alamat || nik.length !== 16 || kk.length !== 16 || !wa || !email || password.length < 6) {
-    showToast('Lengkapi semua data (NIK & KK wajib 16 digit, sandi min. 6 karakter).', 'warn');
+    showToast('Mohon lengkapi data (NIK & KK wajib 16 digit, sandi minimal 6 karakter).', 'warn');
     return;
   }
   if (state.wargaList.some(w => w.email.toLowerCase() === email) || email === ADMIN_EMAIL) {
-    showToast('Alamat email tersebut sudah terdaftar.', 'warn');
+    showToast('Alamat email sudah terdaftar.', 'warn');
     return;
   }
 
@@ -2233,23 +2150,94 @@ function submitRegister() {
   saveState();
   closeModal('modal-register');
   ['reg-nama', 'reg-alamat', 'reg-nik', 'reg-kk', 'reg-wa', 'reg-email', 'reg-pass'].forEach(id => {
-    document.getElementById(id).value = '';
+    const inp = document.getElementById(id);
+    if (inp) inp.value = '';
   });
-  showLoginAlert('Pendaftaran berhasil dikirim secara real-time! Akun Anda kini masuk ke antrean persetujuan Ketua RT 02 Bagusrangin.', true);
-  showToast('Pendaftaran warga baru terkirim ke Ketua RT 02.', 'success');
+  showLoginAlert('Pendaftaran berhasil dikirim! Akun Anda masuk antrean persetujuan Ketua RT 02 Bagusrangin.', true);
+  showToast('Pendaftaran warga baru terkirim.', 'success');
 }
 
 function requestResetPass() {
   const em = document.getElementById('forgot-email').value.trim();
   if (!em) {
-    showToast('Masukkan alamat email Anda terlebih dahulu.', 'warn');
+    showToast('Masukkan alamat email terdaftar Anda.', 'warn');
     return;
   }
   closeModal('modal-forgot');
   showLoginAlert('Permintaan reset kata sandi telah dicatat. Silakan hubungi Ketua RT 02 Bagusrangin untuk verifikasi.', true);
 }
 
-/* ==================== RENDER UTAMA ==================== */
+/* ==================== RENDER & UNGGAH QRIS RESMI RT 02 ==================== */
+function getDefaultQrisSvg(size) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" style="background:#fff;padding:6px;border:1px solid #e2e8f0;border-radius:10px;">
+    <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+    <rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
+    <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+    <rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
+    <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+    <rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
+    <rect x="42" y="10" width="8" height="8" fill="#0f172a"/>
+    <rect x="54" y="18" width="8" height="16" fill="#0f172a"/>
+    <rect x="10" y="42" width="16" height="8" fill="#0f172a"/>
+    <rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
+    <text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
+    <rect x="70" y="44" width="20" height="8" fill="#0f172a"/>
+    <rect x="44" y="70" width="10" height="22" fill="#0f172a"/>
+    <rect x="64" y="68" width="26" height="10" fill="#0f172a"/>
+    <rect x="74" y="82" width="16" height="10" fill="#0f172a"/>
+  </svg>`;
+}
+
+function renderQrisDisplays() {
+  const adminBox = document.getElementById('admin-qris-display');
+  const wargaBox = document.getElementById('warga-qris-display');
+  if (state.qrisImage) {
+    if (adminBox) {
+      adminBox.innerHTML = `<img src="${state.qrisImage}" alt="QRIS Resmi RT 02" style="max-width:220px;max-height:240px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:4px;">`;
+    }
+    if (wargaBox) {
+      wargaBox.innerHTML = `<img src="${state.qrisImage}" alt="QRIS Resmi RT 02" style="max-width:190px;max-height:210px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;padding:4px;">`;
+    }
+  } else {
+    if (adminBox) adminBox.innerHTML = getDefaultQrisSvg(170);
+    if (wargaBox) wargaBox.innerHTML = getDefaultQrisSvg(140);
+  }
+}
+
+function handleQrisUpload(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxDim = 540;
+      let cw = img.width;
+      let ch = img.height;
+      if (cw > maxDim || ch > maxDim) {
+        if (cw > ch) {
+          ch = Math.round((ch * maxDim) / cw);
+          cw = maxDim;
+        } else {
+          cw = Math.round((cw * maxDim) / ch);
+          ch = maxDim;
+        }
+      }
+      canvas.width = cw;
+      canvas.height = ch;
+      canvas.getContext('2d').drawImage(img, 0, 0, cw, ch);
+      state.qrisImage = canvas.toDataURL('image/jpeg', 0.85);
+      saveState();
+      renderQrisDisplays();
+      showToast('Gambar QRIS resmi RT 02 berhasil diperbarui!', 'success');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ==================== NAVIGASI UTAMA & DASBOR ADMIN ==================== */
 function renderApp() {
   const shell = document.getElementById('app-shell');
   document.getElementById('view-login').classList.add('hidden');
@@ -2276,12 +2264,13 @@ function refreshActiveView() {
   else if (session.role === 'warga') renderWargaPortal();
 }
 
-/* ==================== LOGIKA DASBOR KETUA RT 02 (ADMIN) ==================== */
 function switchAdminTab(tab) {
   adminTab = tab;
   ['iuran', 'surat', 'lapor', 'warga'].forEach(t => {
-    document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
-    document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tab);
+    const btn = document.getElementById('tab-btn-' + t);
+    const panel = document.getElementById('admin-tab-' + t);
+    if (btn) btn.classList.toggle('active', t === tab);
+    if (panel) panel.classList.toggle('hidden', t !== tab);
   });
   renderAdminDashboard();
 }
@@ -2293,7 +2282,8 @@ function changeAdminYear(y) {
 
 function toggleAdminNik() {
   showAdminNik = !showAdminNik;
-  document.getElementById('btn-toggle-nik-admin').textContent = showAdminNik ? 'Sembunyikan NIK/KK' : 'Tampilkan NIK/KK';
+  const btn = document.getElementById('btn-toggle-nik-admin');
+  if (btn) btn.textContent = showAdminNik ? 'Sembunyikan NIK/KK' : 'Tampilkan NIK/KK';
   renderAdminDashboard();
 }
 
@@ -2312,38 +2302,10 @@ function renderAdminDashboard() {
     MONTHS.forEach(m => {
       const mw = yData.wajib[m] || { status: 'belum', nominal: w.tarifWajib, proof: '' };
       const ms = yData.sab[m] || { status: 'belum', nominal: w.tarifSab, proof: '' };
-      if (mw.status === 'dicek') {
-        pendingItems.push({
-          type: 'iuran',
-          warga: w,
-          jenis: 'wajib',
-          labelJenis: 'Iuran Wajib',
-          bulan: m,
-          year: adminYear,
-          nominal: mw.nominal,
-          proof: mw.proof || ''
-        });
-      }
-      if (ms.status === 'dicek') {
-        pendingItems.push({
-          type: 'iuran',
-          warga: w,
-          jenis: 'sab',
-          labelJenis: 'Sedekah Air Bersih',
-          bulan: m,
-          year: adminYear,
-          nominal: ms.nominal,
-          proof: ms.proof || ''
-        });
-      }
-      if (mw.status === 'lunas') {
-        verifiedCount++;
-        totalDanaYear += Number(mw.nominal || 0);
-      }
-      if (ms.status === 'lunas') {
-        verifiedCount++;
-        totalDanaYear += Number(ms.nominal || 0);
-      }
+      if (mw.status === 'dicek') pendingItems.push({ type: 'iuran', warga: w, jenis: 'wajib', labelJenis: 'Iuran Wajib', bulan: m, year: adminYear, nominal: mw.nominal, proof: mw.proof || '' });
+      if (ms.status === 'dicek') pendingItems.push({ type: 'iuran', warga: w, jenis: 'sab', labelJenis: 'Sedekah Air Bersih', bulan: m, year: adminYear, nominal: ms.nominal, proof: ms.proof || '' });
+      if (mw.status === 'lunas') { verifiedCount++; totalDanaYear += Number(mw.nominal || 0); }
+      if (ms.status === 'lunas') { verifiedCount++; totalDanaYear += Number(ms.nominal || 0); }
     });
   });
 
@@ -2369,54 +2331,17 @@ function renderAdminDashboard() {
   } else {
     qList.innerHTML = pendingItems.map((p, idx) => {
       if (p.type === 'warga') {
-        return `<div class="queue-item">
-          <div class="q-info">
-            <div class="q-title">&#128100; Pendaftaran Warga Baru &bull; ${p.warga.nama}</div>
-            <div class="q-meta">${p.warga.alamat} &bull; NIK: ${p.warga.nik}</div>
-          </div>
-          <div class="q-actions">
-            <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button>
-            <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button>
-          </div>
-        </div>`;
+        return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128100; Pendaftaran Warga Baru &bull; ${p.warga.nama}</div><div class="q-meta">${p.warga.alamat} &bull; NIK: ${p.warga.nik}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>`;
       }
       if (p.type === 'surat') {
         const s = p.item;
-        return `<div class="queue-item">
-          <div class="q-info">
-            <div class="q-title">&#128196; Surat Pengantar &bull; ${s.pemohon} (${s.alamat})</div>
-            <div class="q-meta">NIK: ${s.nik} &bull; KK: ${s.kk}<br>${s.nomor}</div>
-            <div class="q-desc">${s.jenis}</div>
-          </div>
-          <div class="q-actions">
-            <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button>
-            <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button>
-          </div>
-        </div>`;
+        return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128196; Surat Pengantar &bull; ${s.pemohon} (${s.alamat})</div><div class="q-meta">NIK: ${s.nik} &bull; KK: ${s.kk}<br>${s.nomor}</div><div class="q-desc">${s.jenis}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>`;
       }
       if (p.type === 'iuran') {
-        return `<div class="queue-item">
-          <div class="q-info">
-            <div class="q-title">&#128179; ${p.warga.nama} &bull; ${p.labelJenis} (${p.bulan} ${p.year})</div>
-            <div class="q-desc">&#128196; ${formatRupiah(p.nominal)} ${p.proof ? '&bull; <span style="color:#34d399;">Bukti Terlampir</span>' : ''}</div>
-          </div>
-          <div class="q-actions">
-            <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Cek</button>
-            <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button>
-          </div>
-        </div>`;
+        return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128179; ${p.warga.nama} &bull; ${p.labelJenis} (${p.bulan} ${p.year})</div><div class="q-desc">&#128196; ${formatRupiah(p.nominal)}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Cek</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>`;
       }
       const l = p.item;
-      return `<div class="queue-item">
-        <div class="q-info">
-          <div class="q-title">&#128736; Laporan Warga &bull; ${l.pelapor} (${l.alamat})</div>
-          <div class="q-desc">${l.detail}</div>
-        </div>
-        <div class="q-actions">
-          <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button>
-          <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Selesai</button>
-        </div>
-      </div>`;
+      return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128736; Laporan Warga &bull; ${l.pelapor} (${l.alamat})</div><div class="q-desc">${l.detail}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Selesai</button></div></div>`;
     }).join('');
   }
   window._currentPendingItems = pendingItems;
@@ -2437,32 +2362,10 @@ function renderAdminDashboard() {
       const renderGrid = (jenis) => MONTHS.map(m => {
         const st = yObj[jenis][m].status;
         const dotCls = st === 'lunas' ? 'dot-green' : (st === 'dicek' ? 'dot-yellow' : 'dot-red');
-        return `<div class="m-box-dark ${st}" onclick="cycleAdminMonthStatus('${w.id}','${jenis}','${m}')">
-          <span class="dot-s ${dotCls}"></span>
-          <span>${m}</span>
-        </div>`;
+        return `<div class="m-box-dark ${st}" onclick="openAdminMonthPopup('${w.id}','${jenis}','${m}')"><span class="dot-s ${dotCls}"></span><span>${m}</span></div>`;
       }).join('');
 
-      return `<div class="warga-dues-card">
-        <div class="wd-header">
-          <div class="wd-name">${w.nama}</div>
-          <div class="wd-addr">${w.alamat}</div>
-        </div>
-        <div class="tarif-bar">
-          <span class="tarif-text">Tarif: W ${formatRupiah(w.tarifWajib)} &bull; SAB ${formatRupiah(w.tarifSab)}</span>
-          <button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Atur Tarif</button>
-        </div>
-        <div class="dues-sub-row">
-          <span class="dues-sub-title">&#128179; Iuran Wajib Bulanan</span>
-          <span class="dues-sub-total">Lunas: ${formatRupiah(totW)}</span>
-        </div>
-        <div class="month-grid-6">${renderGrid('wajib')}</div>
-        <div class="dues-sub-row">
-          <span class="dues-sub-title">&#128167; Sedekah Air Bersih (SAB)</span>
-          <span class="dues-sub-total">Lunas: ${formatRupiah(totS)}</span>
-        </div>
-        <div class="month-grid-6">${renderGrid('sab')}</div>
-      </div>`;
+      return `<div class="warga-dues-card"><div class="wd-header"><span class="wd-name">${w.nama}</span><span class="wd-addr">${w.alamat}</span></div><div class="tarif-bar"><span class="tarif-text">Tarif: W ${formatRupiah(w.tarifWajib)} | SAB ${formatRupiah(w.tarifSab)}</span><button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Atur</button></div><div class="dues-sub-row"><span class="dues-sub-title">&#128179; Iuran Wajib</span><span class="dues-sub-total">Total: ${formatRupiah(totW)}</span></div><div class="month-grid-6">${renderGrid('wajib')}</div><div class="dues-sub-row" style="margin-top:12px;"><span class="dues-sub-title">&#128167; Sedekah Air Bersih</span><span class="dues-sub-total">Total: ${formatRupiah(totS)}</span></div><div class="month-grid-6">${renderGrid('sab')}</div></div>`;
     }).join('');
   }
 
@@ -2470,59 +2373,21 @@ function renderAdminDashboard() {
   if (state.suratList.length === 0) {
     suratContainer.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada permohonan surat pengantar.</div>`;
   } else {
-    suratContainer.innerHTML = state.suratList.map(s => `<div class="warga-dues-card">
-      <div style="font-size:12.5px;font-weight:800;color:#38bdf8;">${s.nomor}</div>
-      <div style="font-size:14px;font-weight:800;color:#ffffff;margin:2px 0;">${s.pemohon} <span style="font-weight:400;color:#cbd5e1;">(${s.alamat})</span></div>
-      <div class="card-dark-inner" style="margin:8px 0;font-size:12px;line-height:1.5;">
-        NIK (16 Digit): <span style="color:#38bdf8;font-weight:700;">${s.nik}</span><br>
-        No. KK (16 Digit): <span style="color:#34d399;font-weight:700;">${s.kk}</span>
-      </div>
-      <div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">
-        <strong>${s.jenis}</strong> &mdash; ${s.keterangan || 'Keperluan administrasi warga.'}
-      </div>
-      <div class="status-btn-row">
-        <button type="button" class="st-choice ${s.status === 'belum' ? 'active-belum' : ''}" onclick="setSuratStatus('${s.id}','belum')">&#128308; Belum</button>
-        <button type="button" class="st-choice ${s.status === 'dicek' ? 'active-dicek' : ''}" onclick="setSuratStatus('${s.id}','dicek')">&#128993; Dicek</button>
-        <button type="button" class="st-choice ${s.status === 'disetujui' ? 'active-lunas' : ''}" onclick="setSuratStatus('${s.id}','disetujui')">&#128994; Disetujui</button>
-      </div>
-    </div>`).join('');
+    suratContainer.innerHTML = state.suratList.map(s => `<div class="warga-dues-card"><div style="font-size:12.5px;font-weight:800;color:#38bdf8;">${s.nomor}</div><div style="font-size:14px;font-weight:800;color:#ffffff;margin:2px 0;">${s.pemohon} <span style="font-weight:400;color:#cbd5e1;">(${s.alamat})</span></div><div class="card-dark-inner" style="margin:8px 0;font-size:12px;line-height:1.5;">NIK (16 Digit): <span style="color:#38bdf8;font-weight:700;">${s.nik}</span><br>No. KK (16 Digit): <span style="color:#34d399;font-weight:700;">${s.kk}</span></div><div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;"><strong>${s.jenis}</strong> &mdash; ${s.keterangan || 'Keperluan administrasi warga.'}</div><div class="status-btn-row"><button type="button" class="st-choice ${s.status==='belum'?'active-belum':''}" onclick="setSuratStatus('${s.id}','belum')">&#128308; Belum</button><button type="button" class="st-choice ${s.status==='dicek'?'active-dicek':''}" onclick="setSuratStatus('${s.id}','dicek')">&#128993; Dicek</button><button type="button" class="st-choice ${s.status==='disetujui'?'active-lunas':''}" onclick="setSuratStatus('${s.id}','disetujui')">&#128994; Disetujui</button></div></div>`).join('');
   }
 
   const laporContainer = document.getElementById('admin-lapor-list');
   if (state.laporList.length === 0) {
     laporContainer.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada laporan warga.</div>`;
   } else {
-    laporContainer.innerHTML = state.laporList.map(l => `<div class="warga-dues-card">
-      <div style="font-size:12.5px;font-weight:800;color:var(--gold);">${l.kategori}</div>
-      <div style="font-size:13.5px;font-weight:800;color:#ffffff;margin:2px 0;">${l.pelapor} <span style="font-weight:400;color:#cbd5e1;">(${l.alamat})</span></div>
-      <div style="font-size:11.5px;color:#fda4af;margin-bottom:6px;">&#128205; Lokasi: ${l.alamat}</div>
-      <div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">${l.detail}</div>
-      <div class="status-btn-row">
-        <button type="button" class="st-choice ${l.status === 'belum' ? 'active-belum' : ''}" onclick="setLaporStatus('${l.id}','belum')">&#128308; Belum</button>
-        <button type="button" class="st-choice ${l.status === 'dicek' ? 'active-dicek' : ''}" onclick="setLaporStatus('${l.id}','dicek')">&#128993; Dicek</button>
-        <button type="button" class="st-choice ${l.status === 'selesai' ? 'active-lunas' : ''}" onclick="setLaporStatus('${l.id}','selesai')">&#128994; Selesai</button>
-      </div>
-    </div>`).join('');
+    laporContainer.innerHTML = state.laporList.map(l => `<div class="warga-dues-card"><div style="font-size:12.5px;font-weight:800;color:var(--gold);">${l.kategori}</div><div style="font-size:13.5px;font-weight:800;color:#ffffff;margin:2px 0;">${l.pelapor} <span style="font-weight:400;color:#cbd5e1;">(${l.alamat})</span></div><div style="font-size:11.5px;color:#fda4af;margin-bottom:6px;">&#128205; Lokasi: ${l.alamat}</div><div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">${l.detail}</div><div class="status-btn-row"><button type="button" class="st-choice ${l.status==='belum'?'active-belum':''}" onclick="setLaporStatus('${l.id}','belum')">&#128308; Belum</button><button type="button" class="st-choice ${l.status==='dicek'?'active-dicek':''}" onclick="setLaporStatus('${l.id}','dicek')">&#128993; Dicek</button><button type="button" class="st-choice ${l.status==='selesai'?'active-lunas':''}" onclick="setLaporStatus('${l.id}','selesai')">&#128994; Selesai</button></div></div>`).join('');
   }
 
   const wargaContainer = document.getElementById('admin-warga-list');
   if (state.wargaList.length === 0) {
     wargaContainer.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada warga terdaftar.</div>`;
   } else {
-    wargaContainer.innerHTML = state.wargaList.map(w => `<div class="warga-dues-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-      <div style="min-width:0;flex:1;">
-        <div style="font-size:14px;font-weight:800;color:#34d399;">${w.nama} ${w.approved ? '' : '<span style="color:#facc15;font-size:11px;">(Menunggu)</span>'}</div>
-        <div style="font-size:12px;color:#cbd5e1;margin:2px 0;">${w.alamat} &bull; ${w.wa}</div>
-        <div style="font-size:11.5px;color:#94a3b8;word-break:break-all;">NIK: ${showAdminNik ? w.nik : maskDigits(w.nik)}<br>KK: ${showAdminNik ? w.kk : maskDigits(w.kk)}</div>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;">
-        <span style="background:#162444;border:1px solid #2b4170;color:var(--gold);font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;">W ${formatRupiah(w.tarifWajib)}</span>
-        <div style="display:flex;gap:5px;">
-          <button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Edit Tarif</button>
-          <button type="button" class="btn-hapus-warga" onclick="deleteWarga('${w.id}')">Hapus</button>
-        </div>
-      </div>
-    </div>`).join('');
+    wargaContainer.innerHTML = state.wargaList.map(w => `<div class="warga-dues-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div style="font-size:14px;font-weight:800;color:#34d399;">${w.nama} ${w.approved ? '' : '<span style="color:#facc15;font-size:11px;">(Menunggu)</span>'}</div><div style="font-size:12px;color:#cbd5e1;margin:2px 0;">${w.alamat}</div><div style="font-size:11.5px;color:#94a3b8;">NIK: ${showAdminNik ? w.nik : maskDigits(w.nik)} &bull; KK: ${showAdminNik ? w.kk : maskDigits(w.kk)}</div></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;"><span style="background:#162444;border:1px solid #2b4170;color:var(--gold);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:8px;">W ${formatRupiah(w.tarifWajib)}</span><button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Edit Tarif</button></div></div>`).join('');
   }
 }
 
@@ -2539,9 +2404,7 @@ function openQueueDetail(idx) {
     body.innerHTML = `Nomor Surat: <strong style="color:#38bdf8;">${s.nomor}</strong><br>Nama Pemohon: <strong>${s.pemohon} (${s.alamat})</strong><br>NIK (16 Digit KTP): <strong style="color:#38bdf8;">${s.nik}</strong><br>Nomor KK (16 Digit): <strong style="color:#34d399;">${s.kk}</strong><br>Keperluan: <strong>${s.jenis}</strong><br>Keterangan: <strong>${s.keterangan || '-'}</strong>`;
   } else if (p.type === 'iuran') {
     title.textContent = 'Detail Konfirmasi Pembayaran Iuran';
-    const proofHtml = p.proof
-      ? `<div style="margin-top:8px;"><span style="color:#34d399;font-weight:700;">Lampiran Bukti Transfer Warga:</span><img src="${p.proof}" alt="Bukti Transfer" class="proof-preview-img"></div>`
-      : `<div style="margin-top:6px;color:#94a3b8;font-style:italic;">(Konfirmasi tanpa lampiran foto)</div>`;
+    const proofHtml = p.proof ? `<div style="margin-top:8px;"><strong>Bukti Transfer Warga:</strong><br><img src="${p.proof}" class="proof-preview-img" alt="Bukti Transfer"></div>` : `<br>Bukti Transfer: <strong>Konfirmasi via QRIS RT 02</strong>`;
     body.innerHTML = `Nama Warga: <strong>${p.warga.nama} (${p.warga.alamat})</strong><br>Jenis Iuran: <strong>${p.labelJenis}</strong><br>Periode: <strong>${p.bulan} ${p.year}</strong><br>Nominal Tagihan: <strong style="color:#34d399;">${formatRupiah(p.nominal)}</strong>${proofHtml}`;
   } else if (p.type === 'warga') {
     title.textContent = 'Detail Pendaftaran Warga Baru';
@@ -2551,10 +2414,7 @@ function openQueueDetail(idx) {
     body.innerHTML = `Pelapor: <strong>${p.item.pelapor} (${p.item.alamat})</strong><br>Kategori: <strong style="color:var(--gold);">${p.item.kategori}</strong><br>Isi Laporan: <strong>${p.item.detail}</strong>`;
   }
 
-  btn.onclick = () => {
-    approveQueueItem(idx);
-    closeModal('modal-admin-detail');
-  };
+  btn.onclick = () => { approveQueueItem(idx); closeModal('modal-admin-detail'); };
   openModal('modal-admin-detail');
 }
 
@@ -2563,42 +2423,60 @@ function approveQueueItem(idx) {
   if (!p) return;
   if (p.type === 'warga') {
     p.warga.approved = true;
-    showToast(`Akun warga ${p.warga.nama} telah disetujui.`, 'success');
   } else if (p.type === 'surat') {
     p.item.status = 'disetujui';
-    showToast(`Surat pengantar ${p.item.pemohon} disetujui.`, 'success');
   } else if (p.type === 'lapor') {
     p.item.status = 'selesai';
-    showToast(`Laporan dari ${p.item.pelapor} ditandai selesai.`, 'success');
   } else if (p.type === 'iuran') {
     p.warga.iuran[p.year][p.jenis][p.bulan].status = 'lunas';
-    showToast(`Pembayaran ${p.warga.nama} (${p.bulan}) diverifikasi LUNAS.`, 'success');
   }
   saveState();
   renderAdminDashboard();
+  showToast('Item berhasil diverifikasi & disetujui.', 'success');
 }
 
 function openAdminMonthPopup(wargaId, jenis, bulan) {
-  cycleAdminMonthStatus(wargaId, jenis, bulan);
-}
-
-function cycleAdminMonthStatus(wargaId, jenis, bulan) {
   const w = state.wargaList.find(x => x.id === wargaId);
   if (!w) return;
   const cell = w.iuran[adminYear][jenis][bulan];
-  const nextMap = { belum: 'dicek', dicek: 'lunas', lunas: 'belum' };
-  const labelMap = { belum: 'Belum 🔴', dicek: 'Dicek 🟡', lunas: 'Lunas 🟢' };
-  const nextStatus = nextMap[cell.status] || 'belum';
-  const defaultNominal = jenis === 'wajib' ? w.tarifWajib : w.tarifSab;
+  activeMonthPopup = { wargaId, jenis, bulan, status: cell.status };
 
-  w.iuran[adminYear][jenis][bulan] = {
-    status: nextStatus,
-    nominal: Number(cell.nominal || defaultNominal || 0),
-    proof: cell.proof || ''
+  document.getElementById('adm-month-title').textContent = `${jenis === 'wajib' ? 'Iuran Wajib' : 'Sedekah Air Bersih'} • ${bulan} ${adminYear}`;
+  document.getElementById('adm-month-sub').innerHTML = `Warga: <strong style="color:#34d399;">${w.nama}</strong> (${w.alamat})`;
+  document.getElementById('adm-month-nominal').value = cell.nominal || (jenis === 'wajib' ? w.tarifWajib : w.tarifSab);
+  const proofBox = document.getElementById('adm-month-proof-box');
+  if (cell.proof) {
+    proofBox.innerHTML = `<div style="font-size:11.5px;color:#cbd5e1;margin-bottom:4px;">Lampiran Bukti Transfer:</div><img src="${cell.proof}" class="proof-preview-img" alt="Bukti Transfer">`;
+  } else {
+    proofBox.innerHTML = '';
+  }
+  selectMonthStatusChoice(cell.status);
+  openModal('modal-admin-month');
+}
+
+function selectMonthStatusChoice(st) {
+  if (!activeMonthPopup) return;
+  activeMonthPopup.status = st;
+  document.getElementById('choice-belum').className = 'st-choice' + (st === 'belum' ? ' active-belum' : '');
+  document.getElementById('choice-dicek').className = 'st-choice' + (st === 'dicek' ? ' active-dicek' : '');
+  document.getElementById('choice-lunas').className = 'st-choice' + (st === 'lunas' ? ' active-lunas' : '');
+}
+
+function saveAdminMonthPopup() {
+  if (!activeMonthPopup) return;
+  const w = state.wargaList.find(x => x.id === activeMonthPopup.wargaId);
+  if (!w) return;
+  const nom = Number(document.getElementById('adm-month-nominal').value || 0);
+  const prevProof = w.iuran[adminYear][activeMonthPopup.jenis][activeMonthPopup.bulan].proof || '';
+  w.iuran[adminYear][activeMonthPopup.jenis][activeMonthPopup.bulan] = {
+    status: activeMonthPopup.status,
+    nominal: nom,
+    proof: prevProof
   };
   saveState();
-  showToast(`${w.nama} (${bulan} ${adminYear}): ${labelMap[nextStatus]}`, nextStatus === 'lunas' ? 'success' : 'info');
+  closeModal('modal-admin-month');
   renderAdminDashboard();
+  showToast('Status & nominal iuran diperbarui.', 'success');
 }
 
 function openTarifModal(wargaId) {
@@ -2624,56 +2502,34 @@ function saveWargaTarif() {
   });
   saveState();
   closeModal('modal-admin-tarif');
-  showToast(`Tarif bulanan ${w.nama} berhasil diperbarui.`, 'success');
   renderAdminDashboard();
-}
-
-function deleteWarga(wargaId) {
-  const idx = state.wargaList.findIndex(w => w.id === wargaId);
-  if (idx === -1) return;
-  const nama = state.wargaList[idx].nama;
-  state.wargaList.splice(idx, 1);
-  saveState();
-  showToast(`Data warga ${nama} dihapus.`, 'info');
-  renderAdminDashboard();
+  showToast('Tarif iuran warga berhasil disimpan.', 'success');
 }
 
 function setSuratStatus(id, status) {
   const s = state.suratList.find(x => x.id === id);
-  if (s) {
-    s.status = status;
-    saveState();
-    showToast(`Status surat ${s.pemohon} diubah ke ${status.toUpperCase()}.`, 'success');
-    renderAdminDashboard();
-  }
+  if (s) { s.status = status; saveState(); renderAdminDashboard(); }
 }
 
 function setLaporStatus(id, status) {
   const l = state.laporList.find(x => x.id === id);
-  if (l) {
-    l.status = status;
-    saveState();
-    showToast(`Status laporan ${l.pelapor} diubah ke ${status.toUpperCase()}.`, 'success');
-    renderAdminDashboard();
-  }
+  if (l) { l.status = status; saveState(); renderAdminDashboard(); }
 }
 
-/* ==================== LOGIKA PORTAL WARGA ==================== */
+/* ==================== PORTAL WARGA ==================== */
 function changeWargaYear(y) {
   wargaYear = y;
   renderWargaPortal();
 }
 
 function scrollToWargaDues() {
-  document.getElementById('warga-dues-section').scrollIntoView({ behavior: 'smooth' });
+  const el = document.getElementById('warga-dues-section');
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
 }
 
 function renderWargaPortal() {
   const w = state.wargaList.find(x => x.id === session.id);
-  if (!w) {
-    logout();
-    return;
-  }
+  if (!w) { logout(); return; }
 
   document.getElementById('warga-address-sub').textContent = w.alamat;
   const av = document.getElementById('warga-header-avatar');
@@ -2694,10 +2550,7 @@ function renderWargaPortal() {
     }
     const dotCls = cell.status === 'lunas' ? 'dot-green' : (cell.status === 'dicek' ? 'dot-yellow' : 'dot-red');
     const stLabel = cell.status === 'lunas' ? 'Lunas' : (cell.status === 'dicek' ? 'Dicek' : 'Belum');
-    return `<div class="m-box-light ${cell.status}" onclick="openWargaPayModal('${jenis}','${m}')">
-      <div class="m-name-l"><span class="dot-s ${dotCls}"></span> ${m}</div>
-      <div class="m-stat-l">${stLabel}</div>
-    </div>`;
+    return `<div class="m-box-light ${cell.status}" onclick="openWargaPayModal('${jenis}','${m}')"><div class="m-name-l"><span class="dot-s ${dotCls}"></span> ${m}</div><div class="m-stat-l">${stLabel}</div></div>`;
   }).join('');
 
   document.getElementById('warga-grid-wajib').innerHTML = renderLightGrid('wajib');
@@ -2709,47 +2562,19 @@ function renderWargaPortal() {
   state.suratList.filter(s => s.wargaId === w.id).forEach(s => {
     const bCls = s.status === 'disetujui' ? 'hb-green' : (s.status === 'dicek' ? 'hb-yellow' : 'hb-red');
     const bTxt = s.status === 'disetujui' ? '● Disetujui' : (s.status === 'dicek' ? '● Dicek' : '● Belum');
-    hist.push(`<div class="history-item">
-      <div class="hist-text"><strong>${s.nomor} &bull; ${s.pemohon}</strong><br>(${s.jenis})</div>
-      <span class="hist-badge ${bCls}">${bTxt}</span>
-    </div>`);
+    hist.push(`<div class="history-item"><div class="hist-text"><strong>${s.nomor} &bull; ${s.pemohon}</strong><br>(${s.jenis})</div><span class="hist-badge ${bCls}">${bTxt}</span></div>`);
   });
   state.laporList.filter(l => l.wargaId === w.id).forEach(l => {
     const bCls = l.status === 'selesai' ? 'hb-green' : (l.status === 'dicek' ? 'hb-yellow' : 'hb-red');
     const bTxt = l.status === 'selesai' ? '● Selesai' : (l.status === 'dicek' ? '● Dicek' : '● Belum');
-    hist.push(`<div class="history-item">
-      <div class="hist-text">&#128736; <strong>${l.kategori}:</strong> ${l.detail}</div>
-      <span class="hist-badge ${bCls}">${bTxt}</span>
-    </div>`);
+    hist.push(`<div class="history-item"><div class="hist-text">&#128736; <strong>${l.kategori}:</strong> ${l.detail}</div><span class="hist-badge ${bCls}">${bTxt}</span></div>`);
   });
 
   const histEl = document.getElementById('warga-history-list');
   histEl.innerHTML = hist.length ? hist.join('') : `<div style="font-size:12px;color:#94a3b8;">Belum ada riwayat pengajuan surat atau laporan.</div>`;
 }
 
-function openWargaPayModal(jenis, bulan) {
-  const w = state.wargaList.find(x => x.id === session.id);
-  if (!w) return;
-  const cell = w.iuran[wargaYear][jenis][bulan];
-  if (cell.status === 'lunas') {
-    showToast(`Pembayaran ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} bulan ${bulan} ${wargaYear} sudah LUNAS (${formatRupiah(cell.nominal)}).`, 'success');
-    return;
-  }
-  if (cell.status === 'dicek') {
-    showToast(`Pembayaran bulan ${bulan} ${wargaYear} sedang menunggu verifikasi Ketua RT 02.`, 'info');
-    return;
-  }
-  activePayContext = { jenis, bulan };
-  pendingProofDataUrl = '';
-  const nom = jenis === 'wajib' ? w.tarifWajib : w.tarifSab;
-  document.getElementById('pay-modal-title').textContent = `Bayar ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} (${bulan} ${wargaYear})`;
-  document.getElementById('pay-nominal-tag').textContent = `Nominal Tagihan: ${formatRupiah(nom)}`;
-  document.getElementById('pay-proof-input').value = '';
-  document.getElementById('pay-proof-preview-wrap').classList.add('hidden');
-  openModal('modal-warga-pay');
-}
-
-function previewPayProof(ev) {
+function handlePayProofSelect(ev) {
   const file = ev.target.files[0];
   if (!file) return;
   const reader = new FileReader();
@@ -2758,24 +2583,27 @@ function previewPayProof(ev) {
     img.onload = function() {
       const canvas = document.createElement('canvas');
       const maxDim = 480;
-      let w = img.width;
-      let h = img.height;
-      if (w > maxDim || h > maxDim) {
-        if (w > h) {
-          h = Math.round((h * maxDim) / w);
-          w = maxDim;
+      let cw = img.width;
+      let ch = img.height;
+      if (cw > maxDim || ch > maxDim) {
+        if (cw > ch) {
+          ch = Math.round((ch * maxDim) / cw);
+          cw = maxDim;
         } else {
-          w = Math.round((w * maxDim) / h);
-          h = maxDim;
+          cw = Math.round((cw * maxDim) / ch);
+          ch = maxDim;
         }
       }
-      canvas.width = w;
-      canvas.height = h;
-      const ctx = canvas.getContext('2d');
-      ctx.drawImage(img, 0, 0, w, h);
-      pendingProofDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-      document.getElementById('pay-proof-preview-img').src = pendingProofDataUrl;
-      document.getElementById('pay-proof-preview-wrap').classList.remove('hidden');
+      canvas.width = cw;
+      canvas.height = ch;
+      canvas.getContext('2d').drawImage(img, 0, 0, cw, ch);
+      activePayProofData = canvas.toDataURL('image/jpeg', 0.78);
+      const prevImg = document.getElementById('pay-proof-preview-img');
+      const prevWrap = document.getElementById('pay-proof-preview-wrap');
+      if (prevImg && prevWrap) {
+        prevImg.src = activePayProofData;
+        prevWrap.classList.remove('hidden');
+      }
     };
     img.src = e.target.result;
   };
@@ -2790,12 +2618,35 @@ function submitWargaPayment() {
   w.iuran[wargaYear][activePayContext.jenis][activePayContext.bulan] = {
     status: 'dicek',
     nominal: nom,
-    proof: pendingProofDataUrl
+    proof: activePayProofData || ''
   };
   saveState();
   closeModal('modal-warga-pay');
-  showToast(`Konfirmasi pembayaran ${activePayContext.bulan} terkirim ke Ketua RT 02!`, 'success');
   renderWargaPortal();
+  showToast('Konfirmasi pembayaran terkirim ke Ketua RT 02.', 'success');
+}
+
+function openWargaPayModal(jenis, bulan) {
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) return;
+  const cell = w.iuran[wargaYear][jenis][bulan];
+  if (cell.status === 'lunas') {
+    showToast(`Pembayaran ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} bulan ${bulan} ${wargaYear} sudah LUNAS (${formatRupiah(cell.nominal)}).`, 'success');
+    return;
+  }
+  if (cell.status === 'dicek') {
+    showToast(`Konfirmasi bulan ${bulan} ${wargaYear} sedang menunggu verifikasi Ketua RT 02.`, 'info');
+    return;
+  }
+  activePayContext = { jenis, bulan };
+  activePayProofData = '';
+  const nom = jenis === 'wajib' ? w.tarifWajib : w.tarifSab;
+  document.getElementById('pay-modal-title').textContent = `Bayar ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} (${bulan} ${wargaYear})`;
+  document.getElementById('pay-nominal-tag').textContent = `Tagihan: ${formatRupiah(nom)}`;
+  document.getElementById('pay-proof-input').value = '';
+  document.getElementById('pay-proof-preview-wrap').classList.add('hidden');
+  renderQrisDisplays();
+  openModal('modal-warga-pay');
 }
 
 function submitWargaSurat() {
@@ -2821,8 +2672,8 @@ function submitWargaSurat() {
   saveState();
   document.getElementById('surat-ket').value = '';
   closeModal('modal-warga-surat');
-  showToast('Pengajuan surat pengantar terkirim ke Ketua RT 02.', 'success');
   renderWargaPortal();
+  showToast('Pengajuan surat pengantar terkirim ke Ketua RT 02.', 'success');
 }
 
 function submitWargaLapor() {
@@ -2847,17 +2698,15 @@ function submitWargaLapor() {
   saveState();
   document.getElementById('lapor-detail').value = '';
   closeModal('modal-warga-lapor');
-  showToast('Laporan warga terkirim ke Ketua RT 02.', 'success');
   renderWargaPortal();
+  showToast('Laporan warga berhasil dikirim ke Ketua RT 02.', 'success');
 }
 
-/* ==================== PROFIL & EDITOR FOTO ZOOM SEDERHANA ==================== */
 function openWargaProfileModal() {
   const w = state.wargaList.find(x => x.id === session.id);
   if (!w) return;
   showProfileNik = false;
-  document.getElementById('photo-crop-editor').classList.add('hidden');
-  document.getElementById('btn-toggle-prof-nik').textContent = 'Tampilkan';
+  cancelPhotoCropEditor();
   document.getElementById('prof-nama').textContent = w.nama;
   document.getElementById('prof-alamat').textContent = `${w.alamat}, RT 02 / RW 07`;
   document.getElementById('prof-nik').textContent = maskDigits(w.nik);
@@ -2865,6 +2714,8 @@ function openWargaProfileModal() {
   document.getElementById('prof-wa').textContent = w.wa;
   document.getElementById('prof-email').textContent = w.email;
   document.getElementById('prof-tarif').textContent = `Wajib ${formatRupiah(w.tarifWajib)} • SAB ${formatRupiah(w.tarifSab)}`;
+  const btnNik = document.getElementById('btn-toggle-prof-nik');
+  if (btnNik) btnNik.textContent = 'Tampilkan';
   const av = document.getElementById('prof-modal-avatar');
   if (w.photo) av.innerHTML = `<img src="${w.photo}" alt="Foto">`;
   else av.textContent = w.nama.charAt(0).toUpperCase();
@@ -2875,10 +2726,19 @@ function toggleProfileNik() {
   const w = state.wargaList.find(x => x.id === session.id);
   if (!w) return;
   showProfileNik = !showProfileNik;
-  document.getElementById('btn-toggle-prof-nik').textContent = showProfileNik ? 'Sembunyikan' : 'Tampilkan';
   document.getElementById('prof-nik').textContent = showProfileNik ? w.nik : maskDigits(w.nik);
   document.getElementById('prof-kk').textContent = showProfileNik ? w.kk : maskDigits(w.kk);
+  const btnNik = document.getElementById('btn-toggle-prof-nik');
+  if (btnNik) btnNik.textContent = showProfileNik ? 'Sembunyikan' : 'Tampilkan';
 }
+
+/* ==================== EDITOR FOTO PROFIL (GESER & ZOOM) ==================== */
+let cropSourceImage = null;
+let cropPanX = 0;
+let cropPanY = 0;
+let isCropDragging = false;
+let cropDragStartX = 0;
+let cropDragStartY = 0;
 
 function openPhotoCropEditor(ev) {
   const file = ev.target.files[0];
@@ -2888,98 +2748,44 @@ function openPhotoCropEditor(ev) {
     const img = new Image();
     img.onload = function() {
       cropSourceImage = img;
-      cropOffsetX = 0;
-      cropOffsetY = 0;
-      document.getElementById('crop-zoom').value = '1.2';
+      cropPanX = 0;
+      cropPanY = 0;
+      document.getElementById('crop-zoom').value = 1.2;
       document.getElementById('photo-crop-editor').classList.remove('hidden');
       renderCropPreview();
     };
     img.src = e.target.result;
   };
   reader.readAsDataURL(file);
-  ev.target.value = '';
 }
 
 function renderCropPreview() {
   if (!cropSourceImage) return;
   const canvas = document.getElementById('crop-preview-canvas');
+  if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const size = canvas.width;
-  const zoom = parseFloat(document.getElementById('crop-zoom').value || '1');
+  const zoom = Number(document.getElementById('crop-zoom').value || 1.2);
 
   ctx.clearRect(0, 0, size, size);
-  ctx.fillStyle = '#0f172a';
-  ctx.fillRect(0, 0, size, size);
-
   const baseScale = Math.max(size / cropSourceImage.width, size / cropSourceImage.height);
   const drawW = cropSourceImage.width * baseScale * zoom;
   const drawH = cropSourceImage.height * baseScale * zoom;
+  const dx = (size - drawW) / 2 + cropPanX;
+  const dy = (size - drawH) / 2 + cropPanY;
 
-  const maxPanX = Math.max(24, (drawW - size) / 2);
-  const maxPanY = Math.max(24, (drawH - size) / 2);
-  cropOffsetX = Math.max(-maxPanX, Math.min(maxPanX, cropOffsetX));
-  cropOffsetY = Math.max(-maxPanY, Math.min(maxPanY, cropOffsetY));
-
-  const drawX = (size - drawW) / 2 + cropOffsetX;
-  const drawY = (size - drawH) / 2 + cropOffsetY;
-
-  ctx.drawImage(cropSourceImage, drawX, drawY, drawW, drawH);
-}
-
-function initCropDragHandlers() {
-  const ring = document.getElementById('crop-preview-ring');
-  if (!ring) return;
-
-  const getPoint = (ev) => {
-    if (ev.touches && ev.touches.length > 0) {
-      return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
-    }
-    return { x: ev.clientX, y: ev.clientY };
-  };
-
-  const onStart = (ev) => {
-    if (!cropSourceImage) return;
-    isDraggingCrop = true;
-    const pt = getPoint(ev);
-    dragStartX = pt.x;
-    dragStartY = pt.y;
-  };
-
-  const onMove = (ev) => {
-    if (!isDraggingCrop || !cropSourceImage) return;
-    if (ev.cancelable) ev.preventDefault();
-    const pt = getPoint(ev);
-    const scaleFactor = 160 / ring.clientWidth;
-    cropOffsetX += (pt.x - dragStartX) * scaleFactor;
-    cropOffsetY += (pt.y - dragStartY) * scaleFactor;
-    dragStartX = pt.x;
-    dragStartY = pt.y;
-    renderCropPreview();
-  };
-
-  const onEnd = () => {
-    isDraggingCrop = false;
-  };
-
-  ring.addEventListener('mousedown', onStart);
-  window.addEventListener('mousemove', onMove);
-  window.addEventListener('mouseup', onEnd);
-
-  ring.addEventListener('touchstart', onStart, { passive: true });
-  ring.addEventListener('touchmove', onMove, { passive: false });
-  ring.addEventListener('touchend', onEnd);
-  ring.addEventListener('touchcancel', onEnd);
+  ctx.drawImage(cropSourceImage, dx, dy, drawW, drawH);
 }
 
 function cancelPhotoCropEditor() {
   cropSourceImage = null;
-  cropOffsetX = 0;
-  cropOffsetY = 0;
-  document.getElementById('photo-crop-editor').classList.add('hidden');
+  const ed = document.getElementById('photo-crop-editor');
+  if (ed) ed.classList.add('hidden');
 }
 
 function saveCroppedProfilePhoto() {
   const canvas = document.getElementById('crop-preview-canvas');
+  if (!canvas || !cropSourceImage) return;
   const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
   const w = state.wargaList.find(x => x.id === session.id);
   if (w) {
@@ -2988,13 +2794,53 @@ function saveCroppedProfilePhoto() {
     cancelPhotoCropEditor();
     openWargaProfileModal();
     renderWargaPortal();
-    showToast('Foto profil warga berhasil disimpan!', 'success');
+    showToast('Foto profil berhasil diperbarui.', 'success');
   }
 }
 
-/* ==================== INISIALISASI APLIKASI ==================== */
-initCropDragHandlers();
+(function bindCropDragEvents() {
+  const ring = document.getElementById('crop-preview-ring');
+  if (!ring) return;
+
+  const getPoint = (e) => {
+    if (e.touches && e.touches.length > 0) {
+      return { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }
+    return { x: e.clientX, y: e.clientY };
+  };
+
+  const onDown = (e) => {
+    if (!cropSourceImage) return;
+    isCropDragging = true;
+    const pt = getPoint(e);
+    cropDragStartX = pt.x - cropPanX;
+    cropDragStartY = pt.y - cropPanY;
+  };
+
+  const onMove = (e) => {
+    if (!isCropDragging || !cropSourceImage) return;
+    e.preventDefault();
+    const pt = getPoint(e);
+    cropPanX = pt.x - cropDragStartX;
+    cropPanY = pt.y - cropDragStartY;
+    renderCropPreview();
+  };
+
+  const onUp = () => {
+    isCropDragging = false;
+  };
+
+  ring.addEventListener('mousedown', onDown);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onUp);
+  ring.addEventListener('touchstart', onDown, { passive: true });
+  ring.addEventListener('touchmove', onMove, { passive: false });
+  ring.addEventListener('touchend', onUp);
+})();
+
+/* ==================== JALANKAN APLIKASI ==================== */
 initFirebase();
+renderQrisDisplays();
 renderApp();
 </script>
 </body>
