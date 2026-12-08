@@ -2338,10 +2338,12 @@ function renderAdminDashboard() {
         return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128196; Surat Pengantar &bull; ${s.pemohon} (${s.alamat})</div><div class="q-meta">NIK: ${s.nik} &bull; KK: ${s.kk}<br>${s.nomor}</div><div class="q-desc">${s.jenis}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>`;
       }
       if (p.type === 'iuran') {
-        return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128179; ${p.warga.nama} &bull; ${p.labelJenis} (${p.bulan} ${p.year})</div><div class="q-desc">&#128196; ${formatRupiah(p.nominal)}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Cek</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>`;
+        return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128179; ${p.labelJenis} &bull; ${p.warga.nama} (${p.warga.alamat})</div><div class="q-meta">${p.bulan} ${p.year} &bull; ${formatRupiah(p.nominal)}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>`;
       }
-      const l = p.item;
-      return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128736; Laporan Warga &bull; ${l.pelapor} (${l.alamat})</div><div class="q-desc">${l.detail}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Selesai</button></div></div>`;
+      if (p.type === 'lapor') {
+        return `<div class="queue-item"><div class="q-info"><div class="q-title">&#128736; ${p.item.kategori} &bull; ${p.item.pelapor} (${p.item.alamat})</div><div class="q-desc">${p.item.detail}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>`;
+      }
+      return '';
     }).join('');
   }
   window._currentPendingItems = pendingItems;
@@ -2362,7 +2364,7 @@ function renderAdminDashboard() {
       const renderGrid = (jenis) => MONTHS.map(m => {
         const st = yObj[jenis][m].status;
         const dotCls = st === 'lunas' ? 'dot-green' : (st === 'dicek' ? 'dot-yellow' : 'dot-red');
-        return `<div class="m-box-dark ${st}" onclick="openAdminMonthPopup('${w.id}','${jenis}','${m}')"><span class="dot-s ${dotCls}"></span><span>${m}</span></div>`;
+        return `<div class="m-box-dark ${st}" onclick="cycleAdminMonthStatus('${w.id}','${jenis}','${m}')"><span class="dot-s ${dotCls}"></span><span>${m}</span></div>`;
       }).join('');
 
       return `<div class="warga-dues-card"><div class="wd-header"><span class="wd-name">${w.nama}</span><span class="wd-addr">${w.alamat}</span></div><div class="tarif-bar"><span class="tarif-text">Tarif: W ${formatRupiah(w.tarifWajib)} | SAB ${formatRupiah(w.tarifSab)}</span><button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Atur</button></div><div class="dues-sub-row"><span class="dues-sub-title">&#128179; Iuran Wajib</span><span class="dues-sub-total">Total: ${formatRupiah(totW)}</span></div><div class="month-grid-6">${renderGrid('wajib')}</div><div class="dues-sub-row" style="margin-top:12px;"><span class="dues-sub-title">&#128167; Sedekah Air Bersih</span><span class="dues-sub-total">Total: ${formatRupiah(totS)}</span></div><div class="month-grid-6">${renderGrid('sab')}</div></div>`;
@@ -2435,23 +2437,39 @@ function approveQueueItem(idx) {
   showToast('Item berhasil diverifikasi & disetujui.', 'success');
 }
 
-function openAdminMonthPopup(wargaId, jenis, bulan) {
+/* ==================== UBAH STATUS BULAN LANGSUNG 1-KLIK (TANPA POP-UP) ==================== */
+function cycleAdminMonthStatus(wargaId, jenis, bulan) {
   const w = state.wargaList.find(x => x.id === wargaId);
   if (!w) return;
-  const cell = w.iuran[adminYear][jenis][bulan];
-  activeMonthPopup = { wargaId, jenis, bulan, status: cell.status };
+  if (!w.iuran) w.iuran = buatIuranKosong();
+  if (!w.iuran[adminYear]) w.iuran[adminYear] = { wajib: {}, sab: {} };
 
-  document.getElementById('adm-month-title').textContent = `${jenis === 'wajib' ? 'Iuran Wajib' : 'Sedekah Air Bersih'} • ${bulan} ${adminYear}`;
-  document.getElementById('adm-month-sub').innerHTML = `Warga: <strong style="color:#34d399;">${w.nama}</strong> (${w.alamat})`;
-  document.getElementById('adm-month-nominal').value = cell.nominal || (jenis === 'wajib' ? w.tarifWajib : w.tarifSab);
-  const proofBox = document.getElementById('adm-month-proof-box');
-  if (cell.proof) {
-    proofBox.innerHTML = `<div style="font-size:11.5px;color:#cbd5e1;margin-bottom:4px;">Lampiran Bukti Transfer:</div><img src="${cell.proof}" class="proof-preview-img" alt="Bukti Transfer">`;
-  } else {
-    proofBox.innerHTML = '';
-  }
-  selectMonthStatusChoice(cell.status);
-  openModal('modal-admin-month');
+  const currentCell = w.iuran[adminYear][jenis][bulan] || {
+    status: 'belum',
+    nominal: jenis === 'wajib' ? w.tarifWajib : w.tarifSab,
+    proof: ''
+  };
+
+  // Urutan klik langsung: belum -> dicek -> lunas -> belum
+  const nextStatus = currentCell.status === 'belum'
+    ? 'dicek'
+    : (currentCell.status === 'dicek' ? 'lunas' : 'belum');
+
+  const defaultTarif = jenis === 'wajib' ? Number(w.tarifWajib || 50000) : Number(w.tarifSab || 25000);
+  const nominal = Number(currentCell.nominal) > 0 ? Number(currentCell.nominal) : defaultTarif;
+
+  w.iuran[adminYear][jenis][bulan] = {
+    status: nextStatus,
+    nominal: nominal,
+    proof: currentCell.proof || ''
+  };
+
+  saveState();
+  renderAdminDashboard();
+}
+
+function openAdminMonthPopup(wargaId, jenis, bulan) {
+  cycleAdminMonthStatus(wargaId, jenis, bulan);
 }
 
 function selectMonthStatusChoice(st) {
