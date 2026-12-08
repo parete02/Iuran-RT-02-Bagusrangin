@@ -709,7 +709,9 @@ let isFirebaseReady = false;
 const pill = document.getElementById('firebase-status-pill');
 try {
 if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('ISI_')) {
+if (!firebase.apps.length) {
 firebase.initializeApp(firebaseConfig);
+}
 dbRef = firebase.database().ref(DB_PATH);
 isFirebaseReady = true;
 if (pill) pill.innerHTML = '<span class="dot-live"></span> Firebase • Online';
@@ -1002,17 +1004,17 @@ qList.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;p
 } else {
 qList.innerHTML = pendingItems.map((p, idx) => {
 if (p.type === 'warga') {
-return <div class="queue-item"> <div class="q-info"> <div class="q-title">&#128100; Pendaftaran Warga Baru &bull; ${p.warga.nama}</div> <div class="q-meta">${p.warga.alamat} &bull; NIK: ${p.warga.nik}</div> </div> <div class="q-actions"> <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button> <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button> </div> </div>;
+return <div class="queue-item"><div class="q-info"><div class="q-title">&#128100; Pendaftaran Warga Baru &bull; ${p.warga.nama}</div><div class="q-meta">${p.warga.alamat} &bull; NIK: ${p.warga.nik}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>;
 }
 if (p.type === 'surat') {
 const s = p.item;
-return <div class="queue-item"> <div class="q-info"> <div class="q-title">&#128196; Surat Pengantar &bull; ${s.pemohon} (${s.alamat})</div> <div class="q-meta">NIK: ${s.nik} &bull;<br>KK: ${s.kk}<br>${s.nomor} &bull;</div> <div class="q-desc">${s.jenis}</div> </div> <div class="q-actions"> <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button> <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button> </div> </div>;
+return <div class="queue-item"><div class="q-info"><div class="q-title">&#128196; Surat Pengantar &bull; ${s.pemohon} (${s.alamat})</div><div class="q-meta">NIK: ${s.nik} &bull;<br>KK: ${s.kk}<br>${s.nomor} &bull;</div><div class="q-desc">${s.jenis}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>;
 }
 if (p.type === 'iuran') {
-return <div class="queue-item"> <div class="q-info"> <div class="q-title">&#128179; ${p.warga.nama} &bull; ${p.labelJenis} (${p.bulan} ${p.year})</div> <div class="q-desc">&#128196; ${formatRupiah(p.nominal)}</div> </div> <div class="q-actions"> <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Cek</button> <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button> </div> </div>;
+return <div class="queue-item"><div class="q-info"><div class="q-title">&#128179; ${p.warga.nama} &bull; ${p.labelJenis} (${p.bulan} ${p.year})</div><div class="q-desc">&#128196; ${formatRupiah(p.nominal)}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Cek</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>;
 }
 const l = p.item;
-return <div class="queue-item"> <div class="q-info"> <div class="q-title">&#128736; Laporan Warga &bull; ${l.pelapor} (${l.alamat})</div> <div class="q-desc">${l.detail}</div> </div> <div class="q-actions"> <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button> <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Selesai</button> </div> </div>;
+return <div class="queue-item"><div class="q-info"><div class="q-title">&#128736; Laporan Warga &bull; ${l.pelapor} (${l.alamat})</div><div class="q-desc">${l.detail}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Selesai</button></div></div>;
 }).join('');
 }
 window._currentPendingItems = pendingItems;
@@ -1032,28 +1034,28 @@ if (yObj.sab[m].status === 'lunas') totS += Number(yObj.sab[m].nominal || 0);
 const renderGrid = (jenis) => MONTHS.map(m => {
 const st = yObj[jenis][m].status;
 const dotCls = st === 'lunas' ? 'dot-green' : (st === 'dicek' ? 'dot-yellow' : 'dot-red');
-return <div class="m-box-dark ${st}" onclick="openAdminMonthPopup('${w.id}','${jenis}','${m}')"> <span class="dot-s ${dotCls}"></span> <span>${m}</span> </div>;
+return <div class="m-box-dark ${st}" onclick="openAdminMonthPopup('${w.id}','${jenis}','${m}')"><span class="dot-s ${dotCls}"></span><span>${m}</span></div>;
 }).join('');
-​return <div class="warga-dues-card"> <div class="wd-header"> <span class="wd-name">${w.nama}</span> <span class="wd-addr">${w.alamat}</span> </div> <div class="tarif-bar"> <span class="tarif-text">Tarif: W ${formatRupiah(w.tarifWajib)} | SAB ${formatRupiah(w.tarifSab)}</span> <button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Atur</button> </div> <div class="dues-sub-row"> <span class="dues-sub-title">&#128179; Iuran Wajib</span> <span class="dues-sub-total">Total: ${formatRupiah(totW)}</span> </div> <div class="month-grid-6">${renderGrid('wajib')}</div> <div class="dues-sub-row" style="margin-top:12px;"> <span class="dues-sub-title">&#128167; Sedekah Air Bersih</span> <span class="dues-sub-total">Total: ${formatRupiah(totS)}</span> </div> <div class="month-grid-6">${renderGrid('sab')}</div> </div>;
+​return <div class="warga-dues-card"><div class="wd-header"><span class="wd-name">${w.nama}</span><span class="wd-addr">${w.alamat}</span></div><div class="tarif-bar"><span class="tarif-text">Tarif: W ${formatRupiah(w.tarifWajib)} | SAB ${formatRupiah(w.tarifSab)}</span><button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Atur</button></div><div class="dues-sub-row"><span class="dues-sub-title">&#128179; Iuran Wajib</span><span class="dues-sub-total">Total: ${formatRupiah(totW)}</span></div><div class="month-grid-6">${renderGrid('wajib')}</div><div class="dues-sub-row" style="margin-top:12px;"><span class="dues-sub-title">&#128167; Sedekah Air Bersih</span><span class="dues-sub-total">Total: ${formatRupiah(totS)}</span></div><div class="month-grid-6">${renderGrid('sab')}</div></div>;
 }).join('');
 }
 ​const suratContainer = document.getElementById('admin-surat-list');
 if (state.suratList.length === 0) {
 suratContainer.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada permohonan surat pengantar.</div>;
 } else {
-suratContainer.innerHTML = state.suratList.map(s => <div class="warga-dues-card"> <div style="font-size:12.5px;font-weight:800;color:#38bdf8;">${s.nomor}</div> <div style="font-size:14px;font-weight:800;color:#ffffff;margin:2px 0;">${s.pemohon} <span style="font-weight:400;color:#cbd5e1;">(${s.alamat})</span></div> <div class="card-dark-inner" style="margin:8px 0;font-size:12px;line-height:1.5;"> NIK (16 Digit): <span style="color:#38bdf8;font-weight:700;">${s.nik}</span><br> No. KK (16 Digit): <span style="color:#34d399;font-weight:700;">${s.kk}</span> </div> <div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;"> <strong>${s.jenis}</strong> &mdash; ${s.keterangan || 'Keperluan administrasi warga.'} </div> <div class="status-btn-row"> <button type="button" class="st-choice ${s.status==='belum'?'active-belum':''}" onclick="setSuratStatus('${s.id}','belum')">&#128308; Belum</button> <button type="button" class="st-choice ${s.status==='dicek'?'active-dicek':''}" onclick="setSuratStatus('${s.id}','dicek')">&#128993; Dicek</button> <button type="button" class="st-choice ${s.status==='disetujui'?'active-lunas':''}" onclick="setSuratStatus('${s.id}','disetujui')">&#128994; Disetujui</button> </div> </div>).join('');
+suratContainer.innerHTML = state.suratList.map(s => <div class="warga-dues-card"><div style="font-size:12.5px;font-weight:800;color:#38bdf8;">${s.nomor}</div><div style="font-size:14px;font-weight:800;color:#ffffff;margin:2px 0;">${s.pemohon} <span style="font-weight:400;color:#cbd5e1;">(${s.alamat})</span></div><div class="card-dark-inner" style="margin:8px 0;font-size:12px;line-height:1.5;">NIK (16 Digit): <span style="color:#38bdf8;font-weight:700;">${s.nik}</span><br>No. KK (16 Digit): <span style="color:#34d399;font-weight:700;">${s.kk}</span></div><div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;"><strong>${s.jenis}</strong> &mdash; ${s.keterangan || 'Keperluan administrasi warga.'}</div><div class="status-btn-row"><button type="button" class="st-choice ${s.status==='belum'?'active-belum':''}" onclick="setSuratStatus('${s.id}','belum')">&#128308; Belum</button><button type="button" class="st-choice ${s.status==='dicek'?'active-dicek':''}" onclick="setSuratStatus('${s.id}','dicek')">&#128993; Dicek</button><button type="button" class="st-choice ${s.status==='disetujui'?'active-lunas':''}" onclick="setSuratStatus('${s.id}','disetujui')">&#128994; Disetujui</button></div></div>).join('');
 }
 ​const laporContainer = document.getElementById('admin-lapor-list');
 if (state.laporList.length === 0) {
 laporContainer.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada laporan warga.</div>;
 } else {
-laporContainer.innerHTML = state.laporList.map(l => <div class="warga-dues-card"> <div style="font-size:12.5px;font-weight:800;color:var(--gold);">${l.kategori}</div> <div style="font-size:13.5px;font-weight:800;color:#ffffff;margin:2px 0;">${l.pelapor} <span style="font-weight:400;color:#cbd5e1;">(${l.alamat})</span></div> <div style="font-size:11.5px;color:#fda4af;margin-bottom:6px;">&#128205; Lokasi: ${l.alamat}</div> <div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">${l.detail}</div> <div class="status-btn-row"> <button type="button" class="st-choice ${l.status==='belum'?'active-belum':''}" onclick="setLaporStatus('${l.id}','belum')">&#128308; Belum</button> <button type="button" class="st-choice ${l.status==='dicek'?'active-dicek':''}" onclick="setLaporStatus('${l.id}','dicek')">&#128993; Dicek</button> <button type="button" class="st-choice ${l.status==='selesai'?'active-lunas':''}" onclick="setLaporStatus('${l.id}','selesai')">&#128994; Selesai</button> </div> </div>).join('');
+laporContainer.innerHTML = state.laporList.map(l => <div class="warga-dues-card"><div style="font-size:12.5px;font-weight:800;color:var(--gold);">${l.kategori}</div><div style="font-size:13.5px;font-weight:800;color:#ffffff;margin:2px 0;">${l.pelapor} <span style="font-weight:400;color:#cbd5e1;">(${l.alamat})</span></div><div style="font-size:11.5px;color:#fda4af;margin-bottom:6px;">&#128205; Lokasi: ${l.alamat}</div><div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">${l.detail}</div><div class="status-btn-row"><button type="button" class="st-choice ${l.status==='belum'?'active-belum':''}" onclick="setLaporStatus('${l.id}','belum')">&#128308; Belum</button><button type="button" class="st-choice ${l.status==='dicek'?'active-dicek':''}" onclick="setLaporStatus('${l.id}','dicek')">&#128993; Dicek</button><button type="button" class="st-choice ${l.status==='selesai'?'active-lunas':''}" onclick="setLaporStatus('${l.id}','selesai')">&#128994; Selesai</button></div></div>).join('');
 }
 ​const wargaContainer = document.getElementById('admin-warga-list');
 if (state.wargaList.length === 0) {
 wargaContainer.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada warga terdaftar.</div>;
 } else {
-wargaContainer.innerHTML = state.wargaList.map(w => <div class="warga-dues-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"> <div> <div style="font-size:14px;font-weight:800;color:#34d399;">${w.nama} ${w.approved ? '' : '<span style="color:#facc15;font-size:11px;">(Menunggu)</span>'}</div> <div style="font-size:12px;color:#cbd5e1;margin:2px 0;">${w.alamat}</div> <div style="font-size:11.5px;color:#94a3b8;">NIK: ${showAdminNik ? w.nik : maskDigits(w.nik)} &bull; KK: ${showAdminNik ? w.kk : maskDigits(w.kk)}</div> </div> <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;"> <span style="background:#162444;border:1px solid #2b4170;color:var(--gold);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:8px;">W ${formatRupiah(w.tarifWajib)}</span> <button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Edit Tarif</button> </div> </div>).join('');
+wargaContainer.innerHTML = state.wargaList.map(w => <div class="warga-dues-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div style="font-size:14px;font-weight:800;color:#34d399;">${w.nama} ${w.approved ? '' : '<span style="color:#facc15;font-size:11px;">(Menunggu)</span>'}</div><div style="font-size:12px;color:#cbd5e1;margin:2px 0;">${w.alamat}</div><div style="font-size:11.5px;color:#94a3b8;">NIK: ${showAdminNik ? w.nik : maskDigits(w.nik)} &bull; KK: ${showAdminNik ? w.kk : maskDigits(w.kk)}</div></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;"><span style="background:#162444;border:1px solid #2b4170;color:var(--gold);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:8px;">W ${formatRupiah(w.tarifWajib)}</span><button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Edit Tarif</button></div></div>).join('');
 }
 }
 ​function openQueueDetail(idx) {
@@ -1065,16 +1067,16 @@ const btn = document.getElementById('detail-modal-approve-btn');
 ​if (p.type === 'surat') {
 const s = p.item;
 title.textContent = 'Detail Permohonan Surat Pengantar';
-body.innerHTML = Nomor Surat: <strong style="color:#38bdf8;">${s.nomor}</strong><br> Nama Pemohon: <strong>${s.pemohon} (${s.alamat})</strong><br> NIK (16 Digit KTP): <strong style="color:#38bdf8;">${s.nik}</strong><br> Nomor KK (16 Digit): <strong style="color:#34d399;">${s.kk}</strong><br> Keperluan: <strong>${s.jenis}</strong><br> Keterangan: <strong>${s.keterangan || '-'}</strong>;
+body.innerHTML = Nomor Surat: <strong style="color:#38bdf8;">${s.nomor}</strong><br>Nama Pemohon: <strong>${s.pemohon} (${s.alamat})</strong><br>NIK (16 Digit KTP): <strong style="color:#38bdf8;">${s.nik}</strong><br>Nomor KK (16 Digit): <strong style="color:#34d399;">${s.kk}</strong><br>Keperluan: <strong>${s.jenis}</strong><br>Keterangan: <strong>${s.keterangan || '-'}</strong>;
 } else if (p.type === 'iuran') {
 title.textContent = 'Detail Konfirmasi Pembayaran Iuran';
-body.innerHTML = Nama Warga: <strong>${p.warga.nama} (${p.warga.alamat})</strong><br> Jenis Iuran: <strong>${p.labelJenis}</strong><br> Periode: <strong>${p.bulan} ${p.year}</strong><br> Nominal Tagihan: <strong style="color:#34d399;">${formatRupiah(p.nominal)}</strong><br> Status Bukti Transfer: <strong>Terlampir via QRIS RT 02</strong>;
+body.innerHTML = Nama Warga: <strong>${p.warga.nama} (${p.warga.alamat})</strong><br>Jenis Iuran: <strong>${p.labelJenis}</strong><br>Periode: <strong>${p.bulan} ${p.year}</strong><br>Nominal Tagihan: <strong style="color:#34d399;">${formatRupiah(p.nominal)}</strong><br>Status Bukti Transfer: <strong>Terlampir via QRIS RT 02</strong>;
 } else if (p.type === 'warga') {
 title.textContent = 'Detail Pendaftaran Warga Baru';
-body.innerHTML = Nama Lengkap: <strong>${p.warga.nama}</strong><br> Alamat: <strong>${p.warga.alamat}</strong><br> NIK (16 Digit): <strong style="color:#38bdf8;">${p.warga.nik}</strong><br> Nomor KK (16 Digit): <strong style="color:#34d399;">${p.warga.kk}</strong><br> WhatsApp: <strong>${p.warga.wa}</strong><br> Email: <strong>${p.warga.email}</strong>;
+body.innerHTML = Nama Lengkap: <strong>${p.warga.nama}</strong><br>Alamat: <strong>${p.warga.alamat}</strong><br>NIK (16 Digit): <strong style="color:#38bdf8;">${p.warga.nik}</strong><br>Nomor KK (16 Digit): <strong style="color:#34d399;">${p.warga.kk}</strong><br>WhatsApp: <strong>${p.warga.wa}</strong><br>Email: <strong>${p.warga.email}</strong>;
 } else if (p.type === 'lapor') {
 title.textContent = 'Detail Aduan & Laporan Warga';
-body.innerHTML = Pelapor: <strong>${p.item.pelapor} (${p.item.alamat})</strong><br> Kategori: <strong style="color:var(--gold);">${p.item.kategori}</strong><br> Isi Laporan: <strong>${p.item.detail}</strong>;
+body.innerHTML = Pelapor: <strong>${p.item.pelapor} (${p.item.alamat})</strong><br>Kategori: <strong style="color:var(--gold);">${p.item.kategori}</strong><br>Isi Laporan: <strong>${p.item.detail}</strong>;
 }
 ​btn.onclick = () => { approveQueueItem(idx); closeModal('modal-admin-detail'); };
 openModal('modal-admin-detail');
@@ -1184,7 +1186,7 @@ else lunasS += Number(cell.nominal || 0);
 }
 const dotCls = cell.status === 'lunas' ? 'dot-green' : (cell.status === 'dicek' ? 'dot-yellow' : 'dot-red');
 const stLabel = cell.status === 'lunas' ? 'Lunas' : (cell.status === 'dicek' ? 'Dicek' : 'Belum');
-return <div class="m-box-light ${cell.status}" onclick="openWargaPayModal('${jenis}','${m}')"> <div class="m-name-l"><span class="dot-s ${dotCls}"></span> ${m}</div> <div class="m-stat-l">${stLabel}</div> </div>;
+return <div class="m-box-light ${cell.status}" onclick="openWargaPayModal('${jenis}','${m}')"><div class="m-name-l"><span class="dot-s ${dotCls}"></span> ${m}</div><div class="m-stat-l">${stLabel}</div></div>;
 }).join('');
 ​document.getElementById('warga-grid-wajib').innerHTML = renderLightGrid('wajib');
 document.getElementById('warga-grid-sab').innerHTML = renderLightGrid('sab');
@@ -1194,12 +1196,12 @@ document.getElementById('warga-sab-lunas-total').textContent = Lunas: ${formatRu
 state.suratList.filter(s => s.wargaId === w.id).forEach(s => {
 const bCls = s.status === 'disetujui' ? 'hb-green' : (s.status === 'dicek' ? 'hb-yellow' : 'hb-red');
 const bTxt = s.status === 'disetujui' ? '● Disetujui' : (s.status === 'dicek' ? '● Dicek' : '● Belum');
-hist.push(<div class="history-item"> <div class="hist-text"><strong>${s.nomor} &bull; ${s.pemohon}</strong><br>(${s.jenis})</div> <span class="hist-badge ${bCls}">${bTxt}</span> </div>);
+hist.push(<div class="history-item"><div class="hist-text"><strong>${s.nomor} &bull; ${s.pemohon}</strong><br>(${s.jenis})</div><span class="hist-badge ${bCls}">${bTxt}</span></div>);
 });
 state.laporList.filter(l => l.wargaId === w.id).forEach(l => {
 const bCls = l.status === 'selesai' ? 'hb-green' : (l.status === 'dicek' ? 'hb-yellow' : 'hb-red');
 const bTxt = l.status === 'selesai' ? '● Selesai' : (l.status === 'dicek' ? '● Dicek' : '● Belum');
-hist.push(<div class="history-item"> <div class="hist-text">&#128736; <strong>${l.kategori}:</strong> ${l.detail}</div> <span class="hist-badge ${bCls}">${bTxt}</span> </div>);
+hist.push(<div class="history-item"><div class="hist-text">&#128736; <strong>${l.kategori}:</strong> ${l.detail}</div><span class="hist-badge ${bCls}">${bTxt}</span></div>);
 });
 ​const histEl = document.getElementById('warga-history-list');
 histEl.innerHTML = hist.length ? hist.join('') : <div style="font-size:12px;color:#94a3b8;">Belum ada riwayat pengajuan surat atau laporan.</div>;
