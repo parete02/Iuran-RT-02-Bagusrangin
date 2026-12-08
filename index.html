@@ -1,759 +1,2013 @@
-​<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Aplikasi Warga RT 02 Bagusrangin</title>
+<title>Simulasi Virtual - Aplikasi Warga RT 02 Bagusrangin</title>
 <style>
-:root {
---bg-navy: #091124;
---card-navy: #111c36;
---card-navy-2: #162444;
---border-navy: #24365e;
---text-light: #f1f5f9;
---text-muted: #94a3b8;
---gold: #facc15;
---gold-dark: #ca8a04;
---green: #10b981;
---green-btn: #22c55e;
---blue-btn: #2563eb;
---red-btn: #ef4444;
---bg-light: #f1f5f9;
---card-white: #ffffff;
---text-dark: #0f172a;
---border-light: #e2e8f0;
-}
-​{ box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
-body { background: #040812; color: var(--text-light); min-height: 100vh; display: flex; justify-content: center; }
-.app-shell { width: 100%; max-width: 460px; min-height: 100vh; background: var(--bg-navy); position: relative; overflow-x: hidden; padding-bottom: 32px; }
-.app-shell.light-mode { background: var(--bg-light); color: var(--text-dark); }
-.hidden { display: none !important; }
-​.container { padding: 14px; }
-.card-dark { background: var(--card-navy); border: 1px solid var(--border-navy); border-radius: 16px; padding: 16px; margin-bottom: 14px; }
-.card-dark-inner { background: #0d162c; border: 1px solid var(--border-navy); border-radius: 12px; padding: 12px; }
-.card-white { background: var(--card-white); border: 1px solid var(--border-light); border-radius: 16px; padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
-​.brand-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
-.brand-left { display: flex; align-items: center; gap: 12px; }
-.emblem-wrap { width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #1e3a8a, #0b132b); border: 2.5px solid #38bdf8; box-shadow: 0 0 0 2px #10b981, 0 4px 12px rgba(0,0,0,0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
-.brand-title { font-size: 19px; font-weight: 800; color: #ffffff; line-height: 1.2; }
-.brand-sub { font-size: 12.5px; font-weight: 700; color: var(--gold); margin-top: 2px; }
-.brand-loc { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
-.status-pill { background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.4); color: #34d399; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 999px; white-space: nowrap; display: flex; align-items: center; gap: 5px; }
-.dot-live { width: 7px; height: 7px; border-radius: 50%; background: #10b981; display: inline-block; }
-​.welcome-title { font-size: 16px; font-weight: 800; color: var(--gold); margin-bottom: 6px; }
-.clock-row { font-size: 12px; color: #cbd5e1; display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
-.purpose-text { font-size: 12.5px; line-height: 1.5; color: #cbd5e1; }
-.purpose-text strong { color: #ffffff; }
-​.form-label { display: block; font-size: 12.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px; }
-.form-label-dark { display: block; font-size: 12.5px; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
-.input-dark { width: 100%; background: #182542; border: 1px solid #2d4270; border-radius: 12px; padding: 12px 14px; color: #ffffff; font-size: 14px; outline: none; }
-.input-dark:focus { border-color: #38bdf8; }
-.input-light { width: 100%; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px 13px; color: #0f172a; font-size: 14px; outline: none; }
-.input-light:focus { border-color: var(--blue-btn); background: #ffffff; }
-.pass-wrap { position: relative; }
-.btn-toggle-pass { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); background: #24365e; border: 1px solid #3b5288; color: #e2e8f0; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
-​.btn-login { width: 100%; border: none; border-radius: 12px; padding: 13px; font-size: 14.5px; font-weight: 800; color: #ffffff; background: linear-gradient(90deg, #2563eb 0%, #65a30d 100%); cursor: pointer; margin-top: 14px; letter-spacing: 0.5px; }
-.auth-sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
-.btn-sub-dark { background: #162444; border: 1px solid #2a3f6e; color: #f1f5f9; border-radius: 12px; padding: 11px 10px; font-size: 12.5px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.privacy-box { margin-top: 14px; background: rgba(250,204,21,0.06); border: 1px solid rgba(250,204,21,0.35); border-radius: 12px; padding: 12px; }
-.privacy-title { font-size: 11.5px; font-weight: 800; color: var(--gold); margin-bottom: 4px; display: flex; align-items: center; gap: 6px; }
-.privacy-desc { font-size: 11.5px; line-height: 1.45; color: #cbd5e1; }
-.alert-box { background: rgba(239,68,68,0.16); border: 1px solid rgba(239,68,68,0.5); color: #fecaca; font-size: 12.5px; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; }
-.alert-success { background: rgba(16,185,129,0.16); border: 1px solid rgba(16,185,129,0.5); color: #a7f3d0; font-size: 12.5px; padding: 10px 12px; border-radius: 10px; margin-bottom: 12px; }
-​.admin-top-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.btn-keluar-dark { background: #1e2d52; border: 1px solid #334a80; color: #f8fafc; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
-.stat-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-.stat-card { background: var(--card-navy); border: 1px solid var(--border-navy); border-radius: 16px; padding: 14px; text-align: center; }
-.stat-label { font-size: 12px; font-weight: 700; color: #e2e8f0; display: flex; align-items: center; justify-content: center; gap: 6px; }
-.stat-num-gold { font-size: 28px; font-weight: 800; color: var(--gold); margin: 6px 0 2px; }
-.stat-num-green { font-size: 28px; font-weight: 800; color: #22c55e; margin: 6px 0 2px; }
-.stat-sub { font-size: 11px; color: var(--text-muted); }
-​.qris-dana-row { display: grid; grid-template-columns: 105px 1fr; gap: 10px; margin-bottom: 14px; }
-.btn-qris-green { background: #10b981; border: none; border-radius: 14px; color: #ffffff; font-size: 14px; font-weight: 800; cursor: pointer; padding: 12px; }
-.dana-box { background: #0d2b26; border: 1px solid #155e4c; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; }
-.dana-label { font-size: 12.5px; color: #a7f3d0; font-weight: 600; }
-.dana-val { font-size: 17px; font-weight: 800; color: #34d399; }
-​.queue-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.queue-title { font-size: 14.5px; font-weight: 800; color: var(--gold); display: flex; align-items: center; gap: 6px; }
-.queue-badge { background: rgba(250,204,21,0.15); border: 1px solid rgba(250,204,21,0.4); color: var(--gold); font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; }
-.queue-item { background: #0d162c; border: 1px solid var(--border-navy); border-radius: 14px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.queue-item:last-child { margin-bottom: 0; }
-.q-info { flex: 1; min-width: 0; }
-.q-title { font-size: 13px; font-weight: 800; color: #ffffff; margin-bottom: 3px; }
-.q-meta { font-size: 11.5px; color: #38bdf8; line-height: 1.35; word-break: break-all; }
-.q-desc { font-size: 12px; color: #cbd5e1; margin-top: 3px; line-height: 1.35; }
-.q-actions { display: flex; gap: 6px; flex-shrink: 0; }
-.btn-lihat { background: #2563eb; border: none; color: #ffffff; font-size: 12px; font-weight: 700; padding: 8px 11px; border-radius: 9px; cursor: pointer; }
-.btn-setujui { background: #65a30d; border: none; color: #ffffff; font-size: 12px; font-weight: 700; padding: 8px 11px; border-radius: 9px; cursor: pointer; }
-​.nav-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.nav-tile-dark { background: var(--card-navy); border: 1.5px solid var(--border-navy); border-radius: 14px; padding: 14px 12px; text-align: left; cursor: pointer; color: #ffffff; }
-.nav-tile-dark.active { border-color: var(--gold); background: #152342; }
-.nav-tile-icon { font-size: 18px; margin-bottom: 8px; display: block; }
-.nav-tile-title { font-size: 13px; font-weight: 800; line-height: 1.3; color: #f8fafc; }
-​.section-head-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-.section-title-white { font-size: 16px; font-weight: 800; color: #ffffff; }
-.year-select-dark { background: #1d2939; border: 1px solid var(--gold-dark); color: var(--gold); font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 10px; outline: none; }
-.helper-caption { font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 12px; }
-​.warga-dues-card { background: #0d162c; border: 1px solid var(--border-navy); border-radius: 14px; padding: 13px; margin-bottom: 12px; }
-.wd-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-.wd-name { font-size: 14.5px; font-weight: 800; color: #34d399; }
-.wd-addr { font-size: 12px; color: #cbd5e1; }
-.tarif-bar { background: #162444; border: 1px solid #263b69; border-radius: 10px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.tarif-text { font-size: 12px; font-weight: 800; color: var(--gold); }
-.btn-atur-tarif { background: #2563eb; border: none; color: #ffffff; font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 7px; cursor: pointer; }
-.dues-sub-row { display: flex; justify-content: space-between; align-items: center; margin: 10px 0 8px; }
-.dues-sub-title { font-size: 12.5px; font-weight: 800; color: #f8fafc; }
-.dues-sub-total { font-size: 12px; font-weight: 800; color: #38bdf8; }
-.month-grid-6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; }
-.m-box-dark { border-radius: 8px; padding: 7px 2px; text-align: center; font-size: 10.5px; font-weight: 700; cursor: pointer; border: 1px solid transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-.m-box-dark.belum { background: rgba(239,68,68,0.14); border-color: rgba(239,68,68,0.45); color: #fca5a5; }
-.m-box-dark.dicek { background: rgba(250,204,21,0.16); border-color: rgba(250,204,21,0.65); color: #fde047; }
-.m-box-dark.lunas { background: rgba(16,185,129,0.16); border-color: rgba(16,185,129,0.55); color: #6ee7b7; }
-.dot-s { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
-.dot-red { background: #ef4444; }
-.dot-yellow { background: #facc15; }
-.dot-green { background: #22c55e; }
-​.status-btn-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-.st-choice { background: #14203d; border: 1px solid #2a3e6c; color: #cbd5e1; border-radius: 10px; padding: 9px 6px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
-.st-choice.active-belum { background: rgba(239,68,68,0.22); border-color: #ef4444; color: #fecaca; }
-.st-choice.active-dicek { background: rgba(250,204,21,0.22); border-color: #eab308; color: #fef08a; }
-.st-choice.active-lunas { background: rgba(16,185,129,0.22); border-color: #10b981; color: #a7f3d0; }
-​.warga-header-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.avatar-circle { width: 46px; height: 46px; border-radius: 50%; background: #164e63; color: #ffffff; font-size: 18px; font-weight: 800; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 2px solid #cbd5e1; }
-.avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-.btn-keluar-red { background: #e11d48; border: none; color: #ffffff; font-size: 12.5px; font-weight: 700; padding: 8px 14px; border-radius: 10px; cursor: pointer; }
-.info-banner-blue { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-.info-banner-yellow { background: #fefce8; border: 1px solid #fef08a; border-radius: 12px; padding: 12px; margin-bottom: 10px; }
-.info-banner-green { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 12px; }
-.ib-title-blue { font-size: 12.5px; font-weight: 800; color: #1d4ed8; margin-bottom: 4px; }
-.ib-title-yellow { font-size: 12.5px; font-weight: 800; color: #a16207; margin-bottom: 4px; }
-.ib-title-green { font-size: 12.5px; font-weight: 800; color: #15803d; margin-bottom: 4px; }
-.ib-body { font-size: 12px; line-height: 1.45; color: #334155; }
-​.warga-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-.warga-tile { background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 14px 12px; text-align: left; cursor: pointer; }
-.warga-tile.active { border-color: #3b82f6; background: #f8fafc; }
-.wt-title { font-size: 13px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.25; }
-.wt-sub { font-size: 11px; color: #64748b; margin-top: 3px; line-height: 1.3; }
-​.year-pill-yellow { background: #fef9c3; border: 1px solid #fde047; color: #a16207; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 10px; outline: none; }
-.warga-dues-box { border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; margin-bottom: 12px; }
-.month-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.m-box-light { border-radius: 11px; padding: 10px 6px; text-align: center; cursor: pointer; border: 1px solid transparent; }
-.m-box-light.lunas { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-.m-box-light.dicek { background: #fefce8; border-color: #fde047; color: #854d0e; }
-.m-box-light.belum { background: #fef2f2; border-color: #fecaca; color: #991b1b; }
-.m-name-l { font-size: 12.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 5px; }
-.m-stat-l { font-size: 11px; font-weight: 700; margin-top: 3px; }
-​.history-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 10px 12px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.hist-text { font-size: 12px; color: #1e293b; font-weight: 600; line-height: 1.35; }
-.hist-badge { font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
-.hb-red { background: #fee2e2; color: #b91c1c; }
-.hb-yellow { background: #fef9c3; color: #a16207; }
-.hb-green { background: #dcfce7; color: #15803d; }
-​.modal-backdrop { position: fixed; inset: 0; background: rgba(2,6,23,0.78); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 16px; }
-.modal-card-light { background: #ffffff; color: #0f172a; width: 100%; max-width: 410px; border-radius: 18px; padding: 18px; max-height: 90vh; overflow-y: auto; box-shadow: 0 20px 40px rgba(0,0,0,0.45); }
-.modal-card-dark { background: #111c36; color: #f8fafc; border: 1px solid #2b4170; width: 100%; max-width: 410px; border-radius: 18px; padding: 18px; max-height: 90vh; overflow-y: auto; }
-.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.modal-title-dark { font-size: 15.5px; font-weight: 800; color: #0f172a; }
-.modal-title-gold { font-size: 15.5px; font-weight: 800; color: var(--gold); }
-.btn-close-x { background: transparent; border: none; font-size: 20px; color: #64748b; cursor: pointer; padding: 2px 6px; }
-.profile-field-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 12px; margin-bottom: 9px; }
-.pf-label { font-size: 11px; color: #64748b; margin-bottom: 2px; }
-.pf-val { font-size: 13.5px; font-weight: 800; color: #0f172a; }
-.btn-primary-blue { width: 100%; background: #2563eb; border: none; color: #ffffff; font-size: 13.5px; font-weight: 800; padding: 12px; border-radius: 12px; cursor: pointer; margin-top: 10px; }
-.btn-primary-orange { width: 100%; background: #d97706; border: none; color: #ffffff; font-size: 13.5px; font-weight: 800; padding: 12px; border-radius: 12px; cursor: pointer; margin-top: 10px; }
-.btn-primary-green { width: 100%; background: #16a34a; border: none; color: #ffffff; font-size: 13.5px; font-weight: 800; padding: 12px; border-radius: 12px; cursor: pointer; margin-top: 10px; }
+  /* ==================== VARIABEL TEMA & RESET DASAR ==================== */
+  :root {
+    --bg-navy: #091124;
+    --card-navy: #111c36;
+    --card-navy-2: #162444;
+    --border-navy: #24365e;
+    --text-light: #f1f5f9;
+    --text-muted: #94a3b8;
+    --gold: #facc15;
+    --gold-dark: #ca8a04;
+    --green: #10b981;
+    --green-btn: #22c55e;
+    --blue-btn: #2563eb;
+    --red-btn: #ef4444;
+    --bg-light: #f1f5f9;
+    --card-white: #ffffff;
+    --text-dark: #0f172a;
+    --border-light: #e2e8f0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #040812;
+    color: var(--text-light);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 470px;
+    min-height: 100vh;
+    background: var(--bg-navy);
+    position: relative;
+    overflow-x: hidden;
+    padding-bottom: 40px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+  }
+
+  .app-shell.light-mode {
+    background: var(--bg-light);
+    color: var(--text-dark);
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .container {
+    padding: 14px;
+  }
+
+  /* ==================== KARTU & KONTAINER ==================== */
+  .card-dark {
+    background: var(--card-navy);
+    border: 1px solid var(--border-navy);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+
+  .card-dark-inner {
+    background: #0d162c;
+    border: 1px solid var(--border-navy);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .card-white {
+    background: var(--card-white);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+
+  /* ==================== HEADER & EMBLEMA RESMI ==================== */
+  .brand-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .brand-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .emblem-wrap {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #1e3a8a, #0b132b);
+    border: 2.5px solid #38bdf8;
+    box-shadow: 0 0 0 2px #10b981, 0 4px 12px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .brand-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .brand-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+
+  .brand-loc {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 1px;
+  }
+
+  .status-pill {
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #34d399;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .dot-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    display: inline-block;
+    animation: pulseLive 1.8s infinite;
+  }
+
+  @keyframes pulseLive {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(0.85); }
+  }
+
+  /* ==================== HALAMAN MASUK (LOGIN) ==================== */
+  .welcome-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .clock-row {
+    font-size: 12px;
+    color: #cbd5e1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .purpose-text {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #cbd5e1;
+  }
+
+  .purpose-text strong {
+    color: #ffffff;
+  }
+
+  .demo-quick-bar {
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px dashed rgba(56, 189, 248, 0.45);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .demo-quick-title {
+    font-size: 11px;
+    font-weight: 800;
+    color: #7dd3fc;
+    margin-bottom: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .demo-btn-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .btn-demo-fill {
+    background: #17274a;
+    border: 1px solid #33528c;
+    color: #e0f2fe;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 8px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-demo-fill:hover {
+    background: #1e3361;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+  }
+
+  .form-label-dark {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1e293b;
+    margin-bottom: 6px;
+  }
+
+  .input-dark {
+    width: 100%;
+    background: #182542;
+    border: 1px solid #2d4270;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: #ffffff;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .input-dark:focus {
+    border-color: #38bdf8;
+  }
+
+  .input-light {
+    width: 100%;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 11px 13px;
+    color: #0f172a;
+    font-size: 14px;
+    outline: none;
+  }
+
+  .input-light:focus {
+    border-color: var(--blue-btn);
+    background: #ffffff;
+  }
+
+  .pass-wrap {
+    position: relative;
+  }
+
+  .btn-toggle-pass {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #24365e;
+    border: 1px solid #3b5288;
+    color: #e2e8f0;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .btn-login {
+    width: 100%;
+    border: none;
+    border-radius: 12px;
+    padding: 13px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #ffffff;
+    background: linear-gradient(90deg, #2563eb 0%, #65a30d 100%);
+    cursor: pointer;
+    margin-top: 14px;
+    letter-spacing: 0.5px;
+  }
+
+  .btn-login:active {
+    transform: scale(0.99);
+  }
+
+  .auth-sub-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .btn-sub-dark {
+    background: #162444;
+    border: 1px solid #2a3f6e;
+    color: #f1f5f9;
+    border-radius: 12px;
+    padding: 11px 10px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .privacy-box {
+    margin-top: 14px;
+    background: rgba(250, 204, 21, 0.06);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .privacy-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--gold);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .privacy-desc {
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #cbd5e1;
+  }
+
+  .alert-box {
+    background: rgba(239, 68, 68, 0.16);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fecaca;
+    font-size: 12.5px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .alert-success {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.5);
+    color: #a7f3d0;
+    font-size: 12.5px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  /* ==================== DASBOR KETUA RT 02 (ADMIN) ==================== */
+  .admin-top-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .btn-keluar-dark {
+    background: #1e2d52;
+    border: 1px solid #334a80;
+    color: #f8fafc;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .stat-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .stat-card {
+    background: var(--card-navy);
+    border: 1px solid var(--border-navy);
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .stat-num-gold {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--gold);
+    margin: 6px 0 2px;
+  }
+
+  .stat-num-green {
+    font-size: 28px;
+    font-weight: 800;
+    color: #22c55e;
+    margin: 6px 0 2px;
+  }
+
+  .stat-sub {
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  .qris-dana-row {
+    display: grid;
+    grid-template-columns: 105px 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .btn-qris-green {
+    background: #10b981;
+    border: none;
+    border-radius: 14px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 12px;
+  }
+
+  .dana-box {
+    background: #0d2b26;
+    border: 1px solid #155e4c;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .dana-label {
+    font-size: 12.5px;
+    color: #a7f3d0;
+    font-weight: 600;
+  }
+
+  .dana-val {
+    font-size: 17px;
+    font-weight: 800;
+    color: #34d399;
+  }
+
+  .queue-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .queue-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .queue-badge {
+    background: rgba(250, 204, 21, 0.15);
+    border: 1px solid rgba(250, 204, 21, 0.4);
+    color: var(--gold);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  .queue-item {
+    background: #0d162c;
+    border: 1px solid var(--border-navy);
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .queue-item:last-child {
+    margin-bottom: 0;
+  }
+
+  .q-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .q-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 3px;
+  }
+
+  .q-meta {
+    font-size: 11.5px;
+    color: #38bdf8;
+    line-height: 1.35;
+    word-break: break-word;
+  }
+
+  .q-desc {
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+
+  .q-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .btn-lihat {
+    background: #2563eb;
+    border: none;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .btn-setujui {
+    background: #65a30d;
+    border: none;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 11px;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .nav-grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .nav-tile-dark {
+    background: var(--card-navy);
+    border: 1.5px solid var(--border-navy);
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+    color: #ffffff;
+  }
+
+  .nav-tile-dark.active {
+    border-color: var(--gold);
+    background: #152342;
+  }
+
+  .nav-tile-icon {
+    font-size: 18px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .nav-tile-title {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: #f8fafc;
+  }
+
+  .section-head-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .section-title-white {
+    font-size: 16px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .year-select-dark {
+    background: #1d2939;
+    border: 1px solid var(--gold-dark);
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+
+  .helper-caption {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  .warga-dues-card {
+    background: #0d162c;
+    border: 1px solid var(--border-navy);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 12px;
+  }
+
+  .wd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .wd-name {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #34d399;
+  }
+
+  .wd-addr {
+    font-size: 12px;
+    color: #cbd5e1;
+  }
+
+  .tarif-bar {
+    background: #162444;
+    border: 1px solid #263b69;
+    border-radius: 10px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+
+  .tarif-text {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .btn-atur-tarif {
+    background: #2563eb;
+    border: none;
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .btn-hapus-warga {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.5);
+    color: #fca5a5;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+
+  .dues-sub-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0 8px;
+  }
+
+  .dues-sub-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #f8fafc;
+  }
+
+  .dues-sub-total {
+    font-size: 12px;
+    font-weight: 800;
+    color: #38bdf8;
+  }
+
+  .month-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+  }
+
+  .m-box-dark {
+    border-radius: 8px;
+    padding: 7px 2px;
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 1px solid transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .m-box-dark.belum {
+    background: rgba(239, 68, 68, 0.14);
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+  }
+
+  .m-box-dark.dicek {
+    background: rgba(250, 204, 21, 0.16);
+    border-color: rgba(250, 204, 21, 0.65);
+    color: #fde047;
+  }
+
+  .m-box-dark.lunas {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(16, 185, 129, 0.55);
+    color: #6ee7b7;
+  }
+
+  .dot-s {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .dot-red { background: #ef4444; }
+  .dot-yellow { background: #facc15; }
+  .dot-green { background: #22c55e; }
+
+  .status-btn-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .st-choice {
+    background: #14203d;
+    border: 1px solid #2a3e6c;
+    color: #cbd5e1;
+    border-radius: 10px;
+    padding: 9px 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .st-choice.active-belum {
+    background: rgba(239, 68, 68, 0.22);
+    border-color: #ef4444;
+    color: #fecaca;
+  }
+
+  .st-choice.active-dicek {
+    background: rgba(250, 204, 21, 0.22);
+    border-color: #eab308;
+    color: #fef08a;
+  }
+
+  .st-choice.active-lunas {
+    background: rgba(16, 185, 129, 0.22);
+    border-color: #10b981;
+    color: #a7f3d0;
+  }
+
+  /* ==================== PORTAL WARGA (TEMA TERANG) ==================== */
+  .warga-header-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .avatar-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #164e63;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid #cbd5e1;
+  }
+
+  .avatar-circle.profile-large {
+    width: 68px;
+    height: 68px;
+    font-size: 24px;
+    border: 2.5px solid #10b981;
+  }
+
+  .avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .btn-keluar-red {
+    background: #e11d48;
+    border: none;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 8px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  .info-banner-blue {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .info-banner-yellow {
+    background: #fefce8;
+    border: 1px solid #fef08a;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+
+  .info-banner-green {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .ib-title-blue {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1d4ed8;
+    margin-bottom: 4px;
+  }
+
+  .ib-title-yellow {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #a16207;
+    margin-bottom: 4px;
+  }
+
+  .ib-title-green {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #15803d;
+    margin-bottom: 4px;
+  }
+
+  .ib-body {
+    font-size: 12px;
+    line-height: 1.45;
+    color: #334155;
+  }
+
+  .warga-grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .warga-tile {
+    background: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 14px 12px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .warga-tile.active {
+    border-color: #3b82f6;
+    background: #f8fafc;
+  }
+
+  .wt-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-top: 6px;
+    line-height: 1.25;
+  }
+
+  .wt-sub {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .year-pill-yellow {
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    color: #a16207;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 10px;
+    outline: none;
+  }
+
+  .warga-dues-box {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .month-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .m-box-light {
+    border-radius: 11px;
+    padding: 10px 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .m-box-light.lunas {
+    background: #ecfdf5;
+    border-color: #6ee7b7;
+    color: #065f46;
+  }
+
+  .m-box-light.dicek {
+    background: #fefce8;
+    border-color: #fde047;
+    color: #854d0e;
+  }
+
+  .m-box-light.belum {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+  }
+
+  .m-name-l {
+    font-size: 12.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .m-stat-l {
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .history-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hist-text {
+    font-size: 12px;
+    color: #1e293b;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .hist-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .hb-red { background: #fee2e2; color: #b91c1c; }
+  .hb-yellow { background: #fef9c3; color: #a16207; }
+  .hb-green { background: #dcfce7; color: #15803d; }
+
+  /* ==================== MODAL & TOAST NOTIFIKASI ==================== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.8);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-card-light {
+    background: #ffffff;
+    color: #0f172a;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 20px;
+    padding: 18px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+  }
+
+  .modal-card-dark {
+    background: #111c36;
+    color: #f8fafc;
+    border: 1px solid #2b4170;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 18px;
+    padding: 18px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+
+  .modal-title-dark {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .modal-title-gold {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--gold);
+  }
+
+  .btn-close-x {
+    background: transparent;
+    border: none;
+    font-size: 22px;
+    color: #64748b;
+    cursor: pointer;
+    padding: 2px 6px;
+  }
+
+  .profile-field-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 9px;
+  }
+
+  .pf-label {
+    font-size: 11px;
+    color: #64748b;
+    margin-bottom: 2px;
+  }
+
+  .pf-val {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+
+  .btn-primary-blue {
+    width: 100%;
+    background: #2563eb;
+    border: none;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .btn-primary-orange {
+    width: 100%;
+    background: #d97706;
+    border: none;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  .btn-primary-green {
+    width: 100%;
+    background: #16a34a;
+    border: none;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+
+  /* ==================== EDITOR FOTO PROFIL (ZOOM SEDERHANA) ==================== */
+  .photo-editor-box {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: center;
+  }
+
+  .crop-preview-ring {
+    width: 132px;
+    height: 132px;
+    border-radius: 50%;
+    margin: 0 auto 10px;
+    border: 3px solid #10b981;
+    overflow: hidden;
+    background: #0f172a;
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    touch-action: none;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .crop-preview-ring:active {
+    cursor: grabbing;
+  }
+
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .slider-row span {
+    width: 52px;
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .slider-row input[type="range"] {
+    flex: 1;
+    accent-color: #2563eb;
+  }
+
+  .proof-preview-img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    margin-top: 8px;
+    background: #091124;
+  }
+
+  /* ==================== TOAST BANNER PENGGANTI ALERT ==================== */
+  .toast-banner {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 28px);
+    max-width: 440px;
+    z-index: 2000;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .toast-info {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+  }
+
+  .toast-success {
+    background: #064e3b;
+    color: #ecfdf5;
+    border: 1px solid #10b981;
+  }
+
+  .toast-warn {
+    background: #7f1d1d;
+    color: #fef2f2;
+    border: 1px solid #ef4444;
+  }
 </style>
 </head>
 <body>
-​<div class="app-shell" id="app-shell">
-​<!-- ==================== 1. HALAMAN MASUK ==================== -->
-<div id="view-login" class="container">
-<div class="brand-header">
-<div class="brand-left">
-<div class="emblem-wrap" title="Emblema Resmi RT 02 Bagusrangin">
-<svg width="52" height="52" viewBox="0 0 100 100">
-<defs>
-<linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0%" stop-color="#0284c7"/>
-<stop offset="100%" stop-color="#10b981"/>
-</linearGradient>
-</defs>
-<circle cx="50" cy="50" r="46" fill="url(#skyG)" stroke="#facc15" stroke-width="3"/>
-<path d="M12 64 Q50 48 88 64 L88 90 L12 90 Z" fill="#065f46"/>
-<polygon points="32,48 50,32 68,48" fill="#facc15"/>
-<rect x="37" y="48" width="26" height="16" fill="#ffffff" rx="2"/>
-<circle cx="28" cy="40" r="4" fill="#fde047"/>
-<circle cx="72" cy="40" r="4" fill="#fde047"/>
-<rect x="16" y="63" width="68" height="15" rx="4" fill="#091124"/>
-<text x="50" y="73.5" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="900">RT 02</text>
-<text x="50" y="86" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">BAGUSRANGIN</text>
-</svg>
-</div>
-<div>
-<div class="brand-title">RT 02 Bagusrangin</div>
-<div class="brand-sub">Innovation dan Transparency</div>
-<div class="brand-loc">RW 07 Lebak Gede • Bandung</div>
-</div>
-</div>
-<div class="status-pill" id="firebase-status-pill"><span class="dot-live"></span> Cloud • Stabil</div>
-</div>
-​<div class="card-dark">
-<div class="welcome-title" id="login-greeting">Selamat Malam Warga RT 02 Bagusrangin</div>
-<div class="clock-row">🕓 <span id="login-clock">Selasa, 8 Desember 2026 • 21:12:00 WIB</span></div>
-<div class="purpose-text">
-<strong>Maksud & Tujuan:</strong> Memudahkan pelayanan administrasi, pencatatan iuran Wajib, Sedekah Air Bersih (SAB), serta komunikasi langsung antara warga dan Ketua RT 02 Bagusrangin secara terbuka.
-</div>
-</div>
-​<div class="card-dark">
-<div id="login-alert" class="alert-box hidden"></div>
-<div id="login-success" class="alert-success hidden"></div>
-​<label class="form-label">Alamat Email Terdaftar</label>
-<input type="email" id="login-email" class="input-dark" placeholder="nama@gmail.com" autocomplete="off">
-​<label class="form-label" style="margin-top:12px;">Kata Sandi</label>
-<div class="pass-wrap">
-<input type="password" id="login-pass" class="input-dark" placeholder="••••••••" style="padding-right:86px;">
-<button type="button" class="btn-toggle-pass" onclick="togglePass('login-pass', this)">Tampilkan</button>
-</div>
-​<button type="button" class="btn-login" onclick="handleLogin()">MASUK</button>
-​<div class="auth-sub-grid">
-<button type="button" class="btn-sub-dark" onclick="openModal('modal-forgot')">🔑 Lupa Kata Sandi</button>
-<button type="button" class="btn-sub-dark" onclick="openModal('modal-register')">📝 Daftar Warga Baru</button>
-</div>
-​<div class="privacy-box">
-<div class="privacy-title">🔒 JAMINAN KEAMANAN & PRIVASI DATA WARGA</div>
-<div class="privacy-desc">
-Seluruh data pribadi warga, catatan pembayaran iuran, serta dokumen pengantar RT 02 Bagusrangin terlindungi dan hanya digunakan untuk kepentingan administrasi internal lingkungan RT 02 / RW 07.
-</div>
-</div>
-</div>
-</div>
-​<!-- ==================== 2. DASBOR KETUA RT 02 ==================== -->
-<div id="view-admin" class="container hidden">
-<div class="card-dark admin-top-card">
-<div class="brand-left">
-<div class="emblem-wrap" style="width:50px;height:50px;">
-<svg width="46" height="46" viewBox="0 0 100 100">
-<circle cx="50" cy="50" r="46" fill="#0284c7" stroke="#facc15" stroke-width="3"/>
-<path d="M12 64 Q50 48 88 64 L88 90 L12 90 Z" fill="#065f46"/>
-<polygon points="32,48 50,32 68,48" fill="#facc15"/>
-<rect x="37" y="48" width="26" height="16" fill="#ffffff" rx="2"/>
-<rect x="16" y="63" width="68" height="15" rx="4" fill="#091124"/>
-<text x="50" y="73.5" text-anchor="middle" fill="#4ade80" font-size="10.5" font-weight="900">RT 02</text>
-<text x="50" y="86" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">BAGUSRANGIN</text>
-</svg>
-</div>
-<div>
-<div style="font-size:16px;font-weight:800;color:#ffffff;">Ketua RT 02 Bagusrangin</div>
-<div style="font-size:11.5px;color:var(--gold);margin-top:2px;">🕓 <span id="admin-clock">Selasa, 8 Desember 2026 • 21:12:00 WIB</span></div>
-</div>
-</div>
-<button type="button" class="btn-keluar-dark" onclick="logout()">Keluar</button>
-</div>
-​<div class="stat-grid-2">
-<div class="stat-card">
-<div class="stat-label"><span class="dot-s dot-yellow"></span> Perlu Disetujui</div>
-<div class="stat-num-gold" id="stat-pending">0</div>
-<div class="stat-sub">Menunggu Cek</div>
-</div>
-<div class="stat-card">
-<div class="stat-label"><span class="dot-s dot-green"></span> Lunas / Disetujui</div>
-<div class="stat-num-green" id="stat-verified">0</div>
-<div class="stat-sub">Terverifikasi</div>
-</div>
-</div>
-​<div class="qris-dana-row">
-<button type="button" class="btn-qris-green" onclick="openModal('modal-qris')">QRIS</button>
-<div class="dana-box">
-<span class="dana-label" id="dana-year-label">Dana (2026):</span>
-<span class="dana-val" id="dana-total-val">Rp 0</span>
-</div>
-</div>
-​<div class="card-dark">
-<div class="queue-header">
-<div class="queue-title">⚡ Antrean Perlu Persetujuan (1-Klik Setujui)</div>
-<div class="queue-badge" id="queue-count-badge">0 item</div>
-</div>
-<div id="admin-queue-list"></div>
-</div>
-​<div class="nav-grid-2x2">
-<button type="button" class="nav-tile-dark active" id="tab-btn-iuran" onclick="switchAdminTab('iuran')">
-<span class="nav-tile-icon">💳</span>
-<div class="nav-tile-title">Iuran Wajib & Sedekah Air Bersih</div>
-</button>
-<button type="button" class="nav-tile-dark" id="tab-btn-surat" onclick="switchAdminTab('surat')">
-<span class="nav-tile-icon">📄</span>
-<div class="nav-tile-title">Surat Pengantar</div>
-</button>
-<button type="button" class="nav-tile-dark" id="tab-btn-lapor" onclick="switchAdminTab('lapor')">
-<span class="nav-tile-icon">🛠</span>
-<div class="nav-tile-title">Lapor Warga</div>
-</button>
-<button type="button" class="nav-tile-dark" id="tab-btn-warga" onclick="switchAdminTab('warga')">
-<span class="nav-tile-icon">👥</span>
-<div class="nav-tile-title">Data Warga</div>
-</button>
-</div>
-​<div id="admin-tab-iuran" class="card-dark">
-<div class="section-head-row">
-<div class="section-title-white">Kontrol Iuran Wajib & SAB</div>
-<select id="admin-year-select" class="year-select-dark" onchange="changeAdminYear(this.value)">
-<option value="2025">2025</option>
-<option value="2026" selected>2026</option>
-<option value="2027">2027</option>
-<option value="2028">2028</option>
-<option value="2029">2029</option>
-<option value="2030">2030</option>
-</select>
-</div>
-<div class="helper-caption">
-Ketuk kotak bulan pada Wajib atau SAB untuk mengatur status (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;font-weight:700;">Belum</span> / <span class="dot-s dot-yellow"></span> <span style="color:#fde047;font-weight:700;">Dicek</span> / <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;font-weight:700;">Lunas</span>) & nominal rupiah secara manual.
-</div>
-<input type="text" id="admin-search-warga" class="input-dark" placeholder="Cari nama warga..." oninput="renderAdminDashboard()" style="margin-bottom:12px;">
-<div id="admin-dues-list"></div>
-</div>
-​<div id="admin-tab-surat" class="card-dark hidden">
-<div class="section-head-row">
-<div class="section-title-white">📄 Kontrol Surat Pengantar RT 02</div>
-<span style="font-size:11px;color:var(--text-muted);">Ketuk status untuk ubah</span>
-</div>
-<div class="helper-caption">
-Atur status permohonan surat pengantar (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;">Belum</span> / <span class="dot-s dot-yellow"></span> <span style="color:#fde047;">Dicek</span> / <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;">Disetujui</span>).
-</div>
-<div id="admin-surat-list"></div>
-</div>
-​<div id="admin-tab-lapor" class="card-dark hidden">
-<div class="section-head-row">
-<div class="section-title-white">🛠 Kontrol Aduan & Laporan Warga</div>
-<span style="font-size:11px;color:var(--text-muted);">Ketuk status untuk ubah</span>
-</div>
-<div class="helper-caption">
-Atur tindak lanjut aduan warga (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;">Belum</span> / <span class="dot-s dot-yellow"></span> <span style="color:#fde047;">Dicek</span> / <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;">Selesai</span>).
-</div>
-<div id="admin-lapor-list"></div>
-</div>
-​<div id="admin-tab-warga" class="card-dark hidden">
-<div class="section-head-row">
-<div class="section-title-white">👥 Data Warga RT 02 Bagusrangin</div>
-<button type="button" class="btn-atur-tarif" id="btn-toggle-nik-admin" onclick="toggleAdminNik()">Tampilkan NIK/KK</button>
-</div>
-<div id="admin-warga-list"></div>
-</div>
-</div>
-​<!-- ==================== 3. PORTAL WARGA ==================== -->
-<div id="view-warga" class="container hidden">
-<div class="card-white warga-header-card">
-<div class="brand-left">
-<div class="avatar-circle" id="warga-header-avatar">W</div>
-<div>
-<div style="font-size:15.5px;font-weight:800;color:#0f172a;" id="warga-greeting">Selamat Malam, Warga</div>
-<div style="font-size:12px;font-weight:700;color:#059669;" id="warga-address-sub">Bagusrangin</div>
-</div>
-</div>
-<button type="button" class="btn-keluar-red" onclick="logout()">Keluar</button>
-</div>
-​<div class="card-white">
-<div class="section-head-row" style="margin-bottom:10px;">
-<div style="font-size:14.5px;font-weight:800;color:#0f172a;">📢 Papan Informasi RT 02</div>
-<span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">Resmi</span>
-</div>
-<div class="info-banner-blue">
-<div class="ib-title-blue">Transparansi Iuran Wajib & Sedekah Air Bersih (QRIS)</div>
-<div class="ib-body">
-Pindai kode <strong>QRIS Resmi RT 02 Bagusrangin</strong> saat mengetuk bulan <span style="color:#dc2626;font-weight:700;">• Belum</span>, lalu unggah bukti transfer Anda. Besaran nominal akan dicatat & diverifikasi oleh Ketua RT 02.
-</div>
-</div>
-<div class="info-banner-yellow">
-<div class="ib-title-yellow">Pelayanan Surat Pengantar RT 02</div>
-<div class="ib-body">
-Warga dapat mengajukan surat pengantar secara daring untuk diverifikasi dan diarsipkan oleh Pengurus RT 02 Bagusrangin.
-</div>
-</div>
-<div class="info-banner-green">
-<div class="ib-title-green">Jadwal Pengelolaan Sampah (Senin & Kamis)</div>
-<div class="ib-body">
-🌞 <strong>Senin Ceria:</strong> Pengambilan sampah organik oleh <em>Bung Wawan</em> & setoran/penimbangan botol serta kantong plastik terpilah (kerja sama <em>PT Waste Hub</em>).
 
-🌿 <strong>Kamis Semangat:</strong> Pengambilan sampah organik terpilah oleh <em>Bung Wawan</em>. Mohon disiapkan terpisah di depan rumah.
+<div id="toast-banner" class="toast-banner toast-info hidden">
+  <span id="toast-text"></span>
+  <button type="button" style="background:none;border:none;color:inherit;font-size:16px;font-weight:800;cursor:pointer;" onclick="hideToast()">&times;</button>
 </div>
-</div>
-</div>
-​<div class="warga-grid-2x2">
-<button type="button" class="warga-tile active" onclick="scrollToWargaDues()">
-<span style="font-size:18px;">💳</span>
-<div class="wt-title">Iuran Wajib & Sedekah Air Bersih</div>
-<div class="wt-sub">Scan QRIS & unggah bukti transfer</div>
-</button>
-<button type="button" class="warga-tile" onclick="openModal('modal-warga-surat')">
-<span style="font-size:18px;">📄</span>
-<div class="wt-title">Surat Pengantar</div>
-<div class="wt-sub">Pengajuan surat online</div>
-</button>
-<button type="button" class="warga-tile" onclick="openModal('modal-warga-lapor')">
-<span style="font-size:18px;">🛠</span>
-<div class="wt-title">Lapor Warga</div>
-<div class="wt-sub">Aduan lingkungan & SAB</div>
-</button>
-<button type="button" class="warga-tile" onclick="openWargaProfileModal()">
-<span style="font-size:18px;">💳</span>
-<div class="wt-title">Profil</div>
-<div class="wt-sub">Identitas NIK & Nomor KK</div>
-</button>
-</div>
-​<div class="card-white" id="warga-dues-section">
-<div class="section-head-row">
-<div style="font-size:16px;font-weight:800;color:#0f172a;">Status Pembayaran</div>
-<select id="warga-year-select" class="year-pill-yellow" onchange="changeWargaYear(this.value)">
-<option value="2025">2025</option>
-<option value="2026" selected>2026</option>
-<option value="2027">2027</option>
-<option value="2028">2028</option>
-<option value="2029">2029</option>
-<option value="2030">2030</option>
-</select>
-</div>
-<div style="font-size:12px;color:#475569;margin-bottom:12px;">
-Ketuk bulan <span style="color:#dc2626;font-weight:700;">• Belum</span> untuk pindai QRIS & unggah bukti.
-</div>
-​<div class="warga-dues-box">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-<span style="font-size:13px;font-weight:800;color:#0f172a;">💳 Iuran Wajib Bulanan</span>
-<span style="font-size:12.5px;font-weight:800;color:#2563eb;" id="warga-wajib-lunas-total">Lunas: Rp 0</span>
-</div>
-<div class="month-grid-3" id="warga-grid-wajib"></div>
-</div>
-​<div class="warga-dues-box">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-<span style="font-size:13px;font-weight:800;color:#0f172a;">💧 Sedekah Air Bersih (SAB)</span>
-<span style="font-size:12.5px;font-weight:800;color:#059669;" id="warga-sab-lunas-total">Lunas: Rp 0</span>
-</div>
-<div class="month-grid-3" id="warga-grid-sab"></div>
-</div>
-​<div style="margin-top:14px;">
-<div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">Riwayat Layanan Terkini Anda:</div>
-<div id="warga-history-list"></div>
-</div>
-</div>
-</div>
-</div>
-​<!-- ==================== MODAL-MODAL ==================== -->
-​<div id="modal-register" class="modal-backdrop hidden">
-<div class="modal-card-light">
-<div class="modal-head">
-<div class="modal-title-dark">📝 Pendaftaran Warga Baru RT 02</div>
-<button type="button" class="btn-close-x" onclick="closeModal('modal-register')">×</button>
-</div>
-<label class="form-label-dark">Nama Lengkap (Sesuai KTP)</label>
-<input type="text" id="reg-nama" class="input-light" placeholder="Contoh: Andri Teguh Prasetyo">
-<label class="form-label-dark" style="margin-top:10px;">Alamat / Nomor Rumah (Bagusrangin)</label>
-<input type="text" id="reg-alamat" class="input-light" placeholder="Contoh: Bagusrangin No. 12">
-<label class="form-label-dark" style="margin-top:10px;">NIK (16 Digit KTP)</label>
-<input type="text" id="reg-nik" class="input-light" maxlength="16" placeholder="3273xxxxxxxxxxxx">
-<label class="form-label-dark" style="margin-top:10px;">Nomor KK (16 Digit)</label>
-<input type="text" id="reg-kk" class="input-light" maxlength="16" placeholder="3273xxxxxxxxxxxx">
-<label class="form-label-dark" style="margin-top:10px;">Nomor WhatsApp Aktif</label>
-<input type="tel" id="reg-wa" class="input-light" placeholder="08xxxxxxxxxx">
-<label class="form-label-dark" style="margin-top:10px;">Alamat Email</label>
-<input type="email" id="reg-email" class="input-light" placeholder="nama@gmail.com">
-<label class="form-label-dark" style="margin-top:10px;">Buat Kata Sandi</label>
-<input type="password" id="reg-pass" class="input-light" placeholder="Minimal 6 karakter">
-<button type="button" class="btn-primary-blue" onclick="submitRegister()">Kirim Pendaftaran ke Ketua RT 02</button>
-</div>
-</div>
-​<div id="modal-forgot" class="modal-backdrop hidden">
-<div class="modal-card-light">
-<div class="modal-head">
-<div class="modal-title-dark">🔑 Pemulihan Kata Sandi</div>
-<button type="button" class="btn-close-x" onclick="closeModal('modal-forgot')">×</button>
-</div>
-<p style="font-size:12.5px;color:#475569;line-height:1.5;margin-bottom:12px;">
-Demi keamanan data warga RT 02 Bagusrangin, pengaturan ulang kata sandi diverifikasi langsung oleh Ketua RT 02 melalui WhatsApp resmi pengurus.
-</p>
-<label class="form-label-dark">Email Terdaftar Anda</label>
-<input type="email" id="forgot-email" class="input-light" placeholder="nama@gmail.com">
-<button type="button" class="btn-primary-blue" onclick="requestResetPass()">Ajukan Reset ke Ketua RT 02</button>
-</div>
-</div>
-​<div id="modal-qris" class="modal-backdrop hidden">
-<div class="modal-card-light" style="text-align:center;">
-<div class="modal-head">
-<div class="modal-title-dark">QRIS Resmi RT 02 Bagusrangin</div>
-<button type="button" class="btn-close-x" onclick="closeModal('modal-qris')">×</button>
-</div>
-<div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:16px;margin-bottom:12px;">
-<div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:4px;">KAS RT 02 / RW 07 BAGUSRANGIN</div>
-<div style="font-size:11px;color:#64748b;margin-bottom:12px;">NMID: ID1026002070299 • Lebak Gede, Bandung</div>
-<svg width="170" height="170" viewBox="0 0 100 100" style="background:#fff;padding:6px;border:1px solid #e2e8f0;border-radius:8px;">
-<rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-<rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
-<rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-<rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
-<rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-<rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
-<rect x="42" y="10" width="8" height="8" fill="#0f172a"/>
-<rect x="54" y="18" width="8" height="16" fill="#0f172a"/>
-<rect x="10" y="42" width="16" height="8" fill="#0f172a"/>
-<rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
-<text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
-<rect x="70" y="44" width="20" height="8" fill="#0f172a"/>
-<rect x="44" y="70" width="10" height="22" fill="#0f172a"/>
-<rect x="64" y="68" width="26" height="10" fill="#0f172a"/>
-<rect x="74" y="82" width="16" height="10" fill="#0f172a"/>
-</svg>
-</div>
-<button type="button" class="btn-primary-green" onclick="closeModal('modal-qris')">Tutup</button>
-</div>
-</div>
-​<div id="modal-admin-detail" class="modal-backdrop hidden">
-<div class="modal-card-dark">
-<div class="modal-head">
-<div class="modal-title-gold" id="detail-modal-title">Detail Permohonan</div>
-<button type="button" class="btn-close-x" style="color:#94a3b8;" onclick="closeModal('modal-admin-detail')">×</button>
-</div>
-<div class="card-dark-inner" id="detail-modal-body" style="font-size:12.5px;line-height:1.65;color:#e2e8f0;margin-bottom:14px;"></div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-<button type="button" style="background:#334155;border:none;color:#fff;font-weight:700;padding:11px;border-radius:11px;cursor:pointer;" onclick="closeModal('modal-admin-detail')">Tutup</button>
-<button type="button" id="detail-modal-approve-btn" style="background:#65a30d;border:none;color:#fff;font-weight:800;padding:11px;border-radius:11px;cursor:pointer;">✓ Verifikasi & Setujui</button>
-</div>
-</div>
-</div>
-​<div id="modal-admin-month" class="modal-backdrop hidden">
-<div class="modal-card-dark">
-<div class="modal-head">
-<div class="modal-title-gold" id="adm-month-title">Atur Status & Nominal Iuran</div>
-<button type="button" class="btn-close-x" style="color:#94a3b8;" onclick="closeModal('modal-admin-month')">×</button>
-</div>
-<div id="adm-month-sub" style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;"></div>
-<label class="form-label">Pilih Status Pembayaran</label>
-<div class="status-btn-row" style="margin-bottom:12px;">
-<button type="button" class="st-choice" id="choice-belum" onclick="selectMonthStatusChoice('belum')">🔴 Belum</button>
-<button type="button" class="st-choice" id="choice-dicek" onclick="selectMonthStatusChoice('dicek')">🟡 Dicek</button>
-<button type="button" class="st-choice" id="choice-lunas" onclick="selectMonthStatusChoice('lunas')">🟢 Lunas</button>
-</div>
-<label class="form-label">Nominal Rupiah Bulan Ini (Rp)</label>
-<input type="number" id="adm-month-nominal" class="input-dark" placeholder="50000">
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
-<button type="button" style="background:#334155;border:none;color:#fff;font-weight:700;padding:11px;border-radius:11px;cursor:pointer;" onclick="closeModal('modal-admin-month')">Batal</button>
-<button type="button" style="background:#2563eb;border:none;color:#fff;font-weight:800;padding:11px;border-radius:11px;cursor:pointer;" onclick="saveAdminMonthPopup()">Simpan Perubahan</button>
-</div>
-</div>
-</div>
-​<div id="modal-admin-tarif" class="modal-backdrop hidden">
-<div class="modal-card-dark">
-<div class="modal-head">
-<div class="modal-title-gold">Atur Tarif Iuran Warga</div>
-<button type="button" class="btn-close-x" style="color:#94a3b8;" onclick="closeModal('modal-admin-tarif')">×</button>
-</div>
-<div id="tarif-warga-name" style="font-size:13px;font-weight:700;color:#34d399;margin-bottom:10px;"></div>
-<label class="form-label">Tarif Iuran Wajib Bulanan (Rp)</label>
-<input type="number" id="input-tarif-wajib" class="input-dark" style="margin-bottom:10px;">
-<label class="form-label">Tarif Sedekah Air Bersih / SAB (Rp)</label>
-<input type="number" id="input-tarif-sab" class="input-dark">
-<button type="button" class="btn-primary-blue" onclick="saveWargaTarif()">Simpan Tarif</button>
-</div>
-</div>
-​<div id="modal-warga-pay" class="modal-backdrop hidden">
-<div class="modal-card-light">
-<div class="modal-head">
-<div class="modal-title-dark" id="pay-modal-title">Konfirmasi Pembayaran QRIS</div>
-<button type="button" class="btn-close-x" onclick="closeModal('modal-warga-pay')">×</button>
-</div>
-<div style="text-align:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:12px;">
-<div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:6px;">Pindai QRIS Resmi RT 02 Bagusrangin</div>
-<svg width="130" height="130" viewBox="0 0 100 100" style="background:#fff;padding:5px;border:1px solid #cbd5e1;border-radius:8px;">
-<rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-<rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
-<rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-<rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
-<rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
-<rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
-<rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
-<text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
-<rect x="44" y="12" width="12" height="16" fill="#0f172a"/>
-<rect x="12" y="44" width="18" height="10" fill="#0f172a"/>
-<rect x="70" y="44" width="18" height="10" fill="#0f172a"/>
-<rect x="44" y="70" width="12" height="20" fill="#0f172a"/>
-<rect x="66" y="68" width="24" height="22" fill="#0f172a"/>
-</svg>
-</div>
-<label class="form-label-dark">Unggah Bukti Transfer (Foto/Struk)</label>
-<input type="file" id="pay-proof-input" accept="image/*" class="input-light">
-<button type="button" class="btn-primary-blue" onclick="submitWargaPayment()">Kirim Konfirmasi ke Ketua RT 02</button>
-</div>
-</div>
-​<div id="modal-warga-surat" class="modal-backdrop hidden">
-<div class="modal-card-light">
-<div class="modal-head">
-<div class="modal-title-dark">📄 Pengajuan Surat Pengantar</div>
-<button type="button" class="btn-close-x" onclick="closeModal('modal-warga-surat')">×</button>
-</div>
-<label class="form-label-dark">Nama Yang Mengajukan Surat Pengantar</label>
-<input type="text" id="surat-pemohon" class="input-light" readonly>
-<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:11px;margin:10px 0;font-size:12px;line-height:1.5;color:#1e3a8a;">
-<strong>Data Profil Otomatis Terlampir ke Ketua RT 02:</strong>
 
-Alamat: <span id="surat-auto-alamat"></span>
+<div class="app-shell" id="app-shell">
 
-NIK (16 Digit): <span id="surat-auto-nik" style="color:#2563eb;font-weight:700;"></span>
+  <!-- ==================== 1. HALAMAN MASUK (LOGIN) ==================== -->
+  <div id="view-login" class="container">
+    <div class="brand-header">
+      <div class="brand-left">
+        <div class="emblem-wrap" title="Logo Resmi RT 02 Bagusrangin">
+          <img src="logo.png" alt="Logo RT 02 Bagusrangin" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <svg width="54" height="54" viewBox="0 0 100 100" style="display:none;">
+            <defs>
+              <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="46" fill="url(#skyG)" stroke="#facc15" stroke-width="3"/>
+            <path d="M12 64 Q50 48 88 64 L88 90 L12 90 Z" fill="#065f46"/>
+            <polygon points="32,48 50,32 68,48" fill="#facc15"/>
+            <rect x="37" y="48" width="26" height="16" fill="#ffffff" rx="2"/>
+            <circle cx="72" cy="34" r="7" fill="#fde047"/>
+            <rect x="14" y="61" width="72" height="16" rx="4" fill="#091124"/>
+            <text x="34" y="72.5" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="900">RT</text>
+            <text x="64" y="72.5" text-anchor="middle" fill="#84cc16" font-size="11" font-weight="900">02</text>
+            <text x="50" y="86" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">BAGUSRANGIN</text>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">RT 02 Bagusrangin</div>
+          <div class="brand-sub">Innovation dan Transparency</div>
+          <div class="brand-loc">RW 07 Lebak Gede &bull; Bandung</div>
+        </div>
+      </div>
+      <div class="status-pill" id="firebase-status-pill"><span class="dot-live"></span> Real-Time &bull; Aktif</div>
+    </div>
 
-No. KK (16 Digit): <span id="surat-auto-kk" style="color:#059669;font-weight:700;"></span>
+    <div class="card-dark">
+      <div class="welcome-title" id="login-greeting">Selamat Malam Warga RT 02 Bagusrangin</div>
+      <div class="clock-row">&#128339; <span id="login-clock">Selasa, 8 Desember 2026 &bull; 21:58:00 WIB</span></div>
+      <div class="purpose-text">
+        <strong>Maksud &amp; Tujuan:</strong> Memudahkan pelayanan administrasi, pencatatan iuran Wajib, Sedekah Air Bersih (SAB), serta komunikasi langsung antara warga dan Ketua RT 02 Bagusrangin secara terbuka.
+      </div>
+    </div>
+
+    <div class="card-dark">
+      <div id="login-alert" class="alert-box hidden"></div>
+      <div id="login-success" class="alert-success hidden"></div>
+
+      <label class="form-label">Alamat Email Terdaftar</label>
+      <input type="email" id="login-email" class="input-dark" placeholder="nama@gmail.com" autocomplete="off">
+
+      <label class="form-label" style="margin-top:12px;">Kata Sandi</label>
+      <div class="pass-wrap">
+        <input type="password" id="login-pass" class="input-dark" placeholder="••••••••" style="padding-right:92px;">
+        <button type="button" class="btn-toggle-pass" onclick="togglePass('login-pass', this)">Tampilkan</button>
+      </div>
+
+      <button type="button" class="btn-login" onclick="handleLogin()">MASUK</button>
+
+      <div class="auth-sub-grid">
+        <button type="button" class="btn-sub-dark" onclick="openModal('modal-forgot')">&#128273; Lupa Kata Sandi</button>
+        <button type="button" class="btn-sub-dark" onclick="openModal('modal-register')">&#128221; Daftar Warga Baru</button>
+      </div>
+
+      <div class="privacy-box">
+        <div class="privacy-title">&#128274; JAMINAN KEAMANAN &amp; PRIVASI DATA WARGA</div>
+        <div class="privacy-desc">
+          Seluruh data pribadi warga, catatan pembayaran iuran, serta dokumen pengantar RT 02 Bagusrangin terlindungi dan hanya digunakan untuk kepentingan administrasi internal lingkungan RT 02 / RW 07.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. DASBOR KETUA RT 02 (ADMIN) ==================== -->
+  <div id="view-admin" class="container hidden">
+    <div class="card-dark admin-top-card">
+      <div class="brand-left">
+        <div class="emblem-wrap" style="width:50px;height:50px;" title="Logo Resmi RT 02 Bagusrangin">
+          <img src="logo.png" alt="Logo RT 02 Bagusrangin" style="width:100%;height:100%;object-fit:cover;display:block;" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <svg width="46" height="46" viewBox="0 0 100 100" style="display:none;">
+            <circle cx="50" cy="50" r="46" fill="#0284c7" stroke="#facc15" stroke-width="3"/>
+            <path d="M12 64 Q50 48 88 64 L88 90 L12 90 Z" fill="#065f46"/>
+            <polygon points="32,48 50,32 68,48" fill="#facc15"/>
+            <rect x="37" y="48" width="26" height="16" fill="#ffffff" rx="2"/>
+            <circle cx="72" cy="34" r="7" fill="#fde047"/>
+            <rect x="14" y="61" width="72" height="16" rx="4" fill="#091124"/>
+            <text x="34" y="72.5" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="900">RT</text>
+            <text x="64" y="72.5" text-anchor="middle" fill="#84cc16" font-size="11" font-weight="900">02</text>
+            <text x="50" y="86" text-anchor="middle" fill="#ffffff" font-size="7.2" font-weight="800">BAGUSRANGIN</text>
+          </svg>
+        </div>
+        <div>
+          <div style="font-size:16px;font-weight:800;color:#ffffff;">Ketua RT 02 Bagusrangin</div>
+          <div style="font-size:11.5px;color:var(--gold);margin-top:2px;">&#128339; <span id="admin-clock">Selasa, 8 Desember 2026 &bull; 21:58:00 WIB</span></div>
+        </div>
+      </div>
+      <button type="button" class="btn-keluar-dark" onclick="logout()">Keluar</button>
+    </div>
+
+    <div class="stat-grid-2">
+      <div class="stat-card">
+        <div class="stat-label"><span class="dot-s dot-yellow"></span> Perlu Disetujui</div>
+        <div class="stat-num-gold" id="stat-pending">0</div>
+        <div class="stat-sub">Menunggu Cek</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label"><span class="dot-s dot-green"></span> Lunas / Disetujui</div>
+        <div class="stat-num-green" id="stat-verified">0</div>
+        <div class="stat-sub">Terverifikasi</div>
+      </div>
+    </div>
+
+    <div class="qris-dana-row">
+      <button type="button" class="btn-qris-green" onclick="openModal('modal-qris')">QRIS</button>
+      <div class="dana-box">
+        <span class="dana-label" id="dana-year-label">Dana (2026):</span>
+        <span class="dana-val" id="dana-total-val">Rp 0</span>
+      </div>
+    </div>
+
+    <div class="card-dark">
+      <div class="queue-header">
+        <div class="queue-title">&#9889; Antrean Perlu Persetujuan (1-Klik Setujui)</div>
+        <div class="queue-badge" id="queue-count-badge">0 item</div>
+      </div>
+      <div id="admin-queue-list"></div>
+    </div>
+
+    <div class="nav-grid-2x2">
+      <button type="button" class="nav-tile-dark active" id="tab-btn-iuran" onclick="switchAdminTab('iuran')">
+        <span class="nav-tile-icon">&#128179;</span>
+        <div class="nav-tile-title">Iuran Wajib &amp; Sedekah Air Bersih</div>
+      </button>
+      <button type="button" class="nav-tile-dark" id="tab-btn-surat" onclick="switchAdminTab('surat')">
+        <span class="nav-tile-icon">&#128196;</span>
+        <div class="nav-tile-title">Surat Pengantar</div>
+      </button>
+      <button type="button" class="nav-tile-dark" id="tab-btn-lapor" onclick="switchAdminTab('lapor')">
+        <span class="nav-tile-icon">&#128736;</span>
+        <div class="nav-tile-title">Lapor Warga</div>
+      </button>
+      <button type="button" class="nav-tile-dark" id="tab-btn-warga" onclick="switchAdminTab('warga')">
+        <span class="nav-tile-icon">&#128101;</span>
+        <div class="nav-tile-title">Data Warga</div>
+      </button>
+    </div>
+
+    <!-- TAB A: KONTROL IURAN WAJIB & SAB -->
+    <div id="admin-tab-iuran" class="card-dark">
+      <div class="section-head-row">
+        <div class="section-title-white">Kontrol Iuran Wajib &amp; SAB</div>
+        <select id="admin-year-select" class="year-select-dark" onchange="changeAdminYear(this.value)">
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+        </select>
+      </div>
+      <div class="helper-caption">
+        Ketuk kotak bulan pada Wajib atau SAB untuk langsung mengubah status (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;font-weight:700;">Belum</span> &rarr; <span class="dot-s dot-yellow"></span> <span style="color:#fde047;font-weight:700;">Dicek</span> &rarr; <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;font-weight:700;">Lunas</span>) secara 1-klik.
+      </div>
+      <input type="text" id="admin-search-warga" class="input-dark" placeholder="Cari nama warga..." oninput="renderAdminDashboard()" style="margin-bottom:12px;">
+      <div id="admin-dues-list"></div>
+    </div>
+
+    <!-- TAB B: KONTROL SURAT PENGANTAR -->
+    <div id="admin-tab-surat" class="card-dark hidden">
+      <div class="section-head-row">
+        <div class="section-title-white">&#128196; Kontrol Surat Pengantar RT 02</div>
+        <span style="font-size:11px;color:var(--text-muted);">Ketuk status untuk ubah</span>
+      </div>
+      <div class="helper-caption">
+        Atur status permohonan surat pengantar (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;">Belum</span> / <span class="dot-s dot-yellow"></span> <span style="color:#fde047;">Dicek</span> / <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;">Disetujui</span>).
+      </div>
+      <div id="admin-surat-list"></div>
+    </div>
+
+    <!-- TAB C: KONTROL LAPOR WARGA -->
+    <div id="admin-tab-lapor" class="card-dark hidden">
+      <div class="section-head-row">
+        <div class="section-title-white">&#128736; Kontrol Aduan &amp; Laporan Warga</div>
+        <span style="font-size:11px;color:var(--text-muted);">Ketuk status untuk ubah</span>
+      </div>
+      <div class="helper-caption">
+        Atur tindak lanjut aduan warga (<span class="dot-s dot-red"></span> <span style="color:#fca5a5;">Belum</span> / <span class="dot-s dot-yellow"></span> <span style="color:#fde047;">Dicek</span> / <span class="dot-s dot-green"></span> <span style="color:#6ee7b7;">Selesai</span>).
+      </div>
+      <div id="admin-lapor-list"></div>
+    </div>
+
+    <!-- TAB D: DATA WARGA RT 02 -->
+    <div id="admin-tab-warga" class="card-dark hidden">
+      <div class="section-head-row">
+        <div class="section-title-white">&#128101; Data Warga RT 02 Bagusrangin</div>
+        <button type="button" class="btn-atur-tarif" id="btn-toggle-nik-admin" onclick="toggleAdminNik()">Tampilkan NIK/KK</button>
+      </div>
+      <div id="admin-warga-list"></div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. PORTAL WARGA (TEMA TERANG BERSIH) ==================== -->
+  <div id="view-warga" class="container hidden">
+    <div class="card-white warga-header-card">
+      <div class="brand-left">
+        <div class="avatar-circle" id="warga-header-avatar">W</div>
+        <div>
+          <div style="font-size:15.5px;font-weight:800;color:#0f172a;" id="warga-greeting">Selamat Malam, Warga</div>
+          <div style="font-size:12px;font-weight:700;color:#059669;" id="warga-address-sub">Bagusrangin</div>
+        </div>
+      </div>
+      <button type="button" class="btn-keluar-red" onclick="logout()">Keluar</button>
+    </div>
+
+    <div class="card-white">
+      <div class="section-head-row" style="margin-bottom:10px;">
+        <div style="font-size:14.5px;font-weight:800;color:#0f172a;">&#128226; Papan Informasi RT 02</div>
+        <span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;">Resmi</span>
+      </div>
+      <div class="info-banner-blue">
+        <div class="ib-title-blue">Transparansi Iuran Wajib &amp; Sedekah Air Bersih (QRIS)</div>
+        <div class="ib-body">
+          Pindai kode <strong>QRIS Resmi RT 02 Bagusrangin</strong> saat mengetuk bulan <span style="color:#dc2626;font-weight:700;">&bull; Belum</span>, lalu unggah bukti transfer Anda. Besaran nominal akan dicatat &amp; diverifikasi oleh Ketua RT 02.
+        </div>
+      </div>
+      <div class="info-banner-yellow">
+        <div class="ib-title-yellow">Pelayanan Surat Pengantar RT 02</div>
+        <div class="ib-body">
+          Warga dapat mengajukan surat pengantar secara daring untuk diverifikasi dan diarsipkan oleh Pengurus RT 02 Bagusrangin.
+        </div>
+      </div>
+      <div class="info-banner-green">
+        <div class="ib-title-green">Jadwal Pengelolaan Sampah (Senin &amp; Kamis)</div>
+        <div class="ib-body">
+          &#127774; <strong>Senin Ceria:</strong> Pengambilan sampah organik oleh <em>Bung Wawan</em> &amp; setoran/penimbangan botol serta kantong plastik terpilah (kerja sama <em>PT Waste Hub</em>).<br>
+          &#127807; <strong>Kamis Semangat:</strong> Pengambilan sampah organik terpilah oleh <em>Bung Wawan</em>. Mohon disiapkan terpisah di depan rumah.
+        </div>
+      </div>
+    </div>
+
+    <div class="warga-grid-2x2">
+      <button type="button" class="warga-tile active" onclick="scrollToWargaDues()">
+        <span style="font-size:18px;">&#128179;</span>
+        <div class="wt-title">Iuran Wajib &amp; Sedekah Air Bersih</div>
+        <div class="wt-sub">Scan QRIS &amp; unggah bukti transfer</div>
+      </button>
+      <button type="button" class="warga-tile" onclick="openModal('modal-warga-surat')">
+        <span style="font-size:18px;">&#128196;</span>
+        <div class="wt-title">Surat Pengantar</div>
+        <div class="wt-sub">Pengajuan surat online</div>
+      </button>
+      <button type="button" class="warga-tile" onclick="openModal('modal-warga-lapor')">
+        <span style="font-size:18px;">&#128736;</span>
+        <div class="wt-title">Lapor Warga</div>
+        <div class="wt-sub">Aduan lingkungan &amp; SAB</div>
+      </button>
+      <button type="button" class="warga-tile" onclick="openWargaProfileModal()">
+        <span style="font-size:18px;">&#128100;</span>
+        <div class="wt-title">Profil</div>
+        <div class="wt-sub">Identitas NIK &amp; Nomor KK</div>
+      </button>
+    </div>
+
+    <div class="card-white" id="warga-dues-section">
+      <div class="section-head-row">
+        <div style="font-size:16px;font-weight:800;color:#0f172a;">Status Pembayaran</div>
+        <select id="warga-year-select" class="year-pill-yellow" onchange="changeWargaYear(this.value)">
+          <option value="2025">2025</option>
+          <option value="2026" selected>2026</option>
+          <option value="2027">2027</option>
+          <option value="2028">2028</option>
+          <option value="2029">2029</option>
+          <option value="2030">2030</option>
+        </select>
+      </div>
+      <div style="font-size:12px;color:#475569;margin-bottom:12px;">
+        Ketuk bulan <span style="color:#dc2626;font-weight:700;">&bull; Belum</span> untuk pindai QRIS &amp; unggah bukti.
+      </div>
+
+      <div class="warga-dues-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:13px;font-weight:800;color:#0f172a;">&#128179; Iuran Wajib Bulanan</span>
+          <span style="font-size:12.5px;font-weight:800;color:#2563eb;" id="warga-wajib-lunas-total">Lunas: Rp 0</span>
+        </div>
+        <div class="month-grid-3" id="warga-grid-wajib"></div>
+      </div>
+
+      <div class="warga-dues-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <span style="font-size:13px;font-weight:800;color:#0f172a;">&#128167; Sedekah Air Bersih (SAB)</span>
+          <span style="font-size:12.5px;font-weight:800;color:#059669;" id="warga-sab-lunas-total">Lunas: Rp 0</span>
+        </div>
+        <div class="month-grid-3" id="warga-grid-sab"></div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:8px;">Riwayat Layanan Terkini Anda:</div>
+        <div id="warga-history-list"></div>
+      </div>
+    </div>
+  </div>
 </div>
-<label class="form-label-dark">Jenis Keperluan Surat</label>
-<select id="surat-jenis" class="input-light" style="border-color:#f59e0b;margin-bottom:10px;">
-<option value="Perpanjangan KTP &amp; KK">Perpanjangan KTP & KK</option>
-<option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
-<option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option>
-<option value="Pengantar Nikah / KUA">Pengantar Nikah / KUA</option>
-<option value="Surat Keterangan Tidak Mampu (SKTM)">Surat Keterangan Tidak Mampu (SKTM)</option>
-<option value="Keperluan Administrasi Lainnya">Keperluan Administrasi Lainnya</option>
-</select>
-<label class="form-label-dark">Keterangan Tambahan</label>
-<textarea id="surat-ket" class="input-light" rows="3" placeholder="Tuliskan detail keperluan..."></textarea>
-<button type="button" class="btn-primary-blue" onclick="submitWargaSurat()">Kirim ke Ketua RT 02</button>
+
+<!-- ==================== MODAL-MODAL LENGKAP ==================== -->
+
+<!-- Modal Pendaftaran Warga Baru -->
+<div id="modal-register" class="modal-backdrop hidden">
+  <div class="modal-card-light">
+    <div class="modal-head">
+      <div class="modal-title-dark">&#128221; Pendaftaran Warga Baru RT 02</div>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-register')">&times;</button>
+    </div>
+    <label class="form-label-dark">Nama Lengkap (Sesuai KTP)</label>
+    <input type="text" id="reg-nama" class="input-light" placeholder="Contoh: Andri Teguh Prasetyo">
+    <label class="form-label-dark" style="margin-top:10px;">Alamat / Nomor Rumah (Bagusrangin)</label>
+    <input type="text" id="reg-alamat" class="input-light" placeholder="Contoh: Bagusrangin No. 12">
+    <label class="form-label-dark" style="margin-top:10px;">NIK (16 Digit KTP)</label>
+    <input type="text" id="reg-nik" class="input-light" maxlength="16" placeholder="3273xxxxxxxxxxxx">
+    <label class="form-label-dark" style="margin-top:10px;">Nomor KK (16 Digit)</label>
+    <input type="text" id="reg-kk" class="input-light" maxlength="16" placeholder="3273xxxxxxxxxxxx">
+    <label class="form-label-dark" style="margin-top:10px;">Nomor WhatsApp Aktif</label>
+    <input type="tel" id="reg-wa" class="input-light" placeholder="08xxxxxxxxxx">
+    <label class="form-label-dark" style="margin-top:10px;">Alamat Email</label>
+    <input type="email" id="reg-email" class="input-light" placeholder="nama@gmail.com">
+    <label class="form-label-dark" style="margin-top:10px;">Buat Kata Sandi</label>
+    <input type="password" id="reg-pass" class="input-light" placeholder="Minimal 6 karakter">
+    <button type="button" class="btn-primary-blue" onclick="submitRegister()">Kirim Pendaftaran ke Ketua RT 02</button>
+  </div>
 </div>
+
+<!-- Modal Lupa Kata Sandi -->
+<div id="modal-forgot" class="modal-backdrop hidden">
+  <div class="modal-card-light">
+    <div class="modal-head">
+      <div class="modal-title-dark">&#128273; Pemulihan Kata Sandi</div>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-forgot')">&times;</button>
+    </div>
+    <p style="font-size:12.5px;color:#475569;line-height:1.5;margin-bottom:12px;">
+      Demi keamanan data warga RT 02 Bagusrangin, pengaturan ulang kata sandi diverifikasi langsung oleh Ketua RT 02 melalui WhatsApp resmi pengurus.
+    </p>
+    <label class="form-label-dark">Email Terdaftar Anda</label>
+    <input type="email" id="forgot-email" class="input-light" placeholder="nama@gmail.com">
+    <button type="button" class="btn-primary-blue" onclick="requestResetPass()">Ajukan Reset ke Ketua RT 02</button>
+  </div>
 </div>
-​<div id="modal-warga-lapor" class="modal-backdrop hidden">
-<div class="modal-card-light">
-<div class="modal-head">
-<div class="modal-title-dark">🛠 Lapor Warga (Lingkungan & SAB)</div>
-<button type="button" class="btn-close-x" onclick="closeModal('modal-warga-lapor')">×</button>
+
+<!-- Modal QRIS Resmi RT 02 -->
+<div id="modal-qris" class="modal-backdrop hidden">
+  <div class="modal-card-light" style="text-align:center;">
+    <div class="modal-head">
+      <div class="modal-title-dark">QRIS Resmi RT 02 Bagusrangin</div>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-qris')">&times;</button>
+    </div>
+    <div style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:14px;padding:16px;margin-bottom:12px;">
+      <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:4px;">KAS RT 02 / RW 07 BAGUSRANGIN</div>
+      <div style="font-size:11px;color:#64748b;margin-bottom:12px;">NMID: ID1026002070299 &bull; Lebak Gede, Bandung</div>
+      <svg width="170" height="170" viewBox="0 0 100 100" style="background:#fff;padding:6px;border:1px solid #e2e8f0;border-radius:8px;">
+        <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+        <rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
+        <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+        <rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
+        <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+        <rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
+        <rect x="42" y="10" width="8" height="8" fill="#0f172a"/>
+        <rect x="54" y="18" width="8" height="16" fill="#0f172a"/>
+        <rect x="10" y="42" width="16" height="8" fill="#0f172a"/>
+        <rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
+        <text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
+        <rect x="70" y="44" width="20" height="8" fill="#0f172a"/>
+        <rect x="44" y="70" width="10" height="22" fill="#0f172a"/>
+        <rect x="64" y="68" width="26" height="10" fill="#0f172a"/>
+        <rect x="74" y="82" width="16" height="10" fill="#0f172a"/>
+      </svg>
+    </div>
+    <button type="button" class="btn-primary-green" onclick="closeModal('modal-qris')">Tutup</button>
+  </div>
 </div>
-<label class="form-label-dark">Kategori Laporan</label>
-<select id="lapor-kategori" class="input-light" style="margin-bottom:10px;">
-<option value="Penerangan &amp; Fasilitas Gang">Penerangan & Fasilitas Gang</option>
-<option value="Sarana Air Bersih (SAB)">Sarana Air Bersih (SAB)</option>
-<option value="Lingkungan / Sampah">Lingkungan / Sampah</option>
-<option value="Keamanan &amp; Ketertiban">Keamanan & Ketertiban</option>
-</select>
-<label class="form-label-dark">Detail Kejadian / Lokasi</label>
-<textarea id="lapor-detail" class="input-light" rows="3" placeholder="Tuliskan detail aduan atau lokasi secara jelas..."></textarea>
-<button type="button" class="btn-primary-orange" onclick="submitWargaLapor()">Kirim Laporan ke Ketua RT 02</button>
+
+<!-- Modal Detail Permohonan Admin + Pratinjau Bukti Transfer -->
+<div id="modal-admin-detail" class="modal-backdrop hidden">
+  <div class="modal-card-dark">
+    <div class="modal-head">
+      <div class="modal-title-gold" id="detail-modal-title">Detail Permohonan</div>
+      <button type="button" class="btn-close-x" style="color:#94a3b8;" onclick="closeModal('modal-admin-detail')">&times;</button>
+    </div>
+    <div class="card-dark-inner" id="detail-modal-body" style="font-size:12.5px;line-height:1.65;color:#e2e8f0;margin-bottom:14px;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button type="button" style="background:#334155;border:none;color:#fff;font-weight:700;padding:11px;border-radius:11px;cursor:pointer;" onclick="closeModal('modal-admin-detail')">Tutup</button>
+      <button type="button" id="detail-modal-approve-btn" style="background:#65a30d;border:none;color:#fff;font-weight:800;padding:11px;border-radius:11px;cursor:pointer;">&#10003; Verifikasi &amp; Setujui</button>
+    </div>
+  </div>
 </div>
+
+<!-- Modal Atur Status & Nominal Bulan (Admin) -->
+<div id="modal-admin-month" class="modal-backdrop hidden">
+  <div class="modal-card-dark">
+    <div class="modal-head">
+      <div class="modal-title-gold" id="adm-month-title">Atur Status &amp; Nominal Iuran</div>
+      <button type="button" class="btn-close-x" style="color:#94a3b8;" onclick="closeModal('modal-admin-month')">&times;</button>
+    </div>
+    <div id="adm-month-sub" style="font-size:12.5px;color:#cbd5e1;margin-bottom:10px;"></div>
+    <label class="form-label">Pilih Status Pembayaran</label>
+    <div class="status-btn-row" style="margin-bottom:12px;">
+      <button type="button" class="st-choice" id="choice-belum" onclick="selectMonthStatusChoice('belum')">&#128308; Belum</button>
+      <button type="button" class="st-choice" id="choice-dicek" onclick="selectMonthStatusChoice('dicek')">&#128993; Dicek</button>
+      <button type="button" class="st-choice" id="choice-lunas" onclick="selectMonthStatusChoice('lunas')">&#128994; Lunas</button>
+    </div>
+    <label class="form-label">Nominal Rupiah Bulan Ini (Rp)</label>
+    <input type="number" id="adm-month-nominal" class="input-dark" placeholder="50000">
+    <div id="adm-month-proof-box" style="margin-top:10px;"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;">
+      <button type="button" style="background:#334155;border:none;color:#fff;font-weight:700;padding:11px;border-radius:11px;cursor:pointer;" onclick="closeModal('modal-admin-month')">Batal</button>
+      <button type="button" style="background:#2563eb;border:none;color:#fff;font-weight:800;padding:11px;border-radius:11px;cursor:pointer;" onclick="saveAdminMonthPopup()">Simpan Perubahan</button>
+    </div>
+  </div>
 </div>
-​<div id="modal-warga-profile" class="modal-backdrop hidden">
-<div class="modal-card-light">
-<div class="modal-head">
-<div class="modal-title-dark">💳 Identitas & Foto Profil Warga</div>
-<button type="button" class="btn-close-x" onclick="closeModal('modal-warga-profile')">×</button>
+
+<!-- Modal Atur Tarif Warga (Admin) -->
+<div id="modal-admin-tarif" class="modal-backdrop hidden">
+  <div class="modal-card-dark">
+    <div class="modal-head">
+      <div class="modal-title-gold">Atur Tarif Iuran Warga</div>
+      <button type="button" class="btn-close-x" style="color:#94a3b8;" onclick="closeModal('modal-admin-tarif')">&times;</button>
+    </div>
+    <div id="tarif-warga-name" style="font-size:13px;font-weight:700;color:#34d399;margin-bottom:10px;"></div>
+    <label class="form-label">Tarif Iuran Wajib Bulanan (Rp)</label>
+    <input type="number" id="input-tarif-wajib" class="input-dark" style="margin-bottom:10px;">
+    <label class="form-label">Tarif Sedekah Air Bersih / SAB (Rp)</label>
+    <input type="number" id="input-tarif-sab" class="input-dark">
+    <button type="button" class="btn-primary-blue" onclick="saveWargaTarif()">Simpan Tarif</button>
+  </div>
 </div>
-<div class="profile-field-box" style="display:flex;align-items:center;gap:12px;">
-<div class="avatar-circle" id="prof-modal-avatar" style="width:58px;height:58px;font-size:22px;">W</div>
-<div>
-<div style="font-size:12.5px;font-weight:800;color:#0f172a;margin-bottom:5px;">Foto Profil Warga</div>
-<label style="display:inline-block;background:#0284c7;color:#fff;font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:8px;cursor:pointer;">
-📷 Ganti Foto
-<input type="file" accept="image/*" style="display:none;" onchange="handleProfilePhotoUpload(event)">
-</label>
-<div style="font-size:10.5px;color:#64748b;margin-top:4px;">Foto otomatis tersimpan ke akun Anda.</div>
+
+<!-- Modal Pembayaran QRIS Warga + Pratinjau Bukti Transfer -->
+<div id="modal-warga-pay" class="modal-backdrop hidden">
+  <div class="modal-card-light">
+    <div class="modal-head">
+      <div class="modal-title-dark" id="pay-modal-title">Konfirmasi Pembayaran QRIS</div>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-warga-pay')">&times;</button>
+    </div>
+    <div style="text-align:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:800;color:#0f172a;margin-bottom:4px;">Pindai QRIS Resmi RT 02 Bagusrangin</div>
+      <div id="pay-nominal-tag" style="font-size:13px;font-weight:800;color:#2563eb;margin-bottom:8px;">Tagihan: Rp 50.000</div>
+      <svg width="130" height="130" viewBox="0 0 100 100" style="background:#fff;padding:5px;border:1px solid #cbd5e1;border-radius:8px;">
+        <rect x="6" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+        <rect x="13" y="13" width="12" height="12" fill="#0f172a"/>
+        <rect x="68" y="6" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+        <rect x="75" y="13" width="12" height="12" fill="#0f172a"/>
+        <rect x="6" y="68" width="26" height="26" fill="none" stroke="#0f172a" stroke-width="5"/>
+        <rect x="13" y="75" width="12" height="12" fill="#0f172a"/>
+        <rect x="38" y="38" width="24" height="24" rx="4" fill="#10b981"/>
+        <text x="50" y="53" text-anchor="middle" fill="#fff" font-size="9" font-weight="900">RT02</text>
+        <rect x="44" y="12" width="12" height="16" fill="#0f172a"/>
+        <rect x="12" y="44" width="18" height="10" fill="#0f172a"/>
+        <rect x="70" y="44" width="18" height="10" fill="#0f172a"/>
+        <rect x="44" y="70" width="12" height="20" fill="#0f172a"/>
+        <rect x="66" y="68" width="24" height="22" fill="#0f172a"/>
+      </svg>
+    </div>
+    <label class="form-label-dark">Unggah Bukti Transfer (Foto/Struk)</label>
+    <input type="file" id="pay-proof-input" accept="image/*" class="input-light" onchange="previewPayProof(event)">
+    <div id="pay-proof-preview-wrap" class="hidden" style="margin-top:10px;text-align:center;">
+      <div style="font-size:11px;font-weight:700;color:#059669;margin-bottom:4px;">Pratinjau Bukti Transfer Siap Kirim:</div>
+      <img id="pay-proof-preview-img" src="" alt="Pratinjau Bukti" style="max-height:160px;max-width:100%;border-radius:10px;border:1px solid #cbd5e1;">
+    </div>
+    <button type="button" class="btn-primary-blue" onclick="submitWargaPayment()">Kirim Konfirmasi ke Ketua RT 02</button>
+  </div>
 </div>
+
+<!-- Modal Pengajuan Surat Pengantar Warga -->
+<div id="modal-warga-surat" class="modal-backdrop hidden">
+  <div class="modal-card-light">
+    <div class="modal-head">
+      <div class="modal-title-dark">&#128196; Pengajuan Surat Pengantar</div>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-warga-surat')">&times;</button>
+    </div>
+    <label class="form-label-dark">Nama Yang Mengajukan Surat Pengantar</label>
+    <input type="text" id="surat-pemohon" class="input-light" readonly>
+    <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:11px;margin:10px 0;font-size:12px;line-height:1.5;color:#1e3a8a;">
+      <strong>Data Profil Otomatis Terlampir ke Ketua RT 02:</strong><br>
+      Alamat: <span id="surat-auto-alamat"></span><br>
+      NIK (16 Digit): <span id="surat-auto-nik" style="color:#2563eb;font-weight:700;"></span><br>
+      No. KK (16 Digit): <span id="surat-auto-kk" style="color:#059669;font-weight:700;"></span>
+    </div>
+    <label class="form-label-dark">Jenis Keperluan Surat</label>
+    <select id="surat-jenis" class="input-light" style="border-color:#f59e0b;margin-bottom:10px;">
+      <option value="Pemutakhiran Data KTP / KK">Pemutakhiran Data KTP / KK</option>
+      <option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option>
+      <option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option>
+      <option value="Pengantar Nikah / KUA">Pengantar Nikah / KUA</option>
+      <option value="Surat Keterangan Tidak Mampu (SKTM)">Surat Keterangan Tidak Mampu (SKTM)</option>
+      <option value="Keperluan Administrasi Lainnya">Keperluan Administrasi Lainnya</option>
+    </select>
+    <label class="form-label-dark">Keterangan Tambahan</label>
+    <textarea id="surat-ket" class="input-light" rows="3" placeholder="Tuliskan detail keperluan..."></textarea>
+    <button type="button" class="btn-primary-blue" onclick="submitWargaSurat()">Kirim ke Ketua RT 02</button>
+  </div>
 </div>
-<div class="profile-field-box" style="display:flex;justify-content:space-between;align-items:center;">
-<div>
-<div class="pf-label">Nama Lengkap</div>
-<div class="pf-val" id="prof-nama"></div>
+
+<!-- Modal Lapor Warga -->
+<div id="modal-warga-lapor" class="modal-backdrop hidden">
+  <div class="modal-card-light">
+    <div class="modal-head">
+      <div class="modal-title-dark">&#128736; Lapor Warga (Lingkungan &amp; SAB)</div>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-warga-lapor')">&times;</button>
+    </div>
+    <label class="form-label-dark">Kategori Laporan</label>
+    <select id="lapor-kategori" class="input-light" style="margin-bottom:10px;">
+      <option value="Penerangan &amp; Fasilitas Gang">Penerangan &amp; Fasilitas Gang</option>
+      <option value="Sarana Air Bersih (SAB)">Sarana Air Bersih (SAB)</option>
+      <option value="Lingkungan / Sampah">Lingkungan / Sampah</option>
+      <option value="Keamanan &amp; Ketertiban">Keamanan &amp; Ketertiban</option>
+    </select>
+    <label class="form-label-dark">Detail Kejadian / Lokasi</label>
+    <textarea id="lapor-detail" class="input-light" rows="3" placeholder="Tuliskan detail aduan atau lokasi secara jelas..."></textarea>
+    <button type="button" class="btn-primary-orange" onclick="submitWargaLapor()">Kirim Laporan ke Ketua RT 02</button>
+  </div>
 </div>
-<span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">Warga Aktif</span>
+
+<!-- Modal Identitas & Foto Profil Warga -->
+<div id="modal-warga-profile" class="modal-backdrop hidden">
+  <div class="modal-card-light">
+    <div class="modal-head">
+      <div class="modal-title-dark">&#128179; Identitas &amp; Foto Profil Warga</div>
+      <button type="button" class="btn-close-x" onclick="closeModal('modal-warga-profile')">&times;</button>
+    </div>
+
+    <div class="profile-field-box" style="display:flex;align-items:center;gap:14px;">
+      <div class="avatar-circle profile-large" id="prof-modal-avatar">W</div>
+      <div>
+        <div style="font-size:13px;font-weight:800;color:#0f172a;margin-bottom:6px;">Foto Profil Warga</div>
+        <label style="display:inline-block;background:#0284c7;color:#fff;font-size:12px;font-weight:700;padding:7px 14px;border-radius:9px;cursor:pointer;">
+          &#128247; Ganti Foto
+          <input type="file" accept="image/*" style="display:none;" onchange="openPhotoCropEditor(event)">
+        </label>
+        <div style="font-size:11px;color:#64748b;margin-top:5px;line-height:1.35;">Pilih foto untuk mengatur zoom lingkaran sebelum disimpan.</div>
+      </div>
+    </div>
+    <!-- Editor Foto Profil (Geser Langsung dengan Jari/Mouse + Zoom) -->
+    <div id="photo-crop-editor" class="photo-editor-box hidden">
+      <div style="font-size:12px;font-weight:800;color:#1e3a8a;margin-bottom:3px;">Geser Foto di Lingkaran &amp; Atur Zoom</div>
+      <div style="font-size:11px;color:#475569;margin-bottom:8px;">Sentuh &amp; geser foto langsung untuk memposisikan wajah</div>
+      <div class="crop-preview-ring" id="crop-preview-ring">
+        <canvas id="crop-preview-canvas" width="160" height="160" style="width:100%;height:100%;display:block;"></canvas>
+      </div>
+      <div class="slider-row">
+        <span>Zoom</span>
+        <input type="range" id="crop-zoom" min="1" max="3" step="0.05" value="1.2" oninput="renderCropPreview()">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        <button type="button" style="background:#64748b;border:none;color:#fff;font-size:12px;font-weight:700;padding:8px;border-radius:9px;cursor:pointer;" onclick="cancelPhotoCropEditor()">Batal</button>
+        <button type="button" style="background:#16a34a;border:none;color:#fff;font-size:12px;font-weight:800;padding:8px;border-radius:9px;cursor:pointer;" onclick="saveCroppedProfilePhoto()">Simpan Foto</button>
+      </div>
+    </div>
+
+    <div class="profile-field-box" style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="pf-label">Nama Lengkap</div>
+        <div class="pf-val" id="prof-nama"></div>
+      </div>
+      <span style="background:#dcfce7;color:#15803d;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">Warga Aktif</span>
+    </div>
+    <div class="profile-field-box">
+      <div class="pf-label">Alamat / No. Rumah</div>
+      <div class="pf-val" style="color:#059669;" id="prof-alamat"></div>
+    </div>
+    <div class="profile-field-box" style="display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div class="pf-label">NIK (16 Digit)</div>
+        <div class="pf-val" style="color:#2563eb;" id="prof-nik"></div>
+      </div>
+      <button type="button" style="background:#e0e7ff;border:none;color:#1d4ed8;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;" id="btn-toggle-prof-nik" onclick="toggleProfileNik()">Tampilkan</button>
+    </div>
+    <div class="profile-field-box">
+      <div class="pf-label">Nomor KK (16 Digit)</div>
+      <div class="pf-val" style="color:#059669;" id="prof-kk"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div class="profile-field-box" style="margin-bottom:0;">
+        <div class="pf-label">No. WhatsApp</div>
+        <div class="pf-val" style="font-size:12.5px;" id="prof-wa"></div>
+      </div>
+      <div class="profile-field-box" style="margin-bottom:0;">
+        <div class="pf-label">Email Terdaftar</div>
+        <div class="pf-val" style="font-size:12px;word-break:break-all;" id="prof-email"></div>
+      </div>
+    </div>
+    <div class="profile-field-box" style="margin-top:9px;margin-bottom:0;display:flex;justify-content:space-between;align-items:center;background:#eff6ff;border-color:#dbeafe;">
+      <span style="font-size:11.5px;color:#475569;">Tarif Iuran Bulanan</span>
+      <span style="font-size:11.5px;font-weight:800;color:#2563eb;" id="prof-tarif"></span>
+    </div>
+  </div>
 </div>
-<div class="profile-field-box">
-<div class="pf-label">Alamat / No. Rumah</div>
-<div class="pf-val" style="color:#059669;" id="prof-alamat"></div>
-</div>
-<div class="profile-field-box" style="display:flex;justify-content:space-between;align-items:center;">
-<div>
-<div class="pf-label">NIK (16 Digit)</div>
-<div class="pf-val" style="color:#2563eb;" id="prof-nik"></div>
-</div>
-<button type="button" style="background:#e0e7ff;border:none;color:#1d4ed8;font-size:11px;font-weight:700;padding:6px 10px;border-radius:8px;cursor:pointer;" onclick="toggleProfileNik()">Tampilkan</button>
-</div>
-<div class="profile-field-box">
-<div class="pf-label">Nomor KK (16 Digit)</div>
-<div class="pf-val" style="color:#059669;" id="prof-kk"></div>
-</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-<div class="profile-field-box" style="margin-bottom:0;">
-<div class="pf-label">No. WhatsApp</div>
-<div class="pf-val" style="font-size:12.5px;" id="prof-wa"></div>
-</div>
-<div class="profile-field-box" style="margin-bottom:0;">
-<div class="pf-label">Email Terdaftar</div>
-<div class="pf-val" style="font-size:12px;word-break:break-all;" id="prof-email"></div>
-</div>
-</div>
-<div class="profile-field-box" style="margin-top:9px;margin-bottom:0;display:flex;justify-content:space-between;align-items:center;">
-<span style="font-size:11.5px;color:#475569;">Tarif Iuran Bulanan</span>
-<span style="font-size:11.5px;font-weight:800;color:#2563eb;" id="prof-tarif"></span>
-</div>
-</div>
-</div>
-​<!-- Firebase SDK (Compat v10) -->
-<script src="[https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js)"></script>
-<script src="[https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js](https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js)"></script>
-​<script>
+
+<!-- Firebase SDK (Compat v10) -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+/* ==================== KONFIGURASI UTAMA & FIREBASE ==================== */
 const ADMIN_EMAIL = 'rt02bagusrangin@gmail.com';
 const ADMIN_PASS = 'Bara0207';
 const YEARS = ['2025', '2026', '2027', '2028', '2029', '2030'];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 const DB_PATH = 'rt02_bagusrangin_v1';
-​const firebaseConfig = {
-apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
-authDomain: "iuran-wajib-rt-02.firebaseapp.com",
-databaseURL: "https://iuran-wajib-rt-02-default-rtdb.asia-southeast1.firebasedatabase.app",
-projectId: "iuran-wajib-rt-02",
-storageBucket: "iuran-wajib-rt-02.firebasestorage.app",
-messagingSenderId: "1094291576795",
-appId: "1:1094291576795:web:2fbe803485650c286479fe",
-measurementId: "G-HBVWSQ8661"
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAr4hq-hhM1P_rrnJR27opo826GJ1KoS60",
+  authDomain: "iuran-wajib-rt-02.firebaseapp.com",
+  databaseURL: "https://iuran-wajib-rt-02-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "iuran-wajib-rt-02",
+  storageBucket: "iuran-wajib-rt-02.firebasestorage.app",
+  messagingSenderId: "1094291576795",
+  appId: "1:1094291576795:web:2fbe803485650c286479fe",
+  measurementId: "G-HBVWSQ8661"
 };
-​let dbRef = null;
+
+let dbRef = null;
 let isFirebaseReady = false;
-​function initFirebase() {
-const pill = document.getElementById('firebase-status-pill');
-try {
-if (firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('ISI_')) {
-if (!firebase.apps.length) {
-firebase.initializeApp(firebaseConfig);
+let isSyncingFromRemote = false;
+
+function initFirebase() {
+  const pill = document.getElementById('firebase-status-pill');
+  try {
+    if (typeof firebase !== 'undefined' && firebaseConfig.apiKey) {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      dbRef = firebase.database().ref(DB_PATH);
+      isFirebaseReady = true;
+      if (pill) pill.innerHTML = '<span class="dot-live"></span> Firebase &bull; Real-Time';
+
+      dbRef.on('value', (snap) => {
+        const val = snap.val();
+        if (val) {
+          isSyncingFromRemote = true;
+          state.wargaList = Array.isArray(val.wargaList) ? val.wargaList : Object.values(val.wargaList || {});
+          state.suratList = Array.isArray(val.suratList) ? val.suratList : Object.values(val.suratList || {});
+          state.laporList = Array.isArray(val.laporList) ? val.laporList : Object.values(val.laporList || {});
+          state.wargaList.forEach(w => {
+            if (!w.iuran) w.iuran = buatIuranKosong();
+          });
+          localStorage.setItem(DB_PATH, JSON.stringify(state));
+          isSyncingFromRemote = false;
+          refreshActiveView();
+        } else {
+          saveState();
+        }
+      }, () => {
+        if (pill) pill.innerHTML = '<span class="dot-live" style="background:#facc15;"></span> Lokal &bull; Real-Time';
+      });
+    }
+  } catch (err) {
+    if (pill) pill.innerHTML = '<span class="dot-live" style="background:#facc15;"></span> Lokal &bull; Real-Time';
+  }
 }
-dbRef = firebase.database().ref(DB_PATH);
-isFirebaseReady = true;
-if (pill) pill.innerHTML = '<span class="dot-live"></span> Firebase • Online';
-​dbRef.on('value', (snap) => {
-const val = snap.val();
-if (val) {
-state.wargaList = Array.isArray(val.wargaList) ? val.wargaList : Object.values(val.wargaList || {});
-state.suratList = Array.isArray(val.suratList) ? val.suratList : Object.values(val.suratList || {});
-state.laporList = Array.isArray(val.laporList) ? val.laporList : Object.values(val.laporList || {});
-state.wargaList.forEach(w => { if (!w.iuran) w.iuran = buatIuranKosong(); });
-localStorage.setItem(DB_PATH, JSON.stringify(state));
-refreshActiveView();
-} else {
-saveState();
-}
+
+/* Sinkronisasi real-time antar tab browser secara instan */
+window.addEventListener('storage', (e) => {
+  if (e.key === DB_PATH && e.newValue) {
+    try {
+      const parsed = JSON.parse(e.newValue);
+      if (parsed && Array.isArray(parsed.wargaList)) {
+        state = parsed;
+        refreshActiveView();
+      }
+    } catch (err) {}
+  }
 });
-} else {
-if (pill) pill.innerHTML = '<span class="dot-live" style="background:#facc15;"></span> Lokal • Isi Config';
+
+/* ==================== DATA AWAL SIMULASI VIRTUAL ==================== */
+function buatIuranKosong() {
+  const obj = {};
+  YEARS.forEach(y => {
+    obj[y] = { wajib: {}, sab: {} };
+    MONTHS.forEach(m => {
+      obj[y].wajib[m] = { status: 'belum', nominal: 50000, proof: '' };
+      obj[y].sab[m] = { status: 'belum', nominal: 25000, proof: '' };
+    });
+  });
+  return obj;
 }
-} catch (err) {
-if (pill) pill.innerHTML = '<span class="dot-live" style="background:#ef4444;"></span> Offline';
+
+function createInitialState() {
+  const iuranDemo = buatIuranKosong();
+  iuranDemo['2026'].wajib['Jan'] = { status: 'lunas', nominal: 50000, proof: '' };
+  iuranDemo['2026'].wajib['Feb'] = { status: 'lunas', nominal: 50000, proof: '' };
+  iuranDemo['2026'].sab['Jan'] = { status: 'lunas', nominal: 25000, proof: '' };
+  iuranDemo['2026'].sab['Feb'] = { status: 'dicek', nominal: 25000, proof: '' };
+
+  return {
+    wargaList: [
+      {
+        id: 'w-demo-01',
+        nama: 'Budi Santoso',
+        alamat: 'Bagusrangin No. 08',
+        nik: '3273021405850002',
+        kk: '3273021004120009',
+        wa: '081220345678',
+        email: 'warga@gmail.com',
+        password: '123456',
+        approved: true,
+        photo: '',
+        tarifWajib: 50000,
+        tarifSab: 25000,
+        iuran: iuranDemo
+      }
+    ],
+    suratList: [
+      {
+        id: 'sp-demo-01',
+        wargaId: 'w-demo-01',
+        nomor: '001/SP-RT02/RW07/XII/2026',
+        pemohon: 'Budi Santoso',
+        alamat: 'Bagusrangin No. 08',
+        nik: '3273021405850002',
+        kk: '3273021004120009',
+        jenis: 'Surat Keterangan Domisili',
+        keterangan: 'Keperluan administrasi perbankan',
+        status: 'belum'
+      }
+    ],
+    laporList: []
+  };
 }
-}
-​function buatIuranKosong() {
-const obj = {};
-YEARS.forEach(y => {
-obj[y] = { wajib: {}, sab: {} };
-MONTHS.forEach(m => {
-obj[y].wajib[m] = { status: 'belum', nominal: 50000 };
-obj[y].sab[m] = { status: 'belum', nominal: 25000 };
-});
-});
-return obj;
-}
-​function createInitialState() {
-return {
-wargaList: [],
-suratList: [],
-laporList: []
-};
-}
-​let state = loadState();
+
+let state = loadState();
 let session = JSON.parse(sessionStorage.getItem('rt02_session') || 'null');
 let adminYear = '2026';
 let wargaYear = '2026';
@@ -762,576 +2016,985 @@ let showAdminNik = false;
 let showProfileNik = false;
 let activeTarifWargaId = null;
 let activePayContext = null;
+let pendingProofDataUrl = '';
 let activeMonthPopup = null;
-​function loadState() {
-try {
-const raw = localStorage.getItem(DB_PATH);
-if (raw) {
-const parsed = JSON.parse(raw);
-if (parsed && Array.isArray(parsed.wargaList)) return parsed;
+let cropSourceImage = null;
+let cropOffsetX = 0;
+let cropOffsetY = 0;
+let isDraggingCrop = false;
+let dragStartX = 0;
+let dragStartY = 0;
+let toastTimer = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(DB_PATH);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.wargaList)) return parsed;
+    }
+  } catch (e) {}
+  const init = createInitialState();
+  localStorage.setItem(DB_PATH, JSON.stringify(init));
+  return init;
 }
-} catch (e) {}
-const init = createInitialState();
-localStorage.setItem(DB_PATH, JSON.stringify(init));
-return init;
+
+function saveState() {
+  localStorage.setItem(DB_PATH, JSON.stringify(state));
+  if (isFirebaseReady && dbRef && !isSyncingFromRemote) {
+    dbRef.set(state).catch(() => {});
+  }
 }
-​function saveState() {
-localStorage.setItem(DB_PATH, JSON.stringify(state));
-if (isFirebaseReady && dbRef) {
-dbRef.set(state).catch(() => {});
+
+/* ==================== NOTIFIKASI TOAST ==================== */
+function showToast(msg, type = 'info') {
+  const el = document.getElementById('toast-banner');
+  const txt = document.getElementById('toast-text');
+  el.className = 'toast-banner toast-' + type;
+  txt.textContent = msg;
+  el.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add('hidden');
+  }, 3600);
 }
+
+function hideToast() {
+  document.getElementById('toast-banner').classList.add('hidden');
 }
-​function formatRupiah(num) {
-return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+
+/* ==================== UTILITAS FORMAT & JAM WIB ==================== */
+function formatRupiah(num) {
+  return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
 }
-​function maskDigits(str) {
-if (!str || str.length < 4) return '****';
-return str.slice(0, 4) + '';
+
+function maskDigits(str) {
+  if (!str || str.length < 4) return '****************';
+  return str.slice(0, 4) + '************';
 }
-​function updateClock() {
-const now = new Date();
-const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
-const h = now.getHours();
-let salam = 'Selamat Malam';
-if (h >= 4 && h < 11) salam = 'Selamat Pagi';
-else if (h >= 11 && h < 15) salam = 'Selamat Siang';
-else if (h >= 15 && h < 18) salam = 'Selamat Sore';
-​const pad = n => String(n).padStart(2, '0');
-const str = ${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} • ${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB;
-​const lc = document.getElementById('login-clock');
-const ac = document.getElementById('admin-clock');
-const lg = document.getElementById('login-greeting');
-if (lc) lc.textContent = str;
-if (ac) ac.textContent = str;
-if (lg) lg.textContent = ${salam} Warga RT 02 Bagusrangin;
-​if (session && session.role === 'warga') {
-const w = state.wargaList.find(x => x.id === session.id);
-const wg = document.getElementById('warga-greeting');
-if (w && wg) wg.textContent = ${salam}, ${w.nama};
-}
+
+function updateClock() {
+  const now = new Date();
+  const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+  const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+  const h = now.getHours();
+  let salam = 'Selamat Malam';
+  if (h >= 4 && h < 11) salam = 'Selamat Pagi';
+  else if (h >= 11 && h < 15) salam = 'Selamat Siang';
+  else if (h >= 15 && h < 18) salam = 'Selamat Sore';
+
+  const pad = n => String(n).padStart(2, '0');
+  const str = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()} • ${pad(h)}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
+
+  const lc = document.getElementById('login-clock');
+  const ac = document.getElementById('admin-clock');
+  const lg = document.getElementById('login-greeting');
+  if (lc) lc.textContent = str;
+  if (ac) ac.textContent = str;
+  if (lg) lg.textContent = `${salam} Warga RT 02 Bagusrangin`;
+
+  if (session && session.role === 'warga') {
+    const w = state.wargaList.find(x => x.id === session.id);
+    const wg = document.getElementById('warga-greeting');
+    if (w && wg) wg.textContent = `${salam}, ${w.nama}`;
+  }
 }
 setInterval(updateClock, 1000);
-​function togglePass(inputId, btn) {
-const inp = document.getElementById(inputId);
-if (inp.type === 'password') {
-inp.type = 'text';
-btn.textContent = 'Sembunyikan';
-} else {
-inp.type = 'password';
-btn.textContent = 'Tampilkan';
+
+/* ==================== AUTENTIKASI & PENDAFTARAN ==================== */
+function fillDemoAccount(role) {
+  if (role === 'admin') {
+    document.getElementById('login-email').value = ADMIN_EMAIL;
+    document.getElementById('login-pass').value = ADMIN_PASS;
+    showToast('Akun Ketua RT 02 diisikan. Ketuk tombol MASUK.', 'info');
+  } else {
+    document.getElementById('login-email').value = 'warga@gmail.com';
+    document.getElementById('login-pass').value = '123456';
+    showToast('Akun Warga Contoh diisikan. Ketuk tombol MASUK.', 'info');
+  }
 }
+
+function togglePass(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (inp.type === 'password') {
+    inp.type = 'text';
+    btn.textContent = 'Sembunyikan';
+  } else {
+    inp.type = 'password';
+    btn.textContent = 'Tampilkan';
+  }
 }
-​function showLoginAlert(msg, isSuccess = false) {
-const a = document.getElementById('login-alert');
-const s = document.getElementById('login-success');
-a.classList.add('hidden');
-s.classList.add('hidden');
-if (isSuccess) {
-s.textContent = msg;
-s.classList.remove('hidden');
-} else {
-a.textContent = msg;
-a.classList.remove('hidden');
+
+function showLoginAlert(msg, isSuccess = false) {
+  const a = document.getElementById('login-alert');
+  const s = document.getElementById('login-success');
+  a.classList.add('hidden');
+  s.classList.add('hidden');
+  if (isSuccess) {
+    s.textContent = msg;
+    s.classList.remove('hidden');
+  } else {
+    a.textContent = msg;
+    a.classList.remove('hidden');
+  }
 }
+
+function handleLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const pass = document.getElementById('login-pass').value.trim();
+
+  if (!email || !pass) {
+    showLoginAlert('Silakan masukkan alamat email dan kata sandi.');
+    return;
+  }
+
+  if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
+    session = { role: 'admin', email: ADMIN_EMAIL };
+    sessionStorage.setItem('rt02_session', JSON.stringify(session));
+    showToast('Berhasil masuk sebagai Ketua RT 02 Bagusrangin.', 'success');
+    renderApp();
+    return;
+  }
+
+  const warga = state.wargaList.find(w => w.email.toLowerCase() === email && w.password === pass);
+  if (!warga) {
+    showLoginAlert('Email atau kata sandi tidak cocok.');
+    return;
+  }
+  if (!warga.approved) {
+    showLoginAlert('Akun Anda masih berstatus Menunggu Persetujuan Ketua RT 02. Silakan masuk sebagai Ketua RT 02 untuk menyetujui antrean.');
+    return;
+  }
+
+  session = { role: 'warga', id: warga.id };
+  sessionStorage.setItem('rt02_session', JSON.stringify(session));
+  showToast(`Selamat datang, ${warga.nama}!`, 'success');
+  renderApp();
 }
-​function handleLogin() {
-const email = document.getElementById('login-email').value.trim().toLowerCase();
-const pass = document.getElementById('login-pass').value.trim();
-​if (!email || !pass) {
-showLoginAlert('Silakan masukkan alamat email dan kata sandi.');
-return;
+
+function logout() {
+  session = null;
+  sessionStorage.removeItem('rt02_session');
+  document.getElementById('login-alert').classList.add('hidden');
+  document.getElementById('login-success').classList.add('hidden');
+  renderApp();
 }
-​if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-session = { role: 'admin', email: ADMIN_EMAIL };
-sessionStorage.setItem('rt02_session', JSON.stringify(session));
-renderApp();
-return;
+
+function openModal(id) {
+  if (id === 'modal-warga-surat' && session && session.role === 'warga') {
+    const w = state.wargaList.find(x => x.id === session.id);
+    if (w) {
+      document.getElementById('surat-pemohon').value = w.nama;
+      document.getElementById('surat-auto-alamat').textContent = w.alamat;
+      document.getElementById('surat-auto-nik').textContent = w.nik;
+      document.getElementById('surat-auto-kk').textContent = w.kk;
+    }
+  }
+  document.getElementById(id).classList.remove('hidden');
 }
-​const warga = state.wargaList.find(w => w.email.toLowerCase() === email && w.password === pass);
-if (!warga) {
-showLoginAlert('Email atau kata sandi tidak cocok.');
-return;
+
+function closeModal(id) {
+  document.getElementById(id).classList.add('hidden');
 }
-if (!warga.approved) {
-showLoginAlert('Akun Anda masih berstatus Menunggu Persetujuan Ketua RT 02.');
-return;
+
+function submitRegister() {
+  const nama = document.getElementById('reg-nama').value.trim();
+  const alamat = document.getElementById('reg-alamat').value.trim();
+  const nik = document.getElementById('reg-nik').value.trim();
+  const kk = document.getElementById('reg-kk').value.trim();
+  const wa = document.getElementById('reg-wa').value.trim();
+  const email = document.getElementById('reg-email').value.trim().toLowerCase();
+  const password = document.getElementById('reg-pass').value.trim();
+
+  if (!nama || !alamat || nik.length !== 16 || kk.length !== 16 || !wa || !email || password.length < 6) {
+    showToast('Lengkapi semua data (NIK & KK wajib 16 digit, sandi min. 6 karakter).', 'warn');
+    return;
+  }
+  if (state.wargaList.some(w => w.email.toLowerCase() === email) || email === ADMIN_EMAIL) {
+    showToast('Alamat email tersebut sudah terdaftar.', 'warn');
+    return;
+  }
+
+  state.wargaList.push({
+    id: 'w-' + Date.now(),
+    nama,
+    alamat,
+    nik,
+    kk,
+    wa,
+    email,
+    password,
+    approved: false,
+    photo: '',
+    tarifWajib: 50000,
+    tarifSab: 25000,
+    iuran: buatIuranKosong()
+  });
+  saveState();
+  closeModal('modal-register');
+  ['reg-nama', 'reg-alamat', 'reg-nik', 'reg-kk', 'reg-wa', 'reg-email', 'reg-pass'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
+  showLoginAlert('Pendaftaran berhasil dikirim secara real-time! Akun Anda kini masuk ke antrean persetujuan Ketua RT 02 Bagusrangin.', true);
+  showToast('Pendaftaran warga baru terkirim ke Ketua RT 02.', 'success');
 }
-​session = { role: 'warga', id: warga.id };
-sessionStorage.setItem('rt02_session', JSON.stringify(session));
-renderApp();
+
+function requestResetPass() {
+  const em = document.getElementById('forgot-email').value.trim();
+  if (!em) {
+    showToast('Masukkan alamat email Anda terlebih dahulu.', 'warn');
+    return;
+  }
+  closeModal('modal-forgot');
+  showLoginAlert('Permintaan reset kata sandi telah dicatat. Silakan hubungi Ketua RT 02 Bagusrangin untuk verifikasi.', true);
 }
-​function logout() {
-session = null;
-sessionStorage.removeItem('rt02_session');
-document.getElementById('login-alert').classList.add('hidden');
-document.getElementById('login-success').classList.add('hidden');
-renderApp();
+
+/* ==================== RENDER UTAMA ==================== */
+function renderApp() {
+  const shell = document.getElementById('app-shell');
+  document.getElementById('view-login').classList.add('hidden');
+  document.getElementById('view-admin').classList.add('hidden');
+  document.getElementById('view-warga').classList.add('hidden');
+  shell.classList.remove('light-mode');
+
+  if (!session) {
+    document.getElementById('view-login').classList.remove('hidden');
+  } else if (session.role === 'admin') {
+    document.getElementById('view-admin').classList.remove('hidden');
+    renderAdminDashboard();
+  } else if (session.role === 'warga') {
+    shell.classList.add('light-mode');
+    document.getElementById('view-warga').classList.remove('hidden');
+    renderWargaPortal();
+  }
+  updateClock();
 }
-​function openModal(id) {
-if (id === 'modal-warga-surat' && session && session.role === 'warga') {
-const w = state.wargaList.find(x => x.id === session.id);
-if (w) {
-document.getElementById('surat-pemohon').value = w.nama;
-document.getElementById('surat-auto-alamat').textContent = w.alamat;
-document.getElementById('surat-auto-nik').textContent = w.nik;
-document.getElementById('surat-auto-kk').textContent = w.kk;
+
+function refreshActiveView() {
+  if (!session) return;
+  if (session.role === 'admin') renderAdminDashboard();
+  else if (session.role === 'warga') renderWargaPortal();
 }
+
+/* ==================== LOGIKA DASBOR KETUA RT 02 (ADMIN) ==================== */
+function switchAdminTab(tab) {
+  adminTab = tab;
+  ['iuran', 'surat', 'lapor', 'warga'].forEach(t => {
+    document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
+    document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tab);
+  });
+  renderAdminDashboard();
 }
-document.getElementById(id).classList.remove('hidden');
+
+function changeAdminYear(y) {
+  adminYear = y;
+  renderAdminDashboard();
 }
-​function closeModal(id) {
-document.getElementById(id).classList.add('hidden');
+
+function toggleAdminNik() {
+  showAdminNik = !showAdminNik;
+  document.getElementById('btn-toggle-nik-admin').textContent = showAdminNik ? 'Sembunyikan NIK/KK' : 'Tampilkan NIK/KK';
+  renderAdminDashboard();
 }
-​function submitRegister() {
-const nama = document.getElementById('reg-nama').value.trim();
-const alamat = document.getElementById('reg-alamat').value.trim();
-const nik = document.getElementById('reg-nik').value.trim();
-const kk = document.getElementById('reg-kk').value.trim();
-const wa = document.getElementById('reg-wa').value.trim();
-const email = document.getElementById('reg-email').value.trim().toLowerCase();
-const password = document.getElementById('reg-pass').value.trim();
-​if (!nama || !alamat || nik.length !== 16 || kk.length !== 16 || !wa || !email || password.length < 6) {
-alert('Mohon lengkapi seluruh data dengan benar (NIK & KK wajib 16 digit, kata sandi minimal 6 karakter).');
-return;
+
+function renderAdminDashboard() {
+  const pendingItems = [];
+  let verifiedCount = 0;
+  let totalDanaYear = 0;
+
+  state.wargaList.forEach(w => {
+    if (!w.approved) {
+      pendingItems.push({ type: 'warga', id: w.id, warga: w });
+    } else {
+      verifiedCount++;
+    }
+    const yData = (w.iuran && w.iuran[adminYear]) ? w.iuran[adminYear] : { wajib: {}, sab: {} };
+    MONTHS.forEach(m => {
+      const mw = yData.wajib[m] || { status: 'belum', nominal: w.tarifWajib, proof: '' };
+      const ms = yData.sab[m] || { status: 'belum', nominal: w.tarifSab, proof: '' };
+      if (mw.status === 'dicek') {
+        pendingItems.push({
+          type: 'iuran',
+          warga: w,
+          jenis: 'wajib',
+          labelJenis: 'Iuran Wajib',
+          bulan: m,
+          year: adminYear,
+          nominal: mw.nominal,
+          proof: mw.proof || ''
+        });
+      }
+      if (ms.status === 'dicek') {
+        pendingItems.push({
+          type: 'iuran',
+          warga: w,
+          jenis: 'sab',
+          labelJenis: 'Sedekah Air Bersih',
+          bulan: m,
+          year: adminYear,
+          nominal: ms.nominal,
+          proof: ms.proof || ''
+        });
+      }
+      if (mw.status === 'lunas') {
+        verifiedCount++;
+        totalDanaYear += Number(mw.nominal || 0);
+      }
+      if (ms.status === 'lunas') {
+        verifiedCount++;
+        totalDanaYear += Number(ms.nominal || 0);
+      }
+    });
+  });
+
+  state.suratList.forEach(s => {
+    if (s.status !== 'disetujui') pendingItems.push({ type: 'surat', item: s });
+    else verifiedCount++;
+  });
+
+  state.laporList.forEach(l => {
+    if (l.status !== 'selesai') pendingItems.push({ type: 'lapor', item: l });
+    else verifiedCount++;
+  });
+
+  document.getElementById('stat-pending').textContent = pendingItems.length;
+  document.getElementById('stat-verified').textContent = verifiedCount;
+  document.getElementById('dana-year-label').textContent = `Dana (${adminYear}):`;
+  document.getElementById('dana-total-val').textContent = formatRupiah(totalDanaYear);
+  document.getElementById('queue-count-badge').textContent = `${pendingItems.length} item`;
+
+  const qList = document.getElementById('admin-queue-list');
+  if (pendingItems.length === 0) {
+    qList.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:14px;">Tidak ada antrean menunggu persetujuan.</div>`;
+  } else {
+    qList.innerHTML = pendingItems.map((p, idx) => {
+      if (p.type === 'warga') {
+        return `<div class="queue-item">
+          <div class="q-info">
+            <div class="q-title">&#128100; Pendaftaran Warga Baru &bull; ${p.warga.nama}</div>
+            <div class="q-meta">${p.warga.alamat} &bull; NIK: ${p.warga.nik}</div>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button>
+            <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button>
+          </div>
+        </div>`;
+      }
+      if (p.type === 'surat') {
+        const s = p.item;
+        return `<div class="queue-item">
+          <div class="q-info">
+            <div class="q-title">&#128196; Surat Pengantar &bull; ${s.pemohon} (${s.alamat})</div>
+            <div class="q-meta">NIK: ${s.nik} &bull; KK: ${s.kk}<br>${s.nomor}</div>
+            <div class="q-desc">${s.jenis}</div>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button>
+            <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button>
+          </div>
+        </div>`;
+      }
+      if (p.type === 'iuran') {
+        return `<div class="queue-item">
+          <div class="q-info">
+            <div class="q-title">&#128179; ${p.warga.nama} &bull; ${p.labelJenis} (${p.bulan} ${p.year})</div>
+            <div class="q-desc">&#128196; ${formatRupiah(p.nominal)} ${p.proof ? '&bull; <span style="color:#34d399;">Bukti Terlampir</span>' : ''}</div>
+          </div>
+          <div class="q-actions">
+            <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Cek</button>
+            <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button>
+          </div>
+        </div>`;
+      }
+      const l = p.item;
+      return `<div class="queue-item">
+        <div class="q-info">
+          <div class="q-title">&#128736; Laporan Warga &bull; ${l.pelapor} (${l.alamat})</div>
+          <div class="q-desc">${l.detail}</div>
+        </div>
+        <div class="q-actions">
+          <button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button>
+          <button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Selesai</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  window._currentPendingItems = pendingItems;
+
+  const search = (document.getElementById('admin-search-warga').value || '').toLowerCase();
+  const approvedWarga = state.wargaList.filter(w => w.approved && w.nama.toLowerCase().includes(search));
+  const duesList = document.getElementById('admin-dues-list');
+  if (approvedWarga.length === 0) {
+    duesList.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada warga aktif yang cocok.</div>`;
+  } else {
+    duesList.innerHTML = approvedWarga.map(w => {
+      const yObj = w.iuran[adminYear];
+      let totW = 0, totS = 0;
+      MONTHS.forEach(m => {
+        if (yObj.wajib[m].status === 'lunas') totW += Number(yObj.wajib[m].nominal || 0);
+        if (yObj.sab[m].status === 'lunas') totS += Number(yObj.sab[m].nominal || 0);
+      });
+      const renderGrid = (jenis) => MONTHS.map(m => {
+        const st = yObj[jenis][m].status;
+        const dotCls = st === 'lunas' ? 'dot-green' : (st === 'dicek' ? 'dot-yellow' : 'dot-red');
+        return `<div class="m-box-dark ${st}" onclick="cycleAdminMonthStatus('${w.id}','${jenis}','${m}')">
+          <span class="dot-s ${dotCls}"></span>
+          <span>${m}</span>
+        </div>`;
+      }).join('');
+
+      return `<div class="warga-dues-card">
+        <div class="wd-header">
+          <div class="wd-name">${w.nama}</div>
+          <div class="wd-addr">${w.alamat}</div>
+        </div>
+        <div class="tarif-bar">
+          <span class="tarif-text">Tarif: W ${formatRupiah(w.tarifWajib)} &bull; SAB ${formatRupiah(w.tarifSab)}</span>
+          <button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Atur Tarif</button>
+        </div>
+        <div class="dues-sub-row">
+          <span class="dues-sub-title">&#128179; Iuran Wajib Bulanan</span>
+          <span class="dues-sub-total">Lunas: ${formatRupiah(totW)}</span>
+        </div>
+        <div class="month-grid-6">${renderGrid('wajib')}</div>
+        <div class="dues-sub-row">
+          <span class="dues-sub-title">&#128167; Sedekah Air Bersih (SAB)</span>
+          <span class="dues-sub-total">Lunas: ${formatRupiah(totS)}</span>
+        </div>
+        <div class="month-grid-6">${renderGrid('sab')}</div>
+      </div>`;
+    }).join('');
+  }
+
+  const suratContainer = document.getElementById('admin-surat-list');
+  if (state.suratList.length === 0) {
+    suratContainer.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada permohonan surat pengantar.</div>`;
+  } else {
+    suratContainer.innerHTML = state.suratList.map(s => `<div class="warga-dues-card">
+      <div style="font-size:12.5px;font-weight:800;color:#38bdf8;">${s.nomor}</div>
+      <div style="font-size:14px;font-weight:800;color:#ffffff;margin:2px 0;">${s.pemohon} <span style="font-weight:400;color:#cbd5e1;">(${s.alamat})</span></div>
+      <div class="card-dark-inner" style="margin:8px 0;font-size:12px;line-height:1.5;">
+        NIK (16 Digit): <span style="color:#38bdf8;font-weight:700;">${s.nik}</span><br>
+        No. KK (16 Digit): <span style="color:#34d399;font-weight:700;">${s.kk}</span>
+      </div>
+      <div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">
+        <strong>${s.jenis}</strong> &mdash; ${s.keterangan || 'Keperluan administrasi warga.'}
+      </div>
+      <div class="status-btn-row">
+        <button type="button" class="st-choice ${s.status === 'belum' ? 'active-belum' : ''}" onclick="setSuratStatus('${s.id}','belum')">&#128308; Belum</button>
+        <button type="button" class="st-choice ${s.status === 'dicek' ? 'active-dicek' : ''}" onclick="setSuratStatus('${s.id}','dicek')">&#128993; Dicek</button>
+        <button type="button" class="st-choice ${s.status === 'disetujui' ? 'active-lunas' : ''}" onclick="setSuratStatus('${s.id}','disetujui')">&#128994; Disetujui</button>
+      </div>
+    </div>`).join('');
+  }
+
+  const laporContainer = document.getElementById('admin-lapor-list');
+  if (state.laporList.length === 0) {
+    laporContainer.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada laporan warga.</div>`;
+  } else {
+    laporContainer.innerHTML = state.laporList.map(l => `<div class="warga-dues-card">
+      <div style="font-size:12.5px;font-weight:800;color:var(--gold);">${l.kategori}</div>
+      <div style="font-size:13.5px;font-weight:800;color:#ffffff;margin:2px 0;">${l.pelapor} <span style="font-weight:400;color:#cbd5e1;">(${l.alamat})</span></div>
+      <div style="font-size:11.5px;color:#fda4af;margin-bottom:6px;">&#128205; Lokasi: ${l.alamat}</div>
+      <div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">${l.detail}</div>
+      <div class="status-btn-row">
+        <button type="button" class="st-choice ${l.status === 'belum' ? 'active-belum' : ''}" onclick="setLaporStatus('${l.id}','belum')">&#128308; Belum</button>
+        <button type="button" class="st-choice ${l.status === 'dicek' ? 'active-dicek' : ''}" onclick="setLaporStatus('${l.id}','dicek')">&#128993; Dicek</button>
+        <button type="button" class="st-choice ${l.status === 'selesai' ? 'active-lunas' : ''}" onclick="setLaporStatus('${l.id}','selesai')">&#128994; Selesai</button>
+      </div>
+    </div>`).join('');
+  }
+
+  const wargaContainer = document.getElementById('admin-warga-list');
+  if (state.wargaList.length === 0) {
+    wargaContainer.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada warga terdaftar.</div>`;
+  } else {
+    wargaContainer.innerHTML = state.wargaList.map(w => `<div class="warga-dues-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div style="min-width:0;flex:1;">
+        <div style="font-size:14px;font-weight:800;color:#34d399;">${w.nama} ${w.approved ? '' : '<span style="color:#facc15;font-size:11px;">(Menunggu)</span>'}</div>
+        <div style="font-size:12px;color:#cbd5e1;margin:2px 0;">${w.alamat} &bull; ${w.wa}</div>
+        <div style="font-size:11.5px;color:#94a3b8;word-break:break-all;">NIK: ${showAdminNik ? w.nik : maskDigits(w.nik)}<br>KK: ${showAdminNik ? w.kk : maskDigits(w.kk)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;">
+        <span style="background:#162444;border:1px solid #2b4170;color:var(--gold);font-size:11px;font-weight:800;padding:4px 8px;border-radius:8px;">W ${formatRupiah(w.tarifWajib)}</span>
+        <div style="display:flex;gap:5px;">
+          <button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Edit Tarif</button>
+          <button type="button" class="btn-hapus-warga" onclick="deleteWarga('${w.id}')">Hapus</button>
+        </div>
+      </div>
+    </div>`).join('');
+  }
 }
-if (state.wargaList.some(w => w.email.toLowerCase() === email) || email === ADMIN_EMAIL) {
-alert('Alamat email sudah terdaftar.');
-return;
+
+function openQueueDetail(idx) {
+  const p = window._currentPendingItems[idx];
+  if (!p) return;
+  const title = document.getElementById('detail-modal-title');
+  const body = document.getElementById('detail-modal-body');
+  const btn = document.getElementById('detail-modal-approve-btn');
+
+  if (p.type === 'surat') {
+    const s = p.item;
+    title.textContent = 'Detail Permohonan Surat Pengantar';
+    body.innerHTML = `Nomor Surat: <strong style="color:#38bdf8;">${s.nomor}</strong><br>Nama Pemohon: <strong>${s.pemohon} (${s.alamat})</strong><br>NIK (16 Digit KTP): <strong style="color:#38bdf8;">${s.nik}</strong><br>Nomor KK (16 Digit): <strong style="color:#34d399;">${s.kk}</strong><br>Keperluan: <strong>${s.jenis}</strong><br>Keterangan: <strong>${s.keterangan || '-'}</strong>`;
+  } else if (p.type === 'iuran') {
+    title.textContent = 'Detail Konfirmasi Pembayaran Iuran';
+    const proofHtml = p.proof
+      ? `<div style="margin-top:8px;"><span style="color:#34d399;font-weight:700;">Lampiran Bukti Transfer Warga:</span><img src="${p.proof}" alt="Bukti Transfer" class="proof-preview-img"></div>`
+      : `<div style="margin-top:6px;color:#94a3b8;font-style:italic;">(Konfirmasi tanpa lampiran foto)</div>`;
+    body.innerHTML = `Nama Warga: <strong>${p.warga.nama} (${p.warga.alamat})</strong><br>Jenis Iuran: <strong>${p.labelJenis}</strong><br>Periode: <strong>${p.bulan} ${p.year}</strong><br>Nominal Tagihan: <strong style="color:#34d399;">${formatRupiah(p.nominal)}</strong>${proofHtml}`;
+  } else if (p.type === 'warga') {
+    title.textContent = 'Detail Pendaftaran Warga Baru';
+    body.innerHTML = `Nama Lengkap: <strong>${p.warga.nama}</strong><br>Alamat: <strong>${p.warga.alamat}</strong><br>NIK (16 Digit): <strong style="color:#38bdf8;">${p.warga.nik}</strong><br>Nomor KK (16 Digit): <strong style="color:#34d399;">${p.warga.kk}</strong><br>WhatsApp: <strong>${p.warga.wa}</strong><br>Email: <strong>${p.warga.email}</strong>`;
+  } else if (p.type === 'lapor') {
+    title.textContent = 'Detail Aduan & Laporan Warga';
+    body.innerHTML = `Pelapor: <strong>${p.item.pelapor} (${p.item.alamat})</strong><br>Kategori: <strong style="color:var(--gold);">${p.item.kategori}</strong><br>Isi Laporan: <strong>${p.item.detail}</strong>`;
+  }
+
+  btn.onclick = () => {
+    approveQueueItem(idx);
+    closeModal('modal-admin-detail');
+  };
+  openModal('modal-admin-detail');
 }
-​state.wargaList.push({
-id: 'w-' + Date.now(),
-nama,
-alamat,
-nik,
-kk,
-wa,
-email,
-password,
-approved: false,
-photo: '',
-tarifWajib: 50000,
-tarifSab: 25000,
-iuran: buatIuranKosong()
-});
-saveState();
-closeModal('modal-register');
-['reg-nama','reg-alamat','reg-nik','reg-kk','reg-wa','reg-email','reg-pass'].forEach(id => document.getElementById(id).value = '');
-showLoginAlert('Pendaftaran berhasil dikirim! Akun Anda kini masuk antrean persetujuan Ketua RT 02 Bagusrangin.', true);
+
+function approveQueueItem(idx) {
+  const p = window._currentPendingItems[idx];
+  if (!p) return;
+  if (p.type === 'warga') {
+    p.warga.approved = true;
+    showToast(`Akun warga ${p.warga.nama} telah disetujui.`, 'success');
+  } else if (p.type === 'surat') {
+    p.item.status = 'disetujui';
+    showToast(`Surat pengantar ${p.item.pemohon} disetujui.`, 'success');
+  } else if (p.type === 'lapor') {
+    p.item.status = 'selesai';
+    showToast(`Laporan dari ${p.item.pelapor} ditandai selesai.`, 'success');
+  } else if (p.type === 'iuran') {
+    p.warga.iuran[p.year][p.jenis][p.bulan].status = 'lunas';
+    showToast(`Pembayaran ${p.warga.nama} (${p.bulan}) diverifikasi LUNAS.`, 'success');
+  }
+  saveState();
+  renderAdminDashboard();
 }
-​function requestResetPass() {
-const em = document.getElementById('forgot-email').value.trim();
-if (!em) { alert('Masukkan alamat email Anda.'); return; }
-closeModal('modal-forgot');
-showLoginAlert('Permintaan reset kata sandi telah dicatat. Silakan hubungi Ketua RT 02 Bagusrangin untuk verifikasi.', true);
+
+function openAdminMonthPopup(wargaId, jenis, bulan) {
+  cycleAdminMonthStatus(wargaId, jenis, bulan);
 }
-​function renderApp() {
-const shell = document.getElementById('app-shell');
-document.getElementById('view-login').classList.add('hidden');
-document.getElementById('view-admin').classList.add('hidden');
-document.getElementById('view-warga').classList.add('hidden');
-shell.classList.remove('light-mode');
-​if (!session) {
-document.getElementById('view-login').classList.remove('hidden');
-} else if (session.role === 'admin') {
-document.getElementById('view-admin').classList.remove('hidden');
-renderAdminDashboard();
-} else if (session.role === 'warga') {
-shell.classList.add('light-mode');
-document.getElementById('view-warga').classList.remove('hidden');
-renderWargaPortal();
+
+function cycleAdminMonthStatus(wargaId, jenis, bulan) {
+  const w = state.wargaList.find(x => x.id === wargaId);
+  if (!w) return;
+  const cell = w.iuran[adminYear][jenis][bulan];
+  const nextMap = { belum: 'dicek', dicek: 'lunas', lunas: 'belum' };
+  const labelMap = { belum: 'Belum 🔴', dicek: 'Dicek 🟡', lunas: 'Lunas 🟢' };
+  const nextStatus = nextMap[cell.status] || 'belum';
+  const defaultNominal = jenis === 'wajib' ? w.tarifWajib : w.tarifSab;
+
+  w.iuran[adminYear][jenis][bulan] = {
+    status: nextStatus,
+    nominal: Number(cell.nominal || defaultNominal || 0),
+    proof: cell.proof || ''
+  };
+  saveState();
+  showToast(`${w.nama} (${bulan} ${adminYear}): ${labelMap[nextStatus]}`, nextStatus === 'lunas' ? 'success' : 'info');
+  renderAdminDashboard();
 }
-updateClock();
+
+function openTarifModal(wargaId) {
+  const w = state.wargaList.find(x => x.id === wargaId);
+  if (!w) return;
+  activeTarifWargaId = wargaId;
+  document.getElementById('tarif-warga-name').textContent = `${w.nama} (${w.alamat})`;
+  document.getElementById('input-tarif-wajib').value = w.tarifWajib;
+  document.getElementById('input-tarif-sab').value = w.tarifSab;
+  openModal('modal-admin-tarif');
 }
-​function refreshActiveView() {
-if (!session) return;
-if (session.role === 'admin') renderAdminDashboard();
-else if (session.role === 'warga') renderWargaPortal();
+
+function saveWargaTarif() {
+  const w = state.wargaList.find(x => x.id === activeTarifWargaId);
+  if (!w) return;
+  w.tarifWajib = Number(document.getElementById('input-tarif-wajib').value || 0);
+  w.tarifSab = Number(document.getElementById('input-tarif-sab').value || 0);
+  YEARS.forEach(y => {
+    MONTHS.forEach(m => {
+      if (w.iuran[y].wajib[m].status !== 'lunas') w.iuran[y].wajib[m].nominal = w.tarifWajib;
+      if (w.iuran[y].sab[m].status !== 'lunas') w.iuran[y].sab[m].nominal = w.tarifSab;
+    });
+  });
+  saveState();
+  closeModal('modal-admin-tarif');
+  showToast(`Tarif bulanan ${w.nama} berhasil diperbarui.`, 'success');
+  renderAdminDashboard();
 }
-​function switchAdminTab(tab) {
-adminTab = tab;
-['iuran', 'surat', 'lapor', 'warga'].forEach(t => {
-document.getElementById('tab-btn-' + t).classList.toggle('active', t === tab);
-document.getElementById('admin-tab-' + t).classList.toggle('hidden', t !== tab);
-});
-renderAdminDashboard();
+
+function deleteWarga(wargaId) {
+  const idx = state.wargaList.findIndex(w => w.id === wargaId);
+  if (idx === -1) return;
+  const nama = state.wargaList[idx].nama;
+  state.wargaList.splice(idx, 1);
+  saveState();
+  showToast(`Data warga ${nama} dihapus.`, 'info');
+  renderAdminDashboard();
 }
-​function changeAdminYear(y) {
-adminYear = y;
-renderAdminDashboard();
+
+function setSuratStatus(id, status) {
+  const s = state.suratList.find(x => x.id === id);
+  if (s) {
+    s.status = status;
+    saveState();
+    showToast(`Status surat ${s.pemohon} diubah ke ${status.toUpperCase()}.`, 'success');
+    renderAdminDashboard();
+  }
 }
-​function toggleAdminNik() {
-showAdminNik = !showAdminNik;
-document.getElementById('btn-toggle-nik-admin').textContent = showAdminNik ? 'Sembunyikan NIK/KK' : 'Tampilkan NIK/KK';
-renderAdminDashboard();
+
+function setLaporStatus(id, status) {
+  const l = state.laporList.find(x => x.id === id);
+  if (l) {
+    l.status = status;
+    saveState();
+    showToast(`Status laporan ${l.pelapor} diubah ke ${status.toUpperCase()}.`, 'success');
+    renderAdminDashboard();
+  }
 }
-​function renderAdminDashboard() {
-const pendingItems = [];
-let verifiedCount = 0;
-let totalDanaYear = 0;
-​state.wargaList.forEach(w => {
-if (!w.approved) {
-pendingItems.push({ type: 'warga', id: w.id, warga: w });
-} else {
-verifiedCount++;
+
+/* ==================== LOGIKA PORTAL WARGA ==================== */
+function changeWargaYear(y) {
+  wargaYear = y;
+  renderWargaPortal();
 }
-const yData = (w.iuran && w.iuran[adminYear]) ? w.iuran[adminYear] : { wajib: {}, sab: {} };
-MONTHS.forEach(m => {
-const mw = yData.wajib[m] || { status: 'belum', nominal: w.tarifWajib };
-const ms = yData.sab[m] || { status: 'belum', nominal: w.tarifSab };
-if (mw.status === 'dicek') pendingItems.push({ type: 'iuran', warga: w, jenis: 'wajib', labelJenis: 'Iuran Wajib', bulan: m, year: adminYear, nominal: mw.nominal });
-if (ms.status === 'dicek') pendingItems.push({ type: 'iuran', warga: w, jenis: 'sab', labelJenis: 'Sedekah Air Bersih', bulan: m, year: adminYear, nominal: ms.nominal });
-if (mw.status === 'lunas') { verifiedCount++; totalDanaYear += Number(mw.nominal || 0); }
-if (ms.status === 'lunas') { verifiedCount++; totalDanaYear += Number(ms.nominal || 0); }
-});
-});
-​state.suratList.forEach(s => {
-if (s.status !== 'disetujui') pendingItems.push({ type: 'surat', item: s });
-else verifiedCount++;
-});
-​state.laporList.forEach(l => {
-if (l.status !== 'selesai') pendingItems.push({ type: 'lapor', item: l });
-else verifiedCount++;
-});
-​document.getElementById('stat-pending').textContent = pendingItems.length;
-document.getElementById('stat-verified').textContent = verifiedCount;
-document.getElementById('dana-year-label').textContent = Dana (${adminYear}):;
-document.getElementById('dana-total-val').textContent = formatRupiah(totalDanaYear);
-document.getElementById('queue-count-badge').textContent = ${pendingItems.length} item;
-​const qList = document.getElementById('admin-queue-list');
-if (pendingItems.length === 0) {
-qList.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:14px;">Tidak ada antrean menunggu persetujuan.</div>;
-} else {
-qList.innerHTML = pendingItems.map((p, idx) => {
-if (p.type === 'warga') {
-return <div class="queue-item"><div class="q-info"><div class="q-title">&#128100; Pendaftaran Warga Baru &bull; ${p.warga.nama}</div><div class="q-meta">${p.warga.alamat} &bull; NIK: ${p.warga.nik}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>;
+
+function scrollToWargaDues() {
+  document.getElementById('warga-dues-section').scrollIntoView({ behavior: 'smooth' });
 }
-if (p.type === 'surat') {
-const s = p.item;
-return <div class="queue-item"><div class="q-info"><div class="q-title">&#128196; Surat Pengantar &bull; ${s.pemohon} (${s.alamat})</div><div class="q-meta">NIK: ${s.nik} &bull;<br>KK: ${s.kk}<br>${s.nomor} &bull;</div><div class="q-desc">${s.jenis}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>;
+
+function renderWargaPortal() {
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) {
+    logout();
+    return;
+  }
+
+  document.getElementById('warga-address-sub').textContent = w.alamat;
+  const av = document.getElementById('warga-header-avatar');
+  if (w.photo) {
+    av.innerHTML = `<img src="${w.photo}" alt="Foto">`;
+  } else {
+    av.textContent = w.nama.charAt(0).toUpperCase();
+  }
+
+  const yObj = w.iuran[wargaYear];
+  let lunasW = 0, lunasS = 0;
+
+  const renderLightGrid = (jenis) => MONTHS.map(m => {
+    const cell = yObj[jenis][m];
+    if (cell.status === 'lunas') {
+      if (jenis === 'wajib') lunasW += Number(cell.nominal || 0);
+      else lunasS += Number(cell.nominal || 0);
+    }
+    const dotCls = cell.status === 'lunas' ? 'dot-green' : (cell.status === 'dicek' ? 'dot-yellow' : 'dot-red');
+    const stLabel = cell.status === 'lunas' ? 'Lunas' : (cell.status === 'dicek' ? 'Dicek' : 'Belum');
+    return `<div class="m-box-light ${cell.status}" onclick="openWargaPayModal('${jenis}','${m}')">
+      <div class="m-name-l"><span class="dot-s ${dotCls}"></span> ${m}</div>
+      <div class="m-stat-l">${stLabel}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('warga-grid-wajib').innerHTML = renderLightGrid('wajib');
+  document.getElementById('warga-grid-sab').innerHTML = renderLightGrid('sab');
+  document.getElementById('warga-wajib-lunas-total').textContent = `Lunas: ${formatRupiah(lunasW)}`;
+  document.getElementById('warga-sab-lunas-total').textContent = `Lunas: ${formatRupiah(lunasS)}`;
+
+  const hist = [];
+  state.suratList.filter(s => s.wargaId === w.id).forEach(s => {
+    const bCls = s.status === 'disetujui' ? 'hb-green' : (s.status === 'dicek' ? 'hb-yellow' : 'hb-red');
+    const bTxt = s.status === 'disetujui' ? '● Disetujui' : (s.status === 'dicek' ? '● Dicek' : '● Belum');
+    hist.push(`<div class="history-item">
+      <div class="hist-text"><strong>${s.nomor} &bull; ${s.pemohon}</strong><br>(${s.jenis})</div>
+      <span class="hist-badge ${bCls}">${bTxt}</span>
+    </div>`);
+  });
+  state.laporList.filter(l => l.wargaId === w.id).forEach(l => {
+    const bCls = l.status === 'selesai' ? 'hb-green' : (l.status === 'dicek' ? 'hb-yellow' : 'hb-red');
+    const bTxt = l.status === 'selesai' ? '● Selesai' : (l.status === 'dicek' ? '● Dicek' : '● Belum');
+    hist.push(`<div class="history-item">
+      <div class="hist-text">&#128736; <strong>${l.kategori}:</strong> ${l.detail}</div>
+      <span class="hist-badge ${bCls}">${bTxt}</span>
+    </div>`);
+  });
+
+  const histEl = document.getElementById('warga-history-list');
+  histEl.innerHTML = hist.length ? hist.join('') : `<div style="font-size:12px;color:#94a3b8;">Belum ada riwayat pengajuan surat atau laporan.</div>`;
 }
-if (p.type === 'iuran') {
-return <div class="queue-item"><div class="q-info"><div class="q-title">&#128179; ${p.warga.nama} &bull; ${p.labelJenis} (${p.bulan} ${p.year})</div><div class="q-desc">&#128196; ${formatRupiah(p.nominal)}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Cek</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Setujui</button></div></div>;
+
+function openWargaPayModal(jenis, bulan) {
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) return;
+  const cell = w.iuran[wargaYear][jenis][bulan];
+  if (cell.status === 'lunas') {
+    showToast(`Pembayaran ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} bulan ${bulan} ${wargaYear} sudah LUNAS (${formatRupiah(cell.nominal)}).`, 'success');
+    return;
+  }
+  if (cell.status === 'dicek') {
+    showToast(`Pembayaran bulan ${bulan} ${wargaYear} sedang menunggu verifikasi Ketua RT 02.`, 'info');
+    return;
+  }
+  activePayContext = { jenis, bulan };
+  pendingProofDataUrl = '';
+  const nom = jenis === 'wajib' ? w.tarifWajib : w.tarifSab;
+  document.getElementById('pay-modal-title').textContent = `Bayar ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} (${bulan} ${wargaYear})`;
+  document.getElementById('pay-nominal-tag').textContent = `Nominal Tagihan: ${formatRupiah(nom)}`;
+  document.getElementById('pay-proof-input').value = '';
+  document.getElementById('pay-proof-preview-wrap').classList.add('hidden');
+  openModal('modal-warga-pay');
 }
-const l = p.item;
-return <div class="queue-item"><div class="q-info"><div class="q-title">&#128736; Laporan Warga &bull; ${l.pelapor} (${l.alamat})</div><div class="q-desc">${l.detail}</div></div><div class="q-actions"><button type="button" class="btn-lihat" onclick="openQueueDetail(${idx})">Lihat</button><button type="button" class="btn-setujui" onclick="approveQueueItem(${idx})">&#10003; Selesai</button></div></div>;
-}).join('');
+
+function previewPayProof(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      const maxDim = 480;
+      let w = img.width;
+      let h = img.height;
+      if (w > maxDim || h > maxDim) {
+        if (w > h) {
+          h = Math.round((h * maxDim) / w);
+          w = maxDim;
+        } else {
+          w = Math.round((w * maxDim) / h);
+          h = maxDim;
+        }
+      }
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, 0, 0, w, h);
+      pendingProofDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+      document.getElementById('pay-proof-preview-img').src = pendingProofDataUrl;
+      document.getElementById('pay-proof-preview-wrap').classList.remove('hidden');
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
 }
-window._currentPendingItems = pendingItems;
-​const search = (document.getElementById('admin-search-warga').value || '').toLowerCase();
-const approvedWarga = state.wargaList.filter(w => w.approved && w.nama.toLowerCase().includes(search));
-const duesList = document.getElementById('admin-dues-list');
-if (approvedWarga.length === 0) {
-duesList.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada warga aktif yang cocok.</div>;
-} else {
-duesList.innerHTML = approvedWarga.map(w => {
-const yObj = w.iuran[adminYear];
-let totW = 0, totS = 0;
-MONTHS.forEach(m => {
-if (yObj.wajib[m].status === 'lunas') totW += Number(yObj.wajib[m].nominal || 0);
-if (yObj.sab[m].status === 'lunas') totS += Number(yObj.sab[m].nominal || 0);
-});
-const renderGrid = (jenis) => MONTHS.map(m => {
-const st = yObj[jenis][m].status;
-const dotCls = st === 'lunas' ? 'dot-green' : (st === 'dicek' ? 'dot-yellow' : 'dot-red');
-return <div class="m-box-dark ${st}" onclick="openAdminMonthPopup('${w.id}','${jenis}','${m}')"><span class="dot-s ${dotCls}"></span><span>${m}</span></div>;
-}).join('');
-​return <div class="warga-dues-card"><div class="wd-header"><span class="wd-name">${w.nama}</span><span class="wd-addr">${w.alamat}</span></div><div class="tarif-bar"><span class="tarif-text">Tarif: W ${formatRupiah(w.tarifWajib)} | SAB ${formatRupiah(w.tarifSab)}</span><button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Atur</button></div><div class="dues-sub-row"><span class="dues-sub-title">&#128179; Iuran Wajib</span><span class="dues-sub-total">Total: ${formatRupiah(totW)}</span></div><div class="month-grid-6">${renderGrid('wajib')}</div><div class="dues-sub-row" style="margin-top:12px;"><span class="dues-sub-title">&#128167; Sedekah Air Bersih</span><span class="dues-sub-total">Total: ${formatRupiah(totS)}</span></div><div class="month-grid-6">${renderGrid('sab')}</div></div>;
-}).join('');
+
+function submitWargaPayment() {
+  if (!activePayContext) return;
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) return;
+  const nom = activePayContext.jenis === 'wajib' ? w.tarifWajib : w.tarifSab;
+  w.iuran[wargaYear][activePayContext.jenis][activePayContext.bulan] = {
+    status: 'dicek',
+    nominal: nom,
+    proof: pendingProofDataUrl
+  };
+  saveState();
+  closeModal('modal-warga-pay');
+  showToast(`Konfirmasi pembayaran ${activePayContext.bulan} terkirim ke Ketua RT 02!`, 'success');
+  renderWargaPortal();
 }
-​const suratContainer = document.getElementById('admin-surat-list');
-if (state.suratList.length === 0) {
-suratContainer.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada permohonan surat pengantar.</div>;
-} else {
-suratContainer.innerHTML = state.suratList.map(s => <div class="warga-dues-card"><div style="font-size:12.5px;font-weight:800;color:#38bdf8;">${s.nomor}</div><div style="font-size:14px;font-weight:800;color:#ffffff;margin:2px 0;">${s.pemohon} <span style="font-weight:400;color:#cbd5e1;">(${s.alamat})</span></div><div class="card-dark-inner" style="margin:8px 0;font-size:12px;line-height:1.5;">NIK (16 Digit): <span style="color:#38bdf8;font-weight:700;">${s.nik}</span><br>No. KK (16 Digit): <span style="color:#34d399;font-weight:700;">${s.kk}</span></div><div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;"><strong>${s.jenis}</strong> &mdash; ${s.keterangan || 'Keperluan administrasi warga.'}</div><div class="status-btn-row"><button type="button" class="st-choice ${s.status==='belum'?'active-belum':''}" onclick="setSuratStatus('${s.id}','belum')">&#128308; Belum</button><button type="button" class="st-choice ${s.status==='dicek'?'active-dicek':''}" onclick="setSuratStatus('${s.id}','dicek')">&#128993; Dicek</button><button type="button" class="st-choice ${s.status==='disetujui'?'active-lunas':''}" onclick="setSuratStatus('${s.id}','disetujui')">&#128994; Disetujui</button></div></div>).join('');
+
+function submitWargaSurat() {
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) return;
+  const jenis = document.getElementById('surat-jenis').value;
+  const keterangan = document.getElementById('surat-ket').value.trim();
+  const romawi = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'][new Date().getMonth()];
+  const nomor = `${String(state.suratList.length + 1).padStart(3, '0')}/SP-RT02/RW07/${romawi}/${new Date().getFullYear()}`;
+
+  state.suratList.unshift({
+    id: 'sp-' + Date.now(),
+    wargaId: w.id,
+    nomor,
+    pemohon: w.nama,
+    alamat: w.alamat,
+    nik: w.nik,
+    kk: w.kk,
+    jenis,
+    keterangan,
+    status: 'belum'
+  });
+  saveState();
+  document.getElementById('surat-ket').value = '';
+  closeModal('modal-warga-surat');
+  showToast('Pengajuan surat pengantar terkirim ke Ketua RT 02.', 'success');
+  renderWargaPortal();
 }
-​const laporContainer = document.getElementById('admin-lapor-list');
-if (state.laporList.length === 0) {
-laporContainer.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada laporan warga.</div>;
-} else {
-laporContainer.innerHTML = state.laporList.map(l => <div class="warga-dues-card"><div style="font-size:12.5px;font-weight:800;color:var(--gold);">${l.kategori}</div><div style="font-size:13.5px;font-weight:800;color:#ffffff;margin:2px 0;">${l.pelapor} <span style="font-weight:400;color:#cbd5e1;">(${l.alamat})</span></div><div style="font-size:11.5px;color:#fda4af;margin-bottom:6px;">&#128205; Lokasi: ${l.alamat}</div><div style="font-size:12.5px;color:#e2e8f0;line-height:1.45;">${l.detail}</div><div class="status-btn-row"><button type="button" class="st-choice ${l.status==='belum'?'active-belum':''}" onclick="setLaporStatus('${l.id}','belum')">&#128308; Belum</button><button type="button" class="st-choice ${l.status==='dicek'?'active-dicek':''}" onclick="setLaporStatus('${l.id}','dicek')">&#128993; Dicek</button><button type="button" class="st-choice ${l.status==='selesai'?'active-lunas':''}" onclick="setLaporStatus('${l.id}','selesai')">&#128994; Selesai</button></div></div>).join('');
+
+function submitWargaLapor() {
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) return;
+  const kategori = document.getElementById('lapor-kategori').value;
+  const detail = document.getElementById('lapor-detail').value.trim();
+  if (!detail) {
+    showToast('Mohon tuliskan detail kejadian atau lokasi.', 'warn');
+    return;
+  }
+
+  state.laporList.unshift({
+    id: 'lp-' + Date.now(),
+    wargaId: w.id,
+    pelapor: w.nama,
+    alamat: w.alamat,
+    kategori,
+    detail,
+    status: 'belum'
+  });
+  saveState();
+  document.getElementById('lapor-detail').value = '';
+  closeModal('modal-warga-lapor');
+  showToast('Laporan warga terkirim ke Ketua RT 02.', 'success');
+  renderWargaPortal();
 }
-​const wargaContainer = document.getElementById('admin-warga-list');
-if (state.wargaList.length === 0) {
-wargaContainer.innerHTML = <div style="text-align:center;color:#94a3b8;font-size:12.5px;padding:12px;">Belum ada warga terdaftar.</div>;
-} else {
-wargaContainer.innerHTML = state.wargaList.map(w => <div class="warga-dues-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><div><div style="font-size:14px;font-weight:800;color:#34d399;">${w.nama} ${w.approved ? '' : '<span style="color:#facc15;font-size:11px;">(Menunggu)</span>'}</div><div style="font-size:12px;color:#cbd5e1;margin:2px 0;">${w.alamat}</div><div style="font-size:11.5px;color:#94a3b8;">NIK: ${showAdminNik ? w.nik : maskDigits(w.nik)} &bull; KK: ${showAdminNik ? w.kk : maskDigits(w.kk)}</div></div><div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;"><span style="background:#162444;border:1px solid #2b4170;color:var(--gold);font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:8px;">W ${formatRupiah(w.tarifWajib)}</span><button type="button" class="btn-atur-tarif" onclick="openTarifModal('${w.id}')">Edit Tarif</button></div></div>).join('');
+
+/* ==================== PROFIL & EDITOR FOTO ZOOM SEDERHANA ==================== */
+function openWargaProfileModal() {
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) return;
+  showProfileNik = false;
+  document.getElementById('photo-crop-editor').classList.add('hidden');
+  document.getElementById('btn-toggle-prof-nik').textContent = 'Tampilkan';
+  document.getElementById('prof-nama').textContent = w.nama;
+  document.getElementById('prof-alamat').textContent = `${w.alamat}, RT 02 / RW 07`;
+  document.getElementById('prof-nik').textContent = maskDigits(w.nik);
+  document.getElementById('prof-kk').textContent = maskDigits(w.kk);
+  document.getElementById('prof-wa').textContent = w.wa;
+  document.getElementById('prof-email').textContent = w.email;
+  document.getElementById('prof-tarif').textContent = `Wajib ${formatRupiah(w.tarifWajib)} • SAB ${formatRupiah(w.tarifSab)}`;
+  const av = document.getElementById('prof-modal-avatar');
+  if (w.photo) av.innerHTML = `<img src="${w.photo}" alt="Foto">`;
+  else av.textContent = w.nama.charAt(0).toUpperCase();
+  openModal('modal-warga-profile');
 }
+
+function toggleProfileNik() {
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (!w) return;
+  showProfileNik = !showProfileNik;
+  document.getElementById('btn-toggle-prof-nik').textContent = showProfileNik ? 'Sembunyikan' : 'Tampilkan';
+  document.getElementById('prof-nik').textContent = showProfileNik ? w.nik : maskDigits(w.nik);
+  document.getElementById('prof-kk').textContent = showProfileNik ? w.kk : maskDigits(w.kk);
 }
-​function openQueueDetail(idx) {
-const p = window._currentPendingItems[idx];
-if (!p) return;
-const title = document.getElementById('detail-modal-title');
-const body = document.getElementById('detail-modal-body');
-const btn = document.getElementById('detail-modal-approve-btn');
-​if (p.type === 'surat') {
-const s = p.item;
-title.textContent = 'Detail Permohonan Surat Pengantar';
-body.innerHTML = Nomor Surat: <strong style="color:#38bdf8;">${s.nomor}</strong><br>Nama Pemohon: <strong>${s.pemohon} (${s.alamat})</strong><br>NIK (16 Digit KTP): <strong style="color:#38bdf8;">${s.nik}</strong><br>Nomor KK (16 Digit): <strong style="color:#34d399;">${s.kk}</strong><br>Keperluan: <strong>${s.jenis}</strong><br>Keterangan: <strong>${s.keterangan || '-'}</strong>;
-} else if (p.type === 'iuran') {
-title.textContent = 'Detail Konfirmasi Pembayaran Iuran';
-body.innerHTML = Nama Warga: <strong>${p.warga.nama} (${p.warga.alamat})</strong><br>Jenis Iuran: <strong>${p.labelJenis}</strong><br>Periode: <strong>${p.bulan} ${p.year}</strong><br>Nominal Tagihan: <strong style="color:#34d399;">${formatRupiah(p.nominal)}</strong><br>Status Bukti Transfer: <strong>Terlampir via QRIS RT 02</strong>;
-} else if (p.type === 'warga') {
-title.textContent = 'Detail Pendaftaran Warga Baru';
-body.innerHTML = Nama Lengkap: <strong>${p.warga.nama}</strong><br>Alamat: <strong>${p.warga.alamat}</strong><br>NIK (16 Digit): <strong style="color:#38bdf8;">${p.warga.nik}</strong><br>Nomor KK (16 Digit): <strong style="color:#34d399;">${p.warga.kk}</strong><br>WhatsApp: <strong>${p.warga.wa}</strong><br>Email: <strong>${p.warga.email}</strong>;
-} else if (p.type === 'lapor') {
-title.textContent = 'Detail Aduan & Laporan Warga';
-body.innerHTML = Pelapor: <strong>${p.item.pelapor} (${p.item.alamat})</strong><br>Kategori: <strong style="color:var(--gold);">${p.item.kategori}</strong><br>Isi Laporan: <strong>${p.item.detail}</strong>;
+
+function openPhotoCropEditor(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const img = new Image();
+    img.onload = function() {
+      cropSourceImage = img;
+      cropOffsetX = 0;
+      cropOffsetY = 0;
+      document.getElementById('crop-zoom').value = '1.2';
+      document.getElementById('photo-crop-editor').classList.remove('hidden');
+      renderCropPreview();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+  ev.target.value = '';
 }
-​btn.onclick = () => { approveQueueItem(idx); closeModal('modal-admin-detail'); };
-openModal('modal-admin-detail');
+
+function renderCropPreview() {
+  if (!cropSourceImage) return;
+  const canvas = document.getElementById('crop-preview-canvas');
+  const ctx = canvas.getContext('2d');
+  const size = canvas.width;
+  const zoom = parseFloat(document.getElementById('crop-zoom').value || '1');
+
+  ctx.clearRect(0, 0, size, size);
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, size, size);
+
+  const baseScale = Math.max(size / cropSourceImage.width, size / cropSourceImage.height);
+  const drawW = cropSourceImage.width * baseScale * zoom;
+  const drawH = cropSourceImage.height * baseScale * zoom;
+
+  const maxPanX = Math.max(24, (drawW - size) / 2);
+  const maxPanY = Math.max(24, (drawH - size) / 2);
+  cropOffsetX = Math.max(-maxPanX, Math.min(maxPanX, cropOffsetX));
+  cropOffsetY = Math.max(-maxPanY, Math.min(maxPanY, cropOffsetY));
+
+  const drawX = (size - drawW) / 2 + cropOffsetX;
+  const drawY = (size - drawH) / 2 + cropOffsetY;
+
+  ctx.drawImage(cropSourceImage, drawX, drawY, drawW, drawH);
 }
-​function approveQueueItem(idx) {
-const p = window._currentPendingItems[idx];
-if (!p) return;
-if (p.type === 'warga') {
-p.warga.approved = true;
-} else if (p.type === 'surat') {
-p.item.status = 'disetujui';
-} else if (p.type === 'lapor') {
-p.item.status = 'selesai';
-} else if (p.type === 'iuran') {
-p.warga.iuran[p.year][p.jenis][p.bulan].status = 'lunas';
+
+function initCropDragHandlers() {
+  const ring = document.getElementById('crop-preview-ring');
+  if (!ring) return;
+
+  const getPoint = (ev) => {
+    if (ev.touches && ev.touches.length > 0) {
+      return { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
+    }
+    return { x: ev.clientX, y: ev.clientY };
+  };
+
+  const onStart = (ev) => {
+    if (!cropSourceImage) return;
+    isDraggingCrop = true;
+    const pt = getPoint(ev);
+    dragStartX = pt.x;
+    dragStartY = pt.y;
+  };
+
+  const onMove = (ev) => {
+    if (!isDraggingCrop || !cropSourceImage) return;
+    if (ev.cancelable) ev.preventDefault();
+    const pt = getPoint(ev);
+    const scaleFactor = 160 / ring.clientWidth;
+    cropOffsetX += (pt.x - dragStartX) * scaleFactor;
+    cropOffsetY += (pt.y - dragStartY) * scaleFactor;
+    dragStartX = pt.x;
+    dragStartY = pt.y;
+    renderCropPreview();
+  };
+
+  const onEnd = () => {
+    isDraggingCrop = false;
+  };
+
+  ring.addEventListener('mousedown', onStart);
+  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mouseup', onEnd);
+
+  ring.addEventListener('touchstart', onStart, { passive: true });
+  ring.addEventListener('touchmove', onMove, { passive: false });
+  ring.addEventListener('touchend', onEnd);
+  ring.addEventListener('touchcancel', onEnd);
 }
-saveState();
-renderAdminDashboard();
+
+function cancelPhotoCropEditor() {
+  cropSourceImage = null;
+  cropOffsetX = 0;
+  cropOffsetY = 0;
+  document.getElementById('photo-crop-editor').classList.add('hidden');
 }
-​function openAdminMonthPopup(wargaId, jenis, bulan) {
-const w = state.wargaList.find(x => x.id === wargaId);
-if (!w) return;
-const cell = w.iuran[adminYear][jenis][bulan];
-activeMonthPopup = { wargaId, jenis, bulan, status: cell.status };
-​document.getElementById('adm-month-title').textContent = ${jenis === 'wajib' ? 'Iuran Wajib' : 'Sedekah Air Bersih'} • ${bulan} ${adminYear};
-document.getElementById('adm-month-sub').innerHTML = Warga: <strong style="color:#34d399;">${w.nama}</strong> (${w.alamat});
-document.getElementById('adm-month-nominal').value = cell.nominal || (jenis === 'wajib' ? w.tarifWajib : w.tarifSab);
-selectMonthStatusChoice(cell.status);
-openModal('modal-admin-month');
+
+function saveCroppedProfilePhoto() {
+  const canvas = document.getElementById('crop-preview-canvas');
+  const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+  const w = state.wargaList.find(x => x.id === session.id);
+  if (w) {
+    w.photo = dataUrl;
+    saveState();
+    cancelPhotoCropEditor();
+    openWargaProfileModal();
+    renderWargaPortal();
+    showToast('Foto profil warga berhasil disimpan!', 'success');
+  }
 }
-​function selectMonthStatusChoice(st) {
-if (!activeMonthPopup) return;
-activeMonthPopup.status = st;
-document.getElementById('choice-belum').className = 'st-choice' + (st === 'belum' ? ' active-belum' : '');
-document.getElementById('choice-dicek').className = 'st-choice' + (st === 'dicek' ? ' active-dicek' : '');
-document.getElementById('choice-lunas').className = 'st-choice' + (st === 'lunas' ? ' active-lunas' : '');
-}
-​function saveAdminMonthPopup() {
-if (!activeMonthPopup) return;
-const w = state.wargaList.find(x => x.id === activeMonthPopup.wargaId);
-if (!w) return;
-const nom = Number(document.getElementById('adm-month-nominal').value || 0);
-w.iuran[adminYear][activeMonthPopup.jenis][activeMonthPopup.bulan] = {
-status: activeMonthPopup.status,
-nominal: nom
-};
-saveState();
-closeModal('modal-admin-month');
-renderAdminDashboard();
-}
-​function openTarifModal(wargaId) {
-const w = state.wargaList.find(x => x.id === wargaId);
-if (!w) return;
-activeTarifWargaId = wargaId;
-document.getElementById('tarif-warga-name').textContent = ${w.nama} (${w.alamat});
-document.getElementById('input-tarif-wajib').value = w.tarifWajib;
-document.getElementById('input-tarif-sab').value = w.tarifSab;
-openModal('modal-admin-tarif');
-}
-​function saveWargaTarif() {
-const w = state.wargaList.find(x => x.id === activeTarifWargaId);
-if (!w) return;
-w.tarifWajib = Number(document.getElementById('input-tarif-wajib').value || 0);
-w.tarifSab = Number(document.getElementById('input-tarif-sab').value || 0);
-YEARS.forEach(y => {
-MONTHS.forEach(m => {
-if (w.iuran[y].wajib[m].status !== 'lunas') w.iuran[y].wajib[m].nominal = w.tarifWajib;
-if (w.iuran[y].sab[m].status !== 'lunas') w.iuran[y].sab[m].nominal = w.tarifSab;
-});
-});
-saveState();
-closeModal('modal-admin-tarif');
-renderAdminDashboard();
-}
-​function setSuratStatus(id, status) {
-const s = state.suratList.find(x => x.id === id);
-if (s) { s.status = status; saveState(); renderAdminDashboard(); }
-}
-​function setLaporStatus(id, status) {
-const l = state.laporList.find(x => x.id === id);
-if (l) { l.status = status; saveState(); renderAdminDashboard(); }
-}
-​function changeWargaYear(y) {
-wargaYear = y;
-renderWargaPortal();
-}
-​function scrollToWargaDues() {
-document.getElementById('warga-dues-section').scrollIntoView({ behavior: 'smooth' });
-}
-​function renderWargaPortal() {
-const w = state.wargaList.find(x => x.id === session.id);
-if (!w) { logout(); return; }
-​document.getElementById('warga-address-sub').textContent = w.alamat;
-const av = document.getElementById('warga-header-avatar');
-if (w.photo) {
-av.innerHTML = <img src="${w.photo}" alt="Foto">;
-} else {
-av.textContent = w.nama.charAt(0).toUpperCase();
-}
-​const yObj = w.iuran[wargaYear];
-let lunasW = 0, lunasS = 0;
-​const renderLightGrid = (jenis) => MONTHS.map(m => {
-const cell = yObj[jenis][m];
-if (cell.status === 'lunas') {
-if (jenis === 'wajib') lunasW += Number(cell.nominal || 0);
-else lunasS += Number(cell.nominal || 0);
-}
-const dotCls = cell.status === 'lunas' ? 'dot-green' : (cell.status === 'dicek' ? 'dot-yellow' : 'dot-red');
-const stLabel = cell.status === 'lunas' ? 'Lunas' : (cell.status === 'dicek' ? 'Dicek' : 'Belum');
-return <div class="m-box-light ${cell.status}" onclick="openWargaPayModal('${jenis}','${m}')"><div class="m-name-l"><span class="dot-s ${dotCls}"></span> ${m}</div><div class="m-stat-l">${stLabel}</div></div>;
-}).join('');
-​document.getElementById('warga-grid-wajib').innerHTML = renderLightGrid('wajib');
-document.getElementById('warga-grid-sab').innerHTML = renderLightGrid('sab');
-document.getElementById('warga-wajib-lunas-total').textContent = Lunas: ${formatRupiah(lunasW)};
-document.getElementById('warga-sab-lunas-total').textContent = Lunas: ${formatRupiah(lunasS)};
-​const hist = [];
-state.suratList.filter(s => s.wargaId === w.id).forEach(s => {
-const bCls = s.status === 'disetujui' ? 'hb-green' : (s.status === 'dicek' ? 'hb-yellow' : 'hb-red');
-const bTxt = s.status === 'disetujui' ? '● Disetujui' : (s.status === 'dicek' ? '● Dicek' : '● Belum');
-hist.push(<div class="history-item"><div class="hist-text"><strong>${s.nomor} &bull; ${s.pemohon}</strong><br>(${s.jenis})</div><span class="hist-badge ${bCls}">${bTxt}</span></div>);
-});
-state.laporList.filter(l => l.wargaId === w.id).forEach(l => {
-const bCls = l.status === 'selesai' ? 'hb-green' : (l.status === 'dicek' ? 'hb-yellow' : 'hb-red');
-const bTxt = l.status === 'selesai' ? '● Selesai' : (l.status === 'dicek' ? '● Dicek' : '● Belum');
-hist.push(<div class="history-item"><div class="hist-text">&#128736; <strong>${l.kategori}:</strong> ${l.detail}</div><span class="hist-badge ${bCls}">${bTxt}</span></div>);
-});
-​const histEl = document.getElementById('warga-history-list');
-histEl.innerHTML = hist.length ? hist.join('') : <div style="font-size:12px;color:#94a3b8;">Belum ada riwayat pengajuan surat atau laporan.</div>;
-}
-​function openWargaPayModal(jenis, bulan) {
-const w = state.wargaList.find(x => x.id === session.id);
-if (!w) return;
-const cell = w.iuran[wargaYear][jenis][bulan];
-if (cell.status === 'lunas') {
-alert(Pembayaran ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} bulan ${bulan} ${wargaYear} sudah berstatus LUNAS (${formatRupiah(cell.nominal)}).);
-return;
-}
-if (cell.status === 'dicek') {
-alert(Konfirmasi pembayaran bulan ${bulan} ${wargaYear} sedang menunggu verifikasi Ketua RT 02.);
-return;
-}
-activePayContext = { jenis, bulan };
-document.getElementById('pay-modal-title').textContent = Bayar ${jenis === 'wajib' ? 'Iuran Wajib' : 'SAB'} (${bulan} ${wargaYear});
-document.getElementById('pay-proof-input').value = '';
-openModal('modal-warga-pay');
-}
-​function submitWargaPayment() {
-if (!activePayContext) return;
-const w = state.wargaList.find(x => x.id === session.id);
-if (!w) return;
-const nom = activePayContext.jenis === 'wajib' ? w.tarifWajib : w.tarifSab;
-w.iuran[wargaYear][activePayContext.jenis][activePayContext.bulan] = {
-status: 'dicek',
-nominal: nom
-};
-saveState();
-closeModal('modal-warga-pay');
-renderWargaPortal();
-}
-​function submitWargaSurat() {
-const w = state.wargaList.find(x => x.id === session.id);
-if (!w) return;
-const jenis = document.getElementById('surat-jenis').value;
-const keterangan = document.getElementById('surat-ket').value.trim();
-const romawi = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'][new Date().getMonth()];
-const nomor = ${String(state.suratList.length + 1).padStart(3, '0')}/SP-RT02/RW07/${romawi}/${new Date().getFullYear()};
-​state.suratList.unshift({
-id: 'sp-' + Date.now(),
-wargaId: w.id,
-nomor,
-pemohon: w.nama,
-alamat: w.alamat,
-nik: w.nik,
-kk: w.kk,
-jenis,
-keterangan,
-status: 'belum'
-});
-saveState();
-document.getElementById('surat-ket').value = '';
-closeModal('modal-warga-surat');
-renderWargaPortal();
-}
-​function submitWargaLapor() {
-const w = state.wargaList.find(x => x.id === session.id);
-if (!w) return;
-const kategori = document.getElementById('lapor-kategori').value;
-const detail = document.getElementById('lapor-detail').value.trim();
-if (!detail) { alert('Mohon tuliskan detail kejadian atau lokasi.'); return; }
-​state.laporList.unshift({
-id: 'lp-' + Date.now(),
-wargaId: w.id,
-pelapor: w.nama,
-alamat: w.alamat,
-kategori,
-detail,
-status: 'belum'
-});
-saveState();
-document.getElementById('lapor-detail').value = '';
-closeModal('modal-warga-lapor');
-renderWargaPortal();
-}
-​function openWargaProfileModal() {
-const w = state.wargaList.find(x => x.id === session.id);
-if (!w) return;
-showProfileNik = false;
-document.getElementById('prof-nama').textContent = w.nama;
-document.getElementById('prof-alamat').textContent = ${w.alamat}, RT 02 / RW 07;
-document.getElementById('prof-nik').textContent = maskDigits(w.nik);
-document.getElementById('prof-kk').textContent = maskDigits(w.kk);
-document.getElementById('prof-wa').textContent = w.wa;
-document.getElementById('prof-email').textContent = w.email;
-document.getElementById('prof-tarif').textContent = Wajib ${formatRupiah(w.tarifWajib)} • SAB ${formatRupiah(w.tarifSab)};
-const av = document.getElementById('prof-modal-avatar');
-if (w.photo) av.innerHTML = <img src="${w.photo}" alt="Foto">;
-else av.textContent = w.nama.charAt(0).toUpperCase();
-openModal('modal-warga-profile');
-}
-​function toggleProfileNik() {
-const w = state.wargaList.find(x => x.id === session.id);
-if (!w) return;
-showProfileNik = !showProfileNik;
-document.getElementById('prof-nik').textContent = showProfileNik ? w.nik : maskDigits(w.nik);
-document.getElementById('prof-kk').textContent = showProfileNik ? w.kk : maskDigits(w.kk);
-}
-​function handleProfilePhotoUpload(ev) {
-const file = ev.target.files[0];
-if (!file) return;
-const reader = new FileReader();
-reader.onload = function(e) {
-const img = new Image();
-img.onload = function() {
-const canvas = document.createElement('canvas');
-canvas.width = 160;
-canvas.height = 160;
-const ctx = canvas.getContext('2d');
-const minSide = Math.min(img.width, img.height);
-const sx = (img.width - minSide) / 2;
-const sy = (img.height - minSide) / 2;
-ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, 160, 160);
-const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-const w = state.wargaList.find(x => x.id === session.id);
-if (w) {
-w.photo = dataUrl;
-saveState();
-openWargaProfileModal();
-renderWargaPortal();
-}
-};
-img.src = e.target.result;
-};
-reader.readAsDataURL(file);
-}
-​initFirebase();
+
+/* ==================== INISIALISASI APLIKASI ==================== */
+initCropDragHandlers();
+initFirebase();
 renderApp();
 </script>
 </body>
