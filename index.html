@@ -965,7 +965,8 @@
     const STORAGE_KEY = "rt02_bagusrangin_clean_v1";
     const ADMIN_ACCOUNT = {
       nama: "Ketua RT 02 Bagusrangin",
-      email: "ketua.rt02@gmail.com"
+      email: "rt02bagusrangin@gmail.com",
+      pass: "Bara0207"
     };
     const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
     const FULL_MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
@@ -1144,24 +1145,30 @@
     document.getElementById("form-sim-login").addEventListener("submit", (e) => {
       e.preventDefault();
       const email = document.getElementById("sim-login-email").value.trim().toLowerCase();
-      if (email === ADMIN_ACCOUNT.email || email.includes("ketua") || email.includes("admin")) {
-        switchSimView("admin");
-        showToast("Berhasil masuk ke Dashboard Ketua RT 02 Bagusrangin.");
+      const pass = document.getElementById("sim-login-pass").value;
+
+      if (email === ADMIN_ACCOUNT.email) {
+        if (pass === ADMIN_ACCOUNT.pass) {
+          switchSimView("admin");
+          showToast("Berhasil masuk ke Dashboard Ketua RT 02 Bagusrangin.");
+        } else {
+          showToast("Kata sandi Ketua RT 02 tidak sesuai. Periksa kembali kata sandi Anda.");
+        }
         return;
       }
+
       const foundWarga = simState.wargaList.find((w) => (w.email || "").toLowerCase() === email);
       if (foundWarga) {
+        if (foundWarga.pass && pass !== foundWarga.pass) {
+          showToast("Kata sandi warga tidak sesuai.");
+          return;
+        }
         simState.activeWargaId = foundWarga.id;
         saveStateToStorage();
         switchSimView("warga");
         showToast(`Selamat datang, ${foundWarga.nama}!`);
-      } else if (simState.wargaList.length > 0) {
-        simState.activeWargaId = simState.wargaList[0].id;
-        saveStateToStorage();
-        switchSimView("warga");
-        showToast(`Selamat datang, ${simState.wargaList[0].nama}!`);
       } else {
-        showToast("Email belum terdaftar. Silakan gunakan tombol Daftar Warga Baru atau masuk sebagai Admin.");
+        showToast("Email belum terdaftar. Silakan gunakan tombol Daftar Warga Baru atau masuk dengan akun resmi.");
       }
     });
 
@@ -1173,6 +1180,7 @@
       const kk = document.getElementById("reg-sim-kk").value.trim();
       const wa = document.getElementById("reg-sim-wa").value.trim();
       const email = document.getElementById("reg-sim-email").value.trim().toLowerCase();
+      const pass = document.getElementById("reg-sim-pass").value;
 
       const newId = "w" + Date.now();
       simState.wargaList.push({
@@ -1184,6 +1192,7 @@
         kk,
         wa,
         email,
+        pass,
         tarifWajib: 50000,
         tarifSab: 25000,
         payments: {
